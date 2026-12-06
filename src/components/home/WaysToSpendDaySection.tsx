@@ -129,29 +129,11 @@ export function WaysToSpendDaySection() {
             </p>
           </div>
 
-          {/* Unified Controls (Mobile & Desktop) */}
-          <div className="flex md:col-span-5 items-center justify-between md:justify-end gap-5">
+          {/* Counter */}
+          <div className="flex md:col-span-5 items-center justify-end">
             <span className="text-xs font-medium tracking-[0.14em] tabular-nums">
               {String(activeIdx + 1).padStart(2, "0")} / {String(cards.length).padStart(2, "0")}
             </span>
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={prevCard}
-                aria-label="Previous experience"
-                className="inline-flex size-11 items-center justify-center rounded-full border border-mm-ink/25 text-mm-ink transition-colors duration-200 hover:bg-mm-ink hover:text-white active:scale-95"
-              >
-                <ArrowLeft className="size-4" strokeWidth={1.5} />
-              </button>
-              <button
-                type="button"
-                onClick={nextCard}
-                aria-label="Next experience"
-                className="inline-flex size-11 items-center justify-center rounded-full border border-mm-ink/25 text-mm-ink transition-colors duration-200 hover:bg-mm-ink hover:text-white active:scale-95"
-              >
-                <ArrowRight className="size-4" strokeWidth={1.5} />
-              </button>
-            </div>
           </div>
         </div>
 
@@ -181,13 +163,39 @@ export function WaysToSpendDaySection() {
                       : "opacity-75 hover:opacity-100"
                   }`}
                 >
-                  <div className="overflow-hidden rounded-image mb-3.5 md:mb-4">
+                  <div className="relative overflow-hidden rounded-image mb-3.5 md:mb-4">
                     <img
                       src={card.image}
                       alt={card.title}
                       loading="lazy"
                       className="aspect-[4/5] w-full object-cover transition-transform duration-700 hover:scale-105"
                     />
+                    {idx === activeIdx && (
+                      <>
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            prevCard();
+                          }}
+                          aria-label="Previous experience"
+                          className="absolute left-3 top-1/2 -translate-y-1/2 inline-flex size-9 md:size-10 items-center justify-center rounded-full bg-white/90 text-mm-ink shadow-[0_6px_16px_rgba(42,24,16,0.25)] backdrop-blur-sm transition-colors duration-200 hover:bg-white active:scale-95"
+                        >
+                          <ArrowLeft className="size-4" strokeWidth={1.5} />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            nextCard();
+                          }}
+                          aria-label="Next experience"
+                          className="absolute right-3 top-1/2 -translate-y-1/2 inline-flex size-9 md:size-10 items-center justify-center rounded-full bg-white/90 text-mm-ink shadow-[0_6px_16px_rgba(42,24,16,0.25)] backdrop-blur-sm transition-colors duration-200 hover:bg-white active:scale-95"
+                        >
+                          <ArrowRight className="size-4" strokeWidth={1.5} />
+                        </button>
+                      </>
+                    )}
                   </div>
                   <div className="flex flex-wrap gap-1.5 md:gap-2 mb-2 md:mb-2.5">
                     {card.tags.map((tag) => (
