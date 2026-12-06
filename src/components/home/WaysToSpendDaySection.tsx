@@ -52,8 +52,8 @@ export function WaysToSpendDaySection() {
     { scope: sectionRef }
   );
 
-  const nextCard = () => setActiveIdx((prev) => (prev + 1) % cards.length);
-  const prevCard = () => setActiveIdx((prev) => (prev - 1 + cards.length) % cards.length);
+  const nextCard = () => setActiveIdx((prev) => Math.min(prev + 1, cards.length - 1));
+  const prevCard = () => setActiveIdx((prev) => Math.max(prev - 1, 0));
 
   useEffect(() => {
     const updateOffset = () => {
@@ -139,22 +139,26 @@ export function WaysToSpendDaySection() {
 
         {/* Unified Sliding Rail with Peeking Next Card (Mobile & Desktop) */}
         <div className="relative">
-          <button
-            type="button"
-            onClick={prevCard}
-            aria-label="Previous experience"
-            className="absolute left-0 top-[40%] -translate-x-1/2 -translate-y-1/2 z-10 hidden md:inline-flex size-12 items-center justify-center rounded-full border border-[rgba(181,137,61,0.55)] bg-[rgba(42,24,16,0.88)] text-mm-brass shadow-[0_8px_20px_rgba(42,24,16,0.35)] transition-[background-color,border-color,transform] duration-200 hover:bg-mm-ink hover:border-mm-brass active:scale-95"
-          >
-            <ArrowLeft className="size-4" strokeWidth={1.5} />
-          </button>
-          <button
-            type="button"
-            onClick={nextCard}
-            aria-label="Next experience"
-            className="absolute right-0 top-[40%] translate-x-1/2 -translate-y-1/2 z-10 hidden md:inline-flex size-12 items-center justify-center rounded-full border border-[rgba(181,137,61,0.55)] bg-[rgba(42,24,16,0.88)] text-mm-brass shadow-[0_8px_20px_rgba(42,24,16,0.35)] transition-[background-color,border-color,transform] duration-200 hover:bg-mm-ink hover:border-mm-brass active:scale-95"
-          >
-            <ArrowRight className="size-4" strokeWidth={1.5} />
-          </button>
+          {activeIdx > 0 && (
+            <button
+              type="button"
+              onClick={prevCard}
+              aria-label="Previous experience"
+              className="absolute left-0 top-[40%] -translate-x-1/2 -translate-y-1/2 z-10 hidden md:inline-flex size-12 items-center justify-center rounded-full border border-[rgba(42,24,16,0.2)] bg-white text-mm-ink shadow-[0_10px_24px_rgba(42,24,16,0.14)] transition-[background-color,color,border-color] duration-200 hover:bg-mm-ink hover:text-white hover:border-mm-ink active:scale-95"
+            >
+              <ArrowLeft className="size-4" strokeWidth={1.5} />
+            </button>
+          )}
+          {activeIdx < cards.length - 1 && (
+            <button
+              type="button"
+              onClick={nextCard}
+              aria-label="Next experience"
+              className="absolute right-0 top-[40%] translate-x-1/2 -translate-y-1/2 z-10 hidden md:inline-flex size-12 items-center justify-center rounded-full border border-[rgba(42,24,16,0.2)] bg-white text-mm-ink shadow-[0_10px_24px_rgba(42,24,16,0.14)] transition-[background-color,color,border-color] duration-200 hover:bg-mm-ink hover:text-white hover:border-mm-ink active:scale-95"
+            >
+              <ArrowRight className="size-4" strokeWidth={1.5} />
+            </button>
+          )}
 
           <div
             className="overflow-hidden touch-pan-y"
