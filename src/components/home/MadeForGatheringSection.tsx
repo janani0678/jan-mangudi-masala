@@ -60,6 +60,28 @@ export function MadeForGatheringSection() {
           once: true,
         },
       });
+
+      // Pin the section while scrolling steps through each dish one at a time,
+      // then release into normal scroll once the last dish has been shown.
+      const n = dishes.length;
+      if (n > 1) {
+        ScrollTrigger.create({
+          trigger: sectionRef.current,
+          start: "top top",
+          end: () => "+=" + window.innerHeight * 0.85 * (n - 1),
+          pin: true,
+          pinSpacing: true,
+          anticipatePin: 1,
+          snap: {
+            snapTo: 1 / (n - 1),
+            duration: 0.35,
+            ease: "power1.inOut",
+          },
+          onUpdate: (self) => {
+            setActiveIdx(Math.round(self.progress * (n - 1)));
+          },
+        });
+      }
     },
     { scope: sectionRef }
   );
