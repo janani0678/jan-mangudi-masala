@@ -102,34 +102,40 @@ export function MadeForGatheringSection() {
                   onMouseEnter={() => setActiveIdx(idx)}
                   onFocus={() => setActiveIdx(idx)}
                   onClick={() => setActiveIdx(idx)}
-                  className={`group w-full py-4 md:py-6 text-left transition-colors duration-200 focus-visible:outline-none ${
-                    isActive ? "text-mm-ink" : "text-mm-ink/50 hover:text-mm-ink"
-                  }`}
+                  className="group w-full py-4 md:py-6 text-left focus-visible:outline-none"
                 >
-                  <div className="flex items-baseline justify-between gap-4">
-                    <div className="flex items-baseline gap-4 md:gap-5">
-                      <span
-                        className={`text-xs font-medium tracking-[0.16em] tabular-nums transition-colors ${
-                          isActive ? "text-mm-accent" : "text-mm-soft"
-                        }`}
-                      >
-                        {dish.number}
-                      </span>
-                      <h3 className="font-display text-xl sm:text-2xl lg:text-3xl uppercase">
-                        {dish.name}
-                      </h3>
-                    </div>
-                    <span className="text-[10px] md:text-[11px] uppercase tracking-[0.14em] text-mm-soft hidden sm:inline shrink-0">
-                      {dish.tags.join(" / ")}
-                    </span>
-                  </div>
-                  <p
-                    className={`pl-8 md:pl-10 mt-1.5 md:mt-2 text-xs md:text-sm leading-relaxed text-mm-soft max-w-lg transition-opacity duration-300 ${
-                      isActive ? "opacity-100" : "opacity-60"
+                  <div
+                    className={`transition-[filter,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:!blur-none motion-reduce:!opacity-100 ${
+                      isActive ? "opacity-100 blur-none" : "opacity-45 blur-[3px]"
                     }`}
                   >
-                    {dish.blurb}
-                  </p>
+                    <div className="flex items-baseline justify-between gap-4">
+                      <div className="flex items-baseline gap-4 md:gap-5">
+                        <span
+                          className={`text-xs font-medium tracking-[0.16em] tabular-nums transition-colors ${
+                            isActive ? "text-mm-accent" : "text-mm-soft"
+                          }`}
+                        >
+                          {dish.number}
+                        </span>
+                        <h3 className="font-display text-xl sm:text-2xl lg:text-3xl uppercase text-mm-ink">
+                          {dish.name}
+                        </h3>
+                      </div>
+                      <span className="text-[10px] md:text-[11px] uppercase tracking-[0.14em] text-mm-soft hidden sm:inline shrink-0">
+                        {dish.tags.join(" / ")}
+                      </span>
+                    </div>
+                    <div
+                      className={`overflow-hidden transition-[max-height,opacity] duration-[420ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:!max-h-none motion-reduce:!opacity-100 ${
+                        isActive ? "max-h-20 opacity-100 mt-1.5 md:mt-2" : "max-h-0 opacity-0"
+                      }`}
+                    >
+                      <p className="pl-8 md:pl-10 text-xs md:text-sm leading-relaxed text-mm-soft max-w-lg">
+                        {dish.blurb}
+                      </p>
+                    </div>
+                  </div>
                 </button>
               );
             })}
