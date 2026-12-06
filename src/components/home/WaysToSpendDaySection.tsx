@@ -178,7 +178,7 @@ export function WaysToSpendDaySection() {
                           nextCard();
                         }}
                         aria-label="Next experience"
-                        className="absolute bottom-3 right-3 inline-flex size-11 md:size-12 items-center justify-center rounded-full border border-[rgba(181,137,61,0.55)] bg-mm-ink/85 text-mm-brass backdrop-blur-sm transition-[background-color,border-color,transform] duration-200 hover:bg-mm-ink hover:border-mm-brass active:scale-95"
+                        className="absolute bottom-3 right-3 inline-flex size-11 md:size-12 items-center justify-center rounded-full border border-[rgba(181,137,61,0.55)] bg-[rgba(42,24,16,0.85)] text-mm-brass backdrop-blur-sm transition-[background-color,border-color,transform] duration-200 hover:bg-mm-ink hover:border-mm-brass active:scale-95"
                       >
                         <ArrowRight className="size-4" strokeWidth={1.5} />
                       </button>
@@ -191,7 +191,7 @@ export function WaysToSpendDaySection() {
                           prevCard();
                         }}
                         aria-label="Previous experience"
-                        className="absolute bottom-3 left-3 inline-flex size-11 md:size-12 items-center justify-center rounded-full border border-[rgba(181,137,61,0.55)] bg-mm-ink/85 text-mm-brass backdrop-blur-sm transition-[background-color,border-color,transform] duration-200 hover:bg-mm-ink hover:border-mm-brass active:scale-95"
+                        className="absolute bottom-3 left-3 inline-flex size-11 md:size-12 items-center justify-center rounded-full border border-[rgba(181,137,61,0.55)] bg-[rgba(42,24,16,0.85)] text-mm-brass backdrop-blur-sm transition-[background-color,border-color,transform] duration-200 hover:bg-mm-ink hover:border-mm-brass active:scale-95"
                       >
                         <ArrowLeft className="size-4" strokeWidth={1.5} />
                       </button>
