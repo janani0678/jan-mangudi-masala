@@ -38,7 +38,7 @@ export function BrandStatementSection() {
   return (
     <section
       ref={sectionRef}
-      className="relative bg-mm-sand text-mm-ink min-h-[185vh] overflow-hidden"
+      className="relative bg-mm-sand text-mm-ink min-h-[185vh]"
     >
       <div className="sticky top-0 min-h-[100svh] flex flex-col items-center justify-center px-[var(--gutter-x)] text-center overflow-hidden">
         <span className="mm-light-wash opacity-50" aria-hidden="true" />
