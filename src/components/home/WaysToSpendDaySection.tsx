@@ -144,10 +144,10 @@ export function WaysToSpendDaySection() {
               type="button"
               onClick={prevCard}
               aria-label="Previous experience"
-              className="group absolute left-1 md:left-2 top-[40%] -translate-y-1/2 z-10 hidden md:inline-flex size-11 items-center justify-center text-mm-ink motion-reduce:transition-none"
+              className="group absolute left-0 top-[40%] -translate-x-[130%] -translate-y-1/2 z-10 hidden md:inline-flex size-11 items-center justify-center text-mm-ink motion-reduce:transition-none"
             >
               <ChevronLeft
-                className="size-9 drop-shadow-[0_2px_6px_rgba(42,24,16,0.3)] transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:-translate-x-1 group-active:scale-90"
+                className="size-9 transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:-translate-x-1 group-active:scale-90"
                 strokeWidth={1.5}
               />
             </button>
@@ -157,10 +157,10 @@ export function WaysToSpendDaySection() {
               type="button"
               onClick={nextCard}
               aria-label="Next experience"
-              className="group absolute right-1 md:right-2 top-[40%] -translate-y-1/2 z-10 hidden md:inline-flex size-11 items-center justify-center text-mm-ink motion-reduce:transition-none"
+              className="group absolute right-0 top-[40%] translate-x-[130%] -translate-y-1/2 z-10 hidden md:inline-flex size-11 items-center justify-center text-mm-ink motion-reduce:transition-none"
             >
               <ChevronRight
-                className="size-9 drop-shadow-[0_2px_6px_rgba(42,24,16,0.3)] transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:translate-x-1 group-active:scale-90"
+                className="size-9 transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:translate-x-1 group-active:scale-90"
                 strokeWidth={1.5}
               />
             </button>
