@@ -1,0 +1,156 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import siteData from "@/data/site.json";
+
+export function WaysToSpendDaySection() {
+  const cards = siteData.home.waysToSpendDay.cards;
+  const [activeIdx, setActiveIdx] = useState(0);
+  const [offsetPx, setOffsetPx] = useState(0);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const touchStartX = useRef<number | null>(null);
+
+  const nextCard = () => setActiveIdx((prev) => (prev + 1) % cards.length);
+  const prevCard = () => setActiveIdx((prev) => (prev - 1 + cards.length) % cards.length);
+
+  useEffect(() => {
+    const updateOffset = () => {
+      const track = trackRef.current;
+      const target = track?.children[activeIdx] as HTMLElement | undefined;
+      if (target) {
+        setOffsetPx(target.offsetLeft);
+      }
+    };
+
+    updateOffset();
+    window.addEventListener("resize", updateOffset);
+    return () => window.removeEventListener("resize", updateOffset);
+  }, [activeIdx]);
+
+  const onTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    touchStartX.current = e.touches[0]?.clientX ?? null;
+  };
+
+  const onTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (touchStartX.current === null) return;
+    const endX = e.changedTouches[0]?.clientX ?? touchStartX.current;
+    const delta = touchStartX.current - endX;
+    touchStartX.current = null;
+    if (Math.abs(delta) > 40) {
+      if (delta > 0) nextCard();
+      else prevCard();
+    }
+  };
+
+  return (
+    <section className="bg-mm-paper text-mm-ink py-[var(--section-py)] overflow-hidden">
+      <div className="mx-auto max-w-[1440px] px-[var(--gutter-x)]">
+        {/* Header Row */}
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-12 md:items-end mb-10 md:mb-12">
+          <div className="md:col-span-7">
+            <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-mm-soft mb-3">
+              {siteData.home.waysToSpendDay.eyebrow}
+            </p>
+            <div className="flex flex-wrap items-baseline gap-x-4">
+              <h2 className="font-display text-[clamp(30px,3.2vw,44px)] font-normal uppercase leading-[1.1] text-mm-ink">
+                {siteData.home.waysToSpendDay.title}
+              </h2>
+              <span className="font-script text-[clamp(30px,3vw,42px)] leading-[0.6] text-mm-botanical">
+                {siteData.home.waysToSpendDay.script}
+              </span>
+            </div>
+            <p className="mt-4 text-sm md:text-[15px] leading-relaxed text-mm-soft max-w-xl">
+              {siteData.home.waysToSpendDay.intro}
+            </p>
+          </div>
+
+          {/* Unified Controls (Mobile & Desktop) */}
+          <div className="flex md:col-span-5 items-center justify-between md:justify-end gap-5">
+            <span className="text-xs font-medium tracking-[0.14em] tabular-nums">
+              {String(activeIdx + 1).padStart(2, "0")} / {String(cards.length).padStart(2, "0")}
+            </span>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={prevCard}
+                aria-label="Previous experience"
+                className="inline-flex size-11 items-center justify-center rounded-full border border-mm-ink/25 text-mm-ink transition-colors duration-200 hover:bg-mm-ink hover:text-white active:scale-95"
+              >
+                <ArrowLeft className="size-4" strokeWidth={1.5} />
+              </button>
+              <button
+                type="button"
+                onClick={nextCard}
+                aria-label="Next experience"
+                className="inline-flex size-11 items-center justify-center rounded-full border border-mm-ink/25 text-mm-ink transition-colors duration-200 hover:bg-mm-ink hover:text-white active:scale-95"
+              >
+                <ArrowRight className="size-4" strokeWidth={1.5} />
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Unified Sliding Rail with Peeking Next Card (Mobile & Desktop) */}
+        <div
+          className="overflow-hidden touch-pan-y"
+          onTouchStart={onTouchStart}
+          onTouchEnd={onTouchEnd}
+        >
+          <div
+            ref={trackRef}
+            className="flex gap-4 md:gap-5 transition-transform duration-[550ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
+            style={{
+              transform: `translate3d(-${offsetPx}px, 0, 0)`,
+            }}
+          >
+            {cards.map((card, idx) => (
+              <article
+                key={card.title}
+                onClick={() => setActiveIdx(idx)}
+                className={`w-[78vw] sm:w-[54%] md:w-[34%] shrink-0 cursor-pointer rounded-card border border-mm-ink/12 bg-white/70 p-3.5 md:p-4 transition-[opacity,transform,border-color] duration-500 ${
+                  idx === activeIdx
+                    ? "opacity-100 border-mm-accent/40 shadow-[0_14px_34px_rgba(42,24,16,0.08)]"
+                    : "opacity-75 hover:opacity-100"
+                }`}
+              >
+                <div className="overflow-hidden rounded-image mb-3.5 md:mb-4">
+                  <img
+                    src={card.image}
+                    alt={card.title}
+                    loading="lazy"
+                    className="aspect-[4/5] w-full object-cover transition-transform duration-700 hover:scale-105"
+                  />
+                </div>
+                <div className="flex flex-wrap gap-1.5 md:gap-2 mb-2 md:mb-2.5">
+                  {card.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="text-[10px] md:text-[10.5px] uppercase tracking-[0.12em] md:tracking-[0.14em] text-mm-soft border border-mm-ink/15 px-2.5 py-0.5 rounded-full"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+                <h3 className="font-display text-2xl uppercase text-mm-ink">
+                  {card.title}
+                </h3>
+                <p className="mt-1.5 text-xs md:text-[13px] leading-relaxed text-mm-soft">
+                  {card.blurb}
+                </p>
+              </article>
+            ))}
+          </div>
+
+          {/* Unified Progress Bar */}
+          <div className="mt-6 md:mt-8 h-[2px] w-full bg-mm-ink/10 overflow-hidden">
+            <div
+              className="h-full bg-mm-accent transition-[width] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              style={{ width: `${((activeIdx + 1) / cards.length) * 100}%` }}
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

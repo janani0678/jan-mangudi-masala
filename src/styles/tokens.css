@@ -1,0 +1,35 @@
+:root {
+  /* Palette — Chettinad Heritage Luxury (1:1 Pier88 Contrast Logic) */
+  --mm-paper: #FAF6F0;
+  --mm-surface: #FFFFFF;
+  --mm-sand: #F2E9DC;
+  --mm-wash: #EAE0D1;
+  --mm-ink: #2A1810;
+  --mm-ink-76: rgba(42, 24, 16, 0.76);
+  --mm-ink-58: rgba(42, 24, 16, 0.58);
+  --mm-soft: #6E5B50;
+  --mm-accent: #A43B2E;
+  --mm-accent-hover: #862D22;
+  --mm-botanical: #5D7A52;
+  --mm-brass: #B5893D;
+  --mm-dark: #140B08;
+  --mm-line: rgba(42, 24, 16, 0.14);
+  --mm-line-dark: rgba(250, 246, 240, 0.24);
+
+  /* Layout & Spacing */
+  --container-max: 1280px;
+  --container-narrow: 1140px;
+  --gutter-x: clamp(20px, 4.2vw, 60px);
+  --section-py: clamp(64px, 8vw, 128px);
+  --food-card-peek: clamp(44px, 5vw, 72px);
+  --food-track-gap: 20px;
+
+  /* Motion Curves & Durations (Extracted from Pier88 + Emil Kowalski Craft Standards) */
+  --mm-ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --mm-ease-ui: cubic-bezier(0.23, 1, 0.32, 1);
+  --mm-ease-overlay-text: cubic-bezier(0.14, 0.85, 0.2, 1);
+  --mm-ease-overlay-img: cubic-bezier(0.08, 0.94, 0.12, 1);
+  --mm-duration-reveal: 1.05s;
+  --mm-duration-interact: 0.55s;
+  --mm-duration-ui: 0.22s;
+}
