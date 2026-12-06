@@ -28,7 +28,7 @@ export default function EventsPage() {
             {events.map((ev) => (
               <article
                 key={ev.number}
-                className="flex flex-col overflow-hidden rounded-card border border-mm-ink/12 bg-white"
+                className="flex flex-col overflow-hidden rounded-card border border-mm-ink/[12%] bg-white"
               >
                 <div className="relative overflow-hidden">
                   <img

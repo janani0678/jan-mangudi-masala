@@ -86,7 +86,7 @@ export function ContactPageClient() {
               </div>
             </div>
 
-            <div className="border-t border-mm-ink/12 pt-6 space-y-2 text-sm">
+            <div className="border-t border-mm-ink/[12%] pt-6 space-y-2 text-sm">
               <p className="text-xs uppercase tracking-[0.16em] text-mm-soft mb-3">
                 Opening Hours
               </p>
@@ -100,7 +100,7 @@ export function ContactPageClient() {
           </div>
 
           {/* Right: 3-Step Sequential Contact Form (POSTs to Formspree) */}
-          <div className="lg:col-span-7 rounded-card border border-mm-ink/12 bg-mm-sand/60 p-6 md:p-10">
+          <div className="lg:col-span-7 rounded-card border border-mm-ink/[12%] bg-mm-sand/60 p-6 md:p-10">
             <p className="text-[11px] uppercase tracking-[0.2em] text-mm-soft mb-2">
               Contact Us • Step {status === "success" ? 3 : step} of 3
             </p>

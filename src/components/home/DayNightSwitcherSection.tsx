@@ -18,7 +18,7 @@ export function DayNightSwitcherSection() {
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
           {/* Primary Large Visual */}
           <div className="lg:col-span-6">
-            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-image border border-mm-ink/12">
+            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-image border border-mm-ink/[12%]">
               <img
                 key={current.image}
                 src={current.image}

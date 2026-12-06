@@ -185,7 +185,7 @@ export function WaysToSpendDaySection() {
                 className="w-[78vw] sm:w-[54%] md:w-[34%] shrink-0 cursor-pointer"
               >
                 <div
-                  className={`rounded-card border border-mm-ink/12 bg-white/70 p-3.5 md:p-4 transition-[opacity,transform,border-color] duration-500 ${
+                  className={`rounded-card border border-mm-ink/[12%] bg-white/70 p-3.5 md:p-4 transition-[opacity,transform,border-color] duration-500 ${
                     idx === activeIdx
                       ? "opacity-100 border-mm-accent/40 shadow-[0_14px_34px_rgba(42,24,16,0.08)]"
                       : "opacity-75 hover:opacity-100"

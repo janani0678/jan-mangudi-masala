@@ -6,8 +6,8 @@
 
 @layer base {
   html {
-    background-color: var(--mm-paper);
-    color: var(--mm-ink);
+    background-color: rgb(var(--mm-paper));
+    color: rgb(var(--mm-ink));
     font-family: var(--font-sans), "Plus Jakarta Sans", -apple-system, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -15,13 +15,13 @@
   }
 
   body {
-    background-color: var(--mm-paper);
-    color: var(--mm-ink);
+    background-color: rgb(var(--mm-paper));
+    color: rgb(var(--mm-ink));
     overflow-x: clip;
   }
 
   ::selection {
-    background-color: var(--mm-accent);
+    background-color: rgb(var(--mm-accent));
     color: #ffffff;
   }
 }
@@ -70,7 +70,7 @@
   inset: 100% 0 auto;
   z-index: -1;
   height: 125%;
-  background: var(--mm-accent);
+  background: rgb(var(--mm-accent));
   border-radius: 50% 50% 0 0 / 18% 18% 0 0;
   transition: transform 0.7s var(--mm-ease-editorial);
 }
@@ -79,7 +79,7 @@
   .mm-wave-btn:hover,
   .mm-wave-btn:focus-visible {
     color: #ffffff;
-    border-color: var(--mm-accent);
+    border-color: rgb(var(--mm-accent));
     transform: translateY(-3px);
   }
 

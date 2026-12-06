@@ -24,7 +24,7 @@ export function MenuPageClient() {
       <section className="bg-mm-paper text-mm-ink py-[var(--section-py)]">
         <div className="mx-auto max-w-[1140px] px-[var(--gutter-x)]">
           {/* Sticky Category Navigation */}
-          <div className="sticky top-[68px] z-30 -mx-[var(--gutter-x)] px-[var(--gutter-x)] py-4 bg-mm-paper/95 backdrop-blur-md border-b border-mm-ink/12 mb-12">
+          <div className="sticky top-[68px] z-30 -mx-[var(--gutter-x)] px-[var(--gutter-x)] py-4 bg-mm-paper/95 backdrop-blur-md border-b border-mm-ink/[12%] mb-12">
             <div className="flex flex-wrap gap-2.5">
               {categories.map((cat) => (
                 <button
@@ -54,7 +54,7 @@ export function MenuPageClient() {
           </div>
 
           {/* 2-Column Editorial Item Rows */}
-          <div className="grid grid-cols-1 gap-x-12 gap-y-8 md:grid-cols-2 border-t border-mm-ink/12 pt-8">
+          <div className="grid grid-cols-1 gap-x-12 gap-y-8 md:grid-cols-2 border-t border-mm-ink/[12%] pt-8">
             {current.items.map((item) => (
               <article
                 key={item.name}

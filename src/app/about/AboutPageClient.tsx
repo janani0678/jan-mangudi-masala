@@ -79,7 +79,7 @@ export function AboutPageClient() {
                 type="button"
                 onClick={() => setSelectedCard(i)}
                 className={`group text-left rounded-card border p-2.5 bg-white transition-[transform,border-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                  selectedCard === i ? "border-mm-accent" : "border-mm-ink/12"
+                  selectedCard === i ? "border-mm-accent" : "border-mm-ink/[12%]"
                 }`}
                 style={{
                   transform: gathered
@@ -103,7 +103,7 @@ export function AboutPageClient() {
             ))}
           </div>
 
-          <div className="mt-10 rounded-card border border-mm-ink/12 bg-white/80 p-6 max-w-2xl">
+          <div className="mt-10 rounded-card border border-mm-ink/[12%] bg-white/80 p-6 max-w-2xl">
             <p className="text-xs uppercase tracking-[0.16em] text-mm-accent mb-1">
               {cards[selectedCard].label} — {cards[selectedCard].title}
             </p>
@@ -138,7 +138,7 @@ export function AboutPageClient() {
             <p className="text-sm md:text-base leading-relaxed text-mm-soft max-w-xl">
               {siteData.about.chef.copy}
             </p>
-            <ul className="border-t border-mm-ink/12 pt-5 space-y-2 text-sm italic text-mm-ink/75">
+            <ul className="border-t border-mm-ink/[12%] pt-5 space-y-2 text-sm italic text-mm-ink/75">
               {siteData.about.directionLines.map((line) => (
                 <li key={line}>{line}</li>
               ))}

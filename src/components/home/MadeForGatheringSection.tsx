@@ -111,7 +111,7 @@ export function MadeForGatheringSection() {
 
         {/* Unified Interactive Numbered List + Large Swapping Dish Showcase (Mobile & Desktop) */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center">
-          <div className="order-2 md:order-1 md:col-span-7 divide-y divide-mm-ink/12 border-y border-mm-ink/12">
+          <div className="order-2 md:order-1 md:col-span-7 divide-y divide-mm-ink/[12%] border-y border-mm-ink/[12%]">
             {dishes.map((dish, idx) => {
               const isActive = idx === activeIdx;
               return (

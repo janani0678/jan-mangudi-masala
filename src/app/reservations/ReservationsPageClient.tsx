@@ -73,7 +73,7 @@ export function ReservationsPageClient() {
               Book via WhatsApp
             </a>
 
-            <div className="border-t border-mm-ink/12 pt-6 space-y-2 text-sm">
+            <div className="border-t border-mm-ink/[12%] pt-6 space-y-2 text-sm">
               <p className="text-xs uppercase tracking-[0.16em] text-mm-soft mb-3">
                 Opening Hours
               </p>
@@ -87,7 +87,7 @@ export function ReservationsPageClient() {
           </div>
 
           {/* Right Reservation Form (POSTs to Formspree) */}
-          <div className="lg:col-span-7 rounded-card border border-mm-ink/12 bg-mm-sand/60 p-6 md:p-10">
+          <div className="lg:col-span-7 rounded-card border border-mm-ink/[12%] bg-mm-sand/60 p-6 md:p-10">
             {status === "success" ? (
               <div className="py-12 text-center space-y-4">
                 <CheckCircle2 className="size-10 text-mm-botanical mx-auto" strokeWidth={1.5} />
