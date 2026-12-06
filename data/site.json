@@ -208,7 +208,13 @@
     "featureRitual": {
       "eyebrow": "When afternoon softens",
       "title": "Filter Kaapi",
-      "copy": "Our afternoon ritual marks the turn of the day: freshly roasted Kumbakonam decoction, frothed milk poured in brass, and crisp small plates straight from cast iron."
+      "script": "an afternoon ritual",
+      "copy": "Our afternoon ritual marks the turn of the day: freshly roasted Kumbakonam decoction, frothed milk poured in brass, and crisp small plates straight from cast iron.",
+      "steps": [
+        { "number": "01", "label": "Stone-Ground", "caption": "Peppercorns and curry leaf roasted each dawn" },
+        { "number": "02", "label": "Frothed in Brass", "caption": "Kumbakonam decoction poured tall in a davara" },
+        { "number": "03", "label": "Cast-Iron Finish", "caption": "Kavuni arisi halwa, warm from the kitchen" }
+      ]
     },
     "masterpieces": {
       "eyebrow": "The Masterpieces",
