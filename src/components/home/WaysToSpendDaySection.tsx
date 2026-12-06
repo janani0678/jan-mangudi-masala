@@ -171,30 +171,30 @@ export function WaysToSpendDaySection() {
                       className="aspect-[4/5] w-full object-cover transition-transform duration-700 hover:scale-105"
                     />
                     {idx === activeIdx && (
-                      <>
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            prevCard();
-                          }}
-                          aria-label="Previous experience"
-                          className="absolute left-3 top-1/2 -translate-y-1/2 inline-flex size-9 md:size-10 items-center justify-center rounded-full bg-white/90 text-mm-ink shadow-[0_6px_16px_rgba(42,24,16,0.25)] backdrop-blur-sm transition-colors duration-200 hover:bg-white active:scale-95"
-                        >
-                          <ArrowLeft className="size-4" strokeWidth={1.5} />
-                        </button>
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            nextCard();
-                          }}
-                          aria-label="Next experience"
-                          className="absolute right-3 top-1/2 -translate-y-1/2 inline-flex size-9 md:size-10 items-center justify-center rounded-full bg-white/90 text-mm-ink shadow-[0_6px_16px_rgba(42,24,16,0.25)] backdrop-blur-sm transition-colors duration-200 hover:bg-white active:scale-95"
-                        >
-                          <ArrowRight className="size-4" strokeWidth={1.5} />
-                        </button>
-                      </>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          nextCard();
+                        }}
+                        aria-label="Next experience"
+                        className="absolute bottom-3 right-3 inline-flex size-11 md:size-12 items-center justify-center rounded-full border border-[rgba(181,137,61,0.55)] bg-mm-ink/85 text-mm-brass backdrop-blur-sm transition-[background-color,border-color,transform] duration-200 hover:bg-mm-ink hover:border-mm-brass active:scale-95"
+                      >
+                        <ArrowRight className="size-4" strokeWidth={1.5} />
+                      </button>
+                    )}
+                    {idx === activeIdx + 2 && (
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          prevCard();
+                        }}
+                        aria-label="Previous experience"
+                        className="absolute bottom-3 left-3 inline-flex size-11 md:size-12 items-center justify-center rounded-full border border-[rgba(181,137,61,0.55)] bg-mm-ink/85 text-mm-brass backdrop-blur-sm transition-[background-color,border-color,transform] duration-200 hover:bg-mm-ink hover:border-mm-brass active:scale-95"
+                      >
+                        <ArrowLeft className="size-4" strokeWidth={1.5} />
+                      </button>
                     )}
                   </div>
                   <div className="flex flex-wrap gap-1.5 md:gap-2 mb-2 md:mb-2.5">
