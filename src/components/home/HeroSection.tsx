@@ -11,7 +11,6 @@ gsap.registerPlugin(ScrollTrigger);
 export function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const bgRef = useRef<HTMLDivElement>(null);
-  const plateRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLDivElement>(null);
 
   useGSAP(
@@ -26,30 +25,9 @@ export function HeroSection() {
         ease: "power3.out",
       });
 
-      gsap.from(plateRef.current, {
-        opacity: 0,
-        y: 44,
-        scale: 0.94,
-        duration: 1.15,
-        delay: 0.15,
-        ease: "power3.out",
-      });
-
       gsap.to(bgRef.current, {
         yPercent: 12,
         scale: 1.08,
-        ease: "none",
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top top",
-          end: "bottom top",
-          scrub: true,
-        },
-      });
-
-      gsap.to(plateRef.current, {
-        yPercent: -18,
-        rotate: 4,
         ease: "none",
         scrollTrigger: {
           trigger: sectionRef.current,
@@ -89,18 +67,6 @@ export function HeroSection() {
         <h1 className="font-display text-[clamp(38px,6.4vw,92px)] font-normal uppercase leading-[0.94] tracking-[0.02em] text-white">
           {siteData.home.hero.headline}
         </h1>
-      </div>
-
-      {/* Floating Signature Platter Anchored Low */}
-      <div
-        ref={plateRef}
-        className="relative z-10 mx-auto w-[min(78vw,340px)] md:w-[min(34vw,430px)] -mb-14 md:-mb-20 will-change-transform"
-      >
-        <img
-          src={siteData.images.heroPlatter.src}
-          alt={siteData.images.heroPlatter.alt}
-          className="aspect-square w-full rounded-full object-cover shadow-[0_32px_70px_rgba(0,0,0,0.55)] border border-mm-brass/30 mm-animate-float"
-        />
       </div>
     </section>
   );
