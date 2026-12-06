@@ -138,11 +138,29 @@ export function WaysToSpendDaySection() {
         </div>
 
         {/* Unified Sliding Rail with Peeking Next Card (Mobile & Desktop) */}
-        <div
-          className="overflow-hidden touch-pan-y"
-          onTouchStart={onTouchStart}
-          onTouchEnd={onTouchEnd}
-        >
+        <div className="relative">
+          <button
+            type="button"
+            onClick={prevCard}
+            aria-label="Previous experience"
+            className="absolute left-0 top-[40%] -translate-x-1/2 -translate-y-1/2 z-10 hidden md:inline-flex size-12 items-center justify-center rounded-full border border-[rgba(181,137,61,0.55)] bg-[rgba(42,24,16,0.88)] text-mm-brass shadow-[0_8px_20px_rgba(42,24,16,0.35)] transition-[background-color,border-color,transform] duration-200 hover:bg-mm-ink hover:border-mm-brass active:scale-95"
+          >
+            <ArrowLeft className="size-4" strokeWidth={1.5} />
+          </button>
+          <button
+            type="button"
+            onClick={nextCard}
+            aria-label="Next experience"
+            className="absolute right-0 top-[40%] translate-x-1/2 -translate-y-1/2 z-10 hidden md:inline-flex size-12 items-center justify-center rounded-full border border-[rgba(181,137,61,0.55)] bg-[rgba(42,24,16,0.88)] text-mm-brass shadow-[0_8px_20px_rgba(42,24,16,0.35)] transition-[background-color,border-color,transform] duration-200 hover:bg-mm-ink hover:border-mm-brass active:scale-95"
+          >
+            <ArrowRight className="size-4" strokeWidth={1.5} />
+          </button>
+
+          <div
+            className="overflow-hidden touch-pan-y"
+            onTouchStart={onTouchStart}
+            onTouchEnd={onTouchEnd}
+          >
           <div
             ref={trackRef}
             className="flex gap-4 md:gap-5 transition-transform duration-[550ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
@@ -163,39 +181,13 @@ export function WaysToSpendDaySection() {
                       : "opacity-75 hover:opacity-100"
                   }`}
                 >
-                  <div className="relative overflow-hidden rounded-image mb-3.5 md:mb-4">
+                  <div className="overflow-hidden rounded-image mb-3.5 md:mb-4">
                     <img
                       src={card.image}
                       alt={card.title}
                       loading="lazy"
                       className="aspect-[4/5] w-full object-cover transition-transform duration-700 hover:scale-105"
                     />
-                    {idx === activeIdx && (
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          nextCard();
-                        }}
-                        aria-label="Next experience"
-                        className="absolute bottom-3 right-3 inline-flex size-11 md:size-12 items-center justify-center rounded-full border border-[rgba(181,137,61,0.55)] bg-[rgba(42,24,16,0.85)] text-mm-brass backdrop-blur-sm transition-[background-color,border-color,transform] duration-200 hover:bg-mm-ink hover:border-mm-brass active:scale-95"
-                      >
-                        <ArrowRight className="size-4" strokeWidth={1.5} />
-                      </button>
-                    )}
-                    {idx === activeIdx + 2 && (
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          prevCard();
-                        }}
-                        aria-label="Previous experience"
-                        className="absolute bottom-3 left-3 inline-flex size-11 md:size-12 items-center justify-center rounded-full border border-[rgba(181,137,61,0.55)] bg-[rgba(42,24,16,0.85)] text-mm-brass backdrop-blur-sm transition-[background-color,border-color,transform] duration-200 hover:bg-mm-ink hover:border-mm-brass active:scale-95"
-                      >
-                        <ArrowLeft className="size-4" strokeWidth={1.5} />
-                      </button>
-                    )}
                   </div>
                   <div className="flex flex-wrap gap-1.5 md:gap-2 mb-2 md:mb-2.5">
                     {card.tags.map((tag) => (
@@ -224,6 +216,7 @@ export function WaysToSpendDaySection() {
               className="h-full bg-mm-accent transition-[width] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
               style={{ width: `${((activeIdx + 1) / cards.length) * 100}%` }}
             />
+          </div>
           </div>
         </div>
       </div>
