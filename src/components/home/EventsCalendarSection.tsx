@@ -1,8 +1,8 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -58,6 +58,25 @@ export function EventsCalendarSection() {
     });
   };
 
+  const [atStart, setAtStart] = useState(true);
+  const [atEnd, setAtEnd] = useState(false);
+
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    const updateEdges = () => {
+      setAtStart(track.scrollLeft <= 4);
+      setAtEnd(track.scrollLeft >= track.scrollWidth - track.clientWidth - 4);
+    };
+    updateEdges();
+    track.addEventListener("scroll", updateEdges, { passive: true });
+    window.addEventListener("resize", updateEdges);
+    return () => {
+      track.removeEventListener("scroll", updateEdges);
+      window.removeEventListener("resize", updateEdges);
+    };
+  }, []);
+
   return (
     <section
       ref={sectionRef}
@@ -83,36 +102,45 @@ export function EventsCalendarSection() {
               </span>
             </div>
           </div>
-          <div className="lg:col-span-5 flex items-end justify-between gap-6">
+          <div className="lg:col-span-5 flex items-end">
             <p className="text-sm leading-relaxed text-white/70 max-w-sm">
               {siteData.home.eventsCalendar.intro}
             </p>
-            <div className="hidden sm:flex shrink-0 gap-2">
-              <button
-                type="button"
-                aria-label="Scroll to previous evening"
-                onClick={() => scrollByCard(-1)}
-                className="flex size-10 items-center justify-center rounded-full border border-white/20 text-white/70 transition-colors duration-200 hover:border-white/60 hover:text-white motion-reduce:transition-none"
-              >
-                <ArrowLeft className="size-4" strokeWidth={1.5} />
-              </button>
-              <button
-                type="button"
-                aria-label="Scroll to next evening"
-                onClick={() => scrollByCard(1)}
-                className="flex size-10 items-center justify-center rounded-full border border-white/20 text-white/70 transition-colors duration-200 hover:border-white/60 hover:text-white motion-reduce:transition-none"
-              >
-                <ArrowRight className="size-4" strokeWidth={1.5} />
-              </button>
-            </div>
           </div>
         </div>
 
         {/* Ticket-stub strip: each evening rendered as a tear-off invitation */}
-        <div
-          ref={trackRef}
-          className="no-scrollbar flex gap-5 md:gap-7 overflow-x-auto snap-x snap-mandatory scroll-px-5 lg:scroll-px-0 pb-3 -mx-5 px-5 lg:mx-0 lg:px-0"
-        >
+        <div className="relative">
+          {!atStart && (
+            <button
+              type="button"
+              aria-label="Scroll to previous evening"
+              onClick={() => scrollByCard(-1)}
+              className="group absolute left-0 top-1/2 -translate-x-[130%] -translate-y-1/2 z-10 hidden md:inline-flex size-11 items-center justify-center text-white motion-reduce:transition-none"
+            >
+              <ChevronLeft
+                className="size-9 transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:-translate-x-1 group-active:scale-90"
+                strokeWidth={1.5}
+              />
+            </button>
+          )}
+          {!atEnd && (
+            <button
+              type="button"
+              aria-label="Scroll to next evening"
+              onClick={() => scrollByCard(1)}
+              className="group absolute right-0 top-1/2 translate-x-[130%] -translate-y-1/2 z-10 hidden md:inline-flex size-11 items-center justify-center text-white motion-reduce:transition-none"
+            >
+              <ChevronRight
+                className="size-9 transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:translate-x-1 group-active:scale-90"
+                strokeWidth={1.5}
+              />
+            </button>
+          )}
+          <div
+            ref={trackRef}
+            className="no-scrollbar flex gap-5 md:gap-7 overflow-x-auto snap-x snap-mandatory scroll-px-5 lg:scroll-px-0 pb-3 -mx-5 px-5 lg:mx-0 lg:px-0"
+          >
           {events.map((ev, idx) => (
             <article
               key={ev.number}
@@ -174,6 +202,7 @@ export function EventsCalendarSection() {
               />
             </article>
           ))}
+          </div>
         </div>
 
         <div className="mt-8 md:mt-10 flex justify-center lg:justify-start">
