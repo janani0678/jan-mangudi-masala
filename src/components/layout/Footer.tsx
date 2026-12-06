@@ -1,7 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { ChevronRight, Instagram, MessageCircle, MapPin } from "lucide-react";
+import {
+  ChevronRight,
+  Instagram,
+  MessageCircle,
+  MapPin,
+  BookOpen,
+  Images,
+  CalendarDays,
+  type LucideIcon,
+} from "lucide-react";
 import {
   Accordion,
   AccordionContent,
@@ -10,10 +19,23 @@ import {
 } from "@/components/ui/accordion";
 import siteData from "@/data/site.json";
 
+const PANEL_ICONS: Record<string, LucideIcon> = {
+  "our-story": BookOpen,
+  gallery: Images,
+  events: CalendarDays,
+  instagram: Instagram,
+};
+
 export function Footer() {
   return (
-    <footer className="bg-mm-dark text-mm-paper pt-20 pb-28 md:pb-14">
-      <div className="mx-auto max-w-[1280px] px-[var(--gutter-x)]">
+    <footer className="relative bg-mm-dark text-mm-paper pt-20 pb-28 md:pb-14 overflow-hidden">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_18%_0%,rgba(181,137,61,0.13),transparent_58%)]"
+      />
+      <span className="mm-light-wash opacity-60" aria-hidden="true" />
+
+      <div className="relative z-10 mx-auto max-w-[1280px] px-[var(--gutter-x)]">
         {/* Heading Block */}
         <div className="mb-12 md:mb-16 max-w-2xl">
           <p className="text-[11px] uppercase tracking-[0.2em] text-mm-brass mb-3">
@@ -31,10 +53,19 @@ export function Footer() {
           defaultValue={siteData.footer.panels[0].id}
           className="border-t border-white/25"
         >
-          {siteData.footer.panels.map((panel) => (
+          {siteData.footer.panels.map((panel) => {
+            const Icon = PANEL_ICONS[panel.id];
+            return (
             <AccordionItem key={panel.id} value={panel.id}>
               <AccordionTrigger className="font-display text-2xl md:text-4xl uppercase tracking-[0.03em] text-mm-paper hover:text-mm-brass">
-                {panel.title}
+                <span className="flex items-center gap-4 md:gap-5">
+                  {Icon && (
+                    <span className="inline-flex size-9 md:size-11 shrink-0 items-center justify-center rounded-full border border-[rgba(181,137,61,0.35)] text-mm-brass">
+                      <Icon className="size-4 md:size-5" strokeWidth={1.4} />
+                    </span>
+                  )}
+                  {panel.title}
+                </span>
               </AccordionTrigger>
               <AccordionContent>
                 <div className="grid grid-cols-1 gap-6 md:grid-cols-12 md:items-end pt-1">
@@ -70,7 +101,8 @@ export function Footer() {
                 </div>
               </AccordionContent>
             </AccordionItem>
-          ))}
+            );
+          })}
         </Accordion>
 
         {/* Bottom Identity & Utility Bar */}

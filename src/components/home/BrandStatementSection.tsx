@@ -38,10 +38,32 @@ export function BrandStatementSection() {
   return (
     <section
       ref={sectionRef}
-      className="relative bg-mm-sand text-mm-ink min-h-[185vh]"
+      className="relative bg-mm-sand text-mm-ink min-h-[185vh] overflow-hidden"
     >
-      <div className="sticky top-0 min-h-[100svh] flex flex-col items-center justify-center px-[var(--gutter-x)] text-center">
-        <p className="text-[10.5px] md:text-[11px] font-medium uppercase tracking-[0.2em] text-mm-soft mb-6">
+      <div className="sticky top-0 min-h-[100svh] flex flex-col items-center justify-center px-[var(--gutter-x)] text-center overflow-hidden">
+        <span className="mm-light-wash opacity-50" aria-hidden="true" />
+
+        {/* Corner Botanical Flourishes */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 160 160"
+          className="pointer-events-none absolute -left-10 -top-10 h-40 w-40 text-[rgba(181,137,61,0.15)] md:h-56 md:w-56"
+        >
+          <path d="M20 20C60 10 110 40 140 100" fill="none" stroke="currentColor" strokeWidth="1" />
+          <path d="M40 14C66 36 78 66 76 104" fill="none" stroke="currentColor" strokeWidth="0.8" />
+          <circle cx="140" cy="100" r="3" fill="currentColor" />
+        </svg>
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 160 160"
+          className="pointer-events-none absolute -right-10 -bottom-10 h-40 w-40 rotate-180 text-[rgba(181,137,61,0.15)] md:h-56 md:w-56"
+        >
+          <path d="M20 20C60 10 110 40 140 100" fill="none" stroke="currentColor" strokeWidth="1" />
+          <path d="M40 14C66 36 78 66 76 104" fill="none" stroke="currentColor" strokeWidth="0.8" />
+          <circle cx="140" cy="100" r="3" fill="currentColor" />
+        </svg>
+
+        <p className="relative text-[10.5px] md:text-[11px] font-medium uppercase tracking-[0.2em] text-mm-soft mb-6">
           {siteData.home.brandStatement.eyebrow}
         </p>
 
@@ -64,7 +86,12 @@ export function BrandStatementSection() {
         </div>
 
         {/* Decorative Drifting Botanical / Spice Ornament */}
-        <div className="mt-8 flex flex-col items-center gap-3">
+        <div className="relative mt-8 flex flex-col items-center gap-3">
+          <div className="absolute top-[22px] left-1/2 flex w-[min(68vw,420px)] -translate-x-1/2 items-center justify-between" aria-hidden="true">
+            <span className="h-px flex-1 bg-[rgba(93,122,82,0.25)]" />
+            <span className="mx-4 h-1 w-1 rotate-45 bg-[rgba(93,122,82,0.4)]" />
+            <span className="h-px flex-1 bg-[rgba(93,122,82,0.25)]" />
+          </div>
           <svg
             width="44"
             height="44"

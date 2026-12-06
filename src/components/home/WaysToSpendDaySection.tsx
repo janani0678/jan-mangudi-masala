@@ -2,14 +2,55 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
 import siteData from "@/data/site.json";
+
+gsap.registerPlugin(ScrollTrigger);
 
 export function WaysToSpendDaySection() {
   const cards = siteData.home.waysToSpendDay.cards;
   const [activeIdx, setActiveIdx] = useState(0);
   const [offsetPx, setOffsetPx] = useState(0);
+  const sectionRef = useRef<HTMLElement>(null);
+  const headerRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const touchStartX = useRef<number | null>(null);
+
+  useGSAP(
+    () => {
+      const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (prefersReduced) return;
+
+      gsap.from(headerRef.current, {
+        opacity: 0,
+        y: 24,
+        duration: 1,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top 80%",
+          once: true,
+        },
+      });
+
+      const cardEls = trackRef.current ? Array.from(trackRef.current.children) : [];
+      gsap.from(cardEls, {
+        opacity: 0,
+        y: 24,
+        duration: 0.8,
+        stagger: 0.08,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top 72%",
+          once: true,
+        },
+      });
+    },
+    { scope: sectionRef }
+  );
 
   const nextCard = () => setActiveIdx((prev) => (prev + 1) % cards.length);
   const prevCard = () => setActiveIdx((prev) => (prev - 1 + cards.length) % cards.length);
@@ -44,10 +85,33 @@ export function WaysToSpendDaySection() {
   };
 
   return (
-    <section className="bg-mm-paper text-mm-ink py-[var(--section-py)] overflow-hidden">
-      <div className="mx-auto max-w-[1440px] px-[var(--gutter-x)]">
+    <section
+      ref={sectionRef}
+      className="relative bg-mm-paper text-mm-ink py-[var(--section-py)] overflow-hidden"
+    >
+      {/* Soft Terracotta Corner Wash */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 -left-24 h-[360px] w-[360px] rounded-full bg-[radial-gradient(circle,rgba(181,137,61,0.12),transparent_70%)]"
+      />
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 120 120"
+        className="pointer-events-none absolute -right-6 top-10 h-24 w-24 text-[rgba(93,122,82,0.15)] hidden md:block"
+      >
+        <path
+          d="M60 10C38 28 28 50 60 110C92 50 82 28 60 10Z"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1"
+        />
+        <path d="M60 22V98" fill="none" stroke="currentColor" strokeWidth="1" />
+        <path d="M60 46L44 36M60 62L76 52M60 78L44 68" fill="none" stroke="currentColor" strokeWidth="0.9" />
+      </svg>
+
+      <div className="relative z-10 mx-auto max-w-[1440px] px-[var(--gutter-x)]">
         {/* Header Row */}
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-12 md:items-end mb-10 md:mb-12">
+        <div ref={headerRef} className="grid grid-cols-1 gap-6 md:grid-cols-12 md:items-end mb-10 md:mb-12">
           <div className="md:col-span-7">
             <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-mm-soft mb-3">
               {siteData.home.waysToSpendDay.eyebrow}
@@ -108,36 +172,40 @@ export function WaysToSpendDaySection() {
               <article
                 key={card.title}
                 onClick={() => setActiveIdx(idx)}
-                className={`w-[78vw] sm:w-[54%] md:w-[34%] shrink-0 cursor-pointer rounded-card border border-mm-ink/12 bg-white/70 p-3.5 md:p-4 transition-[opacity,transform,border-color] duration-500 ${
-                  idx === activeIdx
-                    ? "opacity-100 border-mm-accent/40 shadow-[0_14px_34px_rgba(42,24,16,0.08)]"
-                    : "opacity-75 hover:opacity-100"
-                }`}
+                className="w-[78vw] sm:w-[54%] md:w-[34%] shrink-0 cursor-pointer"
               >
-                <div className="overflow-hidden rounded-image mb-3.5 md:mb-4">
-                  <img
-                    src={card.image}
-                    alt={card.title}
-                    loading="lazy"
-                    className="aspect-[4/5] w-full object-cover transition-transform duration-700 hover:scale-105"
-                  />
+                <div
+                  className={`rounded-card border border-mm-ink/12 bg-white/70 p-3.5 md:p-4 transition-[opacity,transform,border-color] duration-500 ${
+                    idx === activeIdx
+                      ? "opacity-100 border-mm-accent/40 shadow-[0_14px_34px_rgba(42,24,16,0.08)]"
+                      : "opacity-75 hover:opacity-100"
+                  }`}
+                >
+                  <div className="overflow-hidden rounded-image mb-3.5 md:mb-4">
+                    <img
+                      src={card.image}
+                      alt={card.title}
+                      loading="lazy"
+                      className="aspect-[4/5] w-full object-cover transition-transform duration-700 hover:scale-105"
+                    />
+                  </div>
+                  <div className="flex flex-wrap gap-1.5 md:gap-2 mb-2 md:mb-2.5">
+                    {card.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="text-[10px] md:text-[10.5px] uppercase tracking-[0.12em] md:tracking-[0.14em] text-mm-soft border border-mm-ink/15 px-2.5 py-0.5 rounded-full"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                  <h3 className="font-display text-2xl uppercase text-mm-ink">
+                    {card.title}
+                  </h3>
+                  <p className="mt-1.5 text-xs md:text-[13px] leading-relaxed text-mm-soft">
+                    {card.blurb}
+                  </p>
                 </div>
-                <div className="flex flex-wrap gap-1.5 md:gap-2 mb-2 md:mb-2.5">
-                  {card.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="text-[10px] md:text-[10.5px] uppercase tracking-[0.12em] md:tracking-[0.14em] text-mm-soft border border-mm-ink/15 px-2.5 py-0.5 rounded-full"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-                <h3 className="font-display text-2xl uppercase text-mm-ink">
-                  {card.title}
-                </h3>
-                <p className="mt-1.5 text-xs md:text-[13px] leading-relaxed text-mm-soft">
-                  {card.blurb}
-                </p>
               </article>
             ))}
           </div>
