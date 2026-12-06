@@ -19,10 +19,6 @@ export function MasterpiecesCarouselSection() {
   const headerRef = useRef<HTMLDivElement>(null);
   const touchStartX = useRef<number | null>(null);
 
-  const canHover = () =>
-    typeof window !== "undefined" &&
-    window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-
   const pauseTimer = () => {
     if (timerRef.current) {
       clearInterval(timerRef.current);
@@ -128,8 +124,6 @@ export function MasterpiecesCarouselSection() {
       {/* Fanned Circular Masterpieces Stage */}
       <div
         className="relative z-10 h-[290px] sm:h-[430px] md:h-[580px] flex items-center justify-center touch-pan-y"
-        onMouseEnter={() => canHover() && pauseTimer()}
-        onMouseLeave={() => canHover() && startTimer()}
         onTouchStart={onTouchStart}
         onTouchEnd={onTouchEnd}
       >
