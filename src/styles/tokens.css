@@ -1,0 +1,55 @@
+:root {
+  /* Palette — Chettinad Heritage Luxury (1:1 Pier88 Contrast Logic) */
+  /* RGB triplets (not hex) so Tailwind's rgb(var(--x) / <alpha-value>) opacity
+     modifiers (e.g. bg-mm-ink/50) work — see tailwind.config.ts theme.colors.mm */
+  --mm-paper: 250 246 240;
+  --mm-surface: 255 255 255;
+  --mm-sand: 242 233 220;
+  --mm-wash: 234 224 209;
+  --mm-ink: 42 24 16;
+  --mm-ink-76: rgba(42, 24, 16, 0.76);
+  --mm-ink-58: rgba(42, 24, 16, 0.58);
+  --mm-soft: 110 91 80;
+  --mm-accent: 164 59 46;
+  --mm-accent-hover: 134 45 34;
+  --mm-botanical: 93 122 82;
+  --mm-brass: 181 137 61;
+  --mm-dark: 20 11 8;
+  --footer-brown: #3B2314;
+  --mm-line: rgba(42, 24, 16, 0.14);
+  --mm-line-dark: rgba(250, 246, 240, 0.24);
+
+  /* Layout & Spacing */
+  --container-max: 1280px;
+  --container-narrow: 1140px;
+  --header-h: 68px;
+  --gutter-x: clamp(20px, 4.2vw, 60px);
+  --section-py: clamp(64px, 8vw, 128px);
+  --food-card-peek: clamp(44px, 5vw, 72px);
+  --food-track-gap: 20px;
+
+  /* About page: cover-on-scroll sheet */
+  --mm-cover-peek: clamp(12px, 1.8svh, 20px);
+  --mm-cover-start-scale: 0.82;
+  --mm-cover-start-radius: 24px;
+
+  /* About footer: compact curtain bar height (one stacked heading row) */
+  --row-bar-h: clamp(48px, 6.5svh, 64px);
+
+  /* Motion Curves & Durations (Extracted from Pier88 + Emil Kowalski Craft Standards) */
+  --mm-ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --mm-ease-ui: cubic-bezier(0.23, 1, 0.32, 1);
+  --mm-ease-overlay-text: cubic-bezier(0.14, 0.85, 0.2, 1);
+  --mm-ease-overlay-img: cubic-bezier(0.08, 0.94, 0.12, 1);
+  --mm-duration-reveal: 1.05s;
+  --mm-duration-interact: 0.55s;
+  --mm-duration-ui: 0.22s;
+}
+
+/* Fixed header heights from the design system */
+@media (min-width: 768px) {
+  :root {
+    --header-h: 84px;
+    --row-bar-h: clamp(64px, 8svh, 76px);
+  }
+}
