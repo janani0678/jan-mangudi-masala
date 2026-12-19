@@ -150,10 +150,7 @@ export function MasterpiecesCarouselSection() {
                 zIndex: 10 - abs,
                 pointerEvents: visible && diff !== 0 ? "auto" : "none",
                 cursor: diff !== 0 && visible ? "pointer" : "default",
-                boxShadow:
-                  diff === 0
-                    ? "0 30px 60px -20px rgba(0,0,0,0.65), 0 0 0 2px rgba(181,137,61,0.65)"
-                    : "0 16px 32px -14px rgba(0,0,0,0.5), 0 0 0 1px rgba(250,246,240,0.14)",
+                boxShadow: "none",
               }}
             >
               <img
@@ -169,9 +166,6 @@ export function MasterpiecesCarouselSection() {
 
       {/* Active Plate Caption & Dot Indicators */}
       <div className="relative z-10 mx-auto max-w-[1360px] px-[var(--gutter-x)] text-center mt-8 md:mt-12">
-        <p className="text-[11px] font-medium uppercase tracking-[0.18em] tabular-nums text-mm-brass mb-2">
-          {String(active + 1).padStart(2, "0")} / {String(n).padStart(2, "0")}
-        </p>
         <h3 className="font-display text-2xl md:text-3xl uppercase tracking-[0.02em] text-mm-paper mb-2 transition-opacity duration-500">
           {current.name}
         </h3>

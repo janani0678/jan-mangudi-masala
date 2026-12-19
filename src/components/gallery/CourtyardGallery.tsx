@@ -1,30 +1,39 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Flip } from "gsap/Flip";
 import { useGSAP } from "@gsap/react";
+import { CuratedCinemaArchive } from "./CuratedCinemaArchive";
 
-gsap.registerPlugin(ScrollTrigger, Flip, useGSAP);
+gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 export type GalleryCategory = "ALL" | "CUISINE" | "ATMOSPHERE" | "RITUAL";
 
 export interface GalleryItem {
   id: string;
+  num: string;
+  eyebrow: string;
   title: string;
+  script: string;
   category: Exclude<GalleryCategory, "ALL">;
-  num?: string;
+  location: string;
+  arch: boolean;
+  cta: string;
   image: string;
-  note?: string;
+  note: string;
 }
 
 interface CourtyardGalleryProps {
   heroEyebrow?: string;
   heroTitle?: string;
-  heroIntro?: string;
-  heroImage: string;
-  kolamBgImage?: string;
+  heroScript?: string;
+  heroImage?: string;
+  walkLabel?: string;
+  walkHeading?: string;
+  walkHint?: string;
+  archiveEyebrow?: string;
+  archiveTitle?: string;
   categories?: GalleryCategory[];
   items: GalleryItem[];
 }
@@ -32,549 +41,509 @@ interface CourtyardGalleryProps {
 const DEFAULT_CATEGORIES: GalleryCategory[] = ["ALL", "CUISINE", "ATMOSPHERE", "RITUAL"];
 
 export function CourtyardGallery({
-  heroEyebrow = "GALLERY",
-  heroTitle = "COURTYARD MOMENTS",
-  heroIntro = "A visual journal of the plates, spice mortars, brass vessels, and sunlit afternoons that shape life at Mangudi Masala.",
-  heroImage,
-  kolamBgImage = "/images/gallery/kambi-kolam.png",
+  heroEyebrow = "Gallery Exhibition",
+  heroTitle = "Courtyard Moments",
+  heroScript = "Karaikudi to Madurai",
+  heroImage = "/images/gallery/courtyard-hero.jpg",
+  walkLabel = "Colonnade Exhibition Walk",
+  walkHeading = "Select a Chapter",
+  walkHint = "Scroll to expand · or click any panel",
+  archiveEyebrow = "Browse by Chapter",
+  archiveTitle = "Curated Archive",
   categories = DEFAULT_CATEGORIES,
   items,
 }: CourtyardGalleryProps) {
   const rootRef = useRef<HTMLDivElement>(null);
-  const gridRef = useRef<HTMLDivElement>(null);
-  const progressRef = useRef<HTMLDivElement>(null);
-  const modalCardRef = useRef<HTMLDivElement>(null);
-  const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const railRef = useRef<HTMLDivElement>(null);
+  const heroBgImgRef = useRef<HTMLImageElement>(null);
+  const walkSectionRef = useRef<HTMLElement>(null);
+  const walkFillRef = useRef<HTMLDivElement>(null);
+  const walkDiamondRef = useRef<HTMLDivElement>(null);
+  const panelRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const tabsContainerRef = useRef<HTMLDivElement>(null);
+  const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const tabBarRef = useRef<HTMLSpanElement>(null);
+  const lbCloseRef = useRef<HTMLButtonElement>(null);
   const lastFocusedRef = useRef<HTMLElement | null>(null);
-  const flipStateRef = useRef<Flip.FlipState | null>(null);
-  const readoutTriggersRef = useRef<ScrollTrigger[]>([]);
 
-  const [activeCategory, setActiveCategory] = useState<GalleryCategory>("ALL");
-  const [selectedItem, setSelectedItem] = useState<GalleryItem | null>(null);
-  const [liveReadout, setLiveReadout] = useState({
-    category: items[0]?.category ?? "CUISINE",
-    count: `01 / ${String(items.length).padStart(2, "0")}`,
-    title: items[0]?.title ?? "",
-  });
+  const walkPlates = useMemo(() => items.slice(0, 5), [items]);
 
-  // Scroll-driven entrance, arch trace, parallax & progress bar
+  const [activeWalkIdx, setActiveWalkIdx] = useState(0);
+  const [activeFilter, setActiveFilter] = useState<GalleryCategory>("ALL");
+  const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
+
+  const filteredItems = useMemo(
+    () =>
+      activeFilter === "ALL"
+        ? items
+        : items.filter((item) => item.category === activeFilter),
+    [activeFilter, items]
+  );
+
+  const categoryCounts = useMemo(() => {
+    const map: Record<GalleryCategory, number> = {
+      ALL: items.length,
+      CUISINE: 0,
+      ATMOSPHERE: 0,
+      RITUAL: 0,
+    };
+    items.forEach((item) => {
+      map[item.category] = (map[item.category] ?? 0) + 1;
+    });
+    return map;
+  }, [items]);
+
+  const updateWalkProgressUI = useCallback(
+    (idx: number, progressOverride?: number) => {
+      const p =
+        progressOverride !== undefined
+          ? progressOverride
+          : idx / Math.max(1, walkPlates.length - 1);
+      if (walkFillRef.current) {
+        walkFillRef.current.style.transform = `scaleX(${p})`;
+      }
+      if (walkDiamondRef.current) {
+        walkDiamondRef.current.style.left = `${p * 100}%`;
+      }
+    },
+    [walkPlates.length]
+  );
+
+  const selectWalkPanel = useCallback(
+    (idx: number, progressOverride?: number) => {
+      const clamped = Math.max(0, Math.min(walkPlates.length - 1, idx));
+      setActiveWalkIdx(clamped);
+      updateWalkProgressUI(clamped, progressOverride);
+    },
+    [walkPlates.length, updateWalkProgressUI]
+  );
+
+  const moveArchiveBar = useCallback((cat: GalleryCategory) => {
+    const container = tabsContainerRef.current;
+    const bar = tabBarRef.current;
+    const btn = tabRefs.current[cat];
+    if (!container || !bar || !btn) return;
+    const pr = container.getBoundingClientRect();
+    const br = btn.getBoundingClientRect();
+    bar.style.width = `${br.width}px`;
+    bar.style.transform = `translateX(${br.left - pr.left + container.scrollLeft}px)`;
+  }, []);
+
+  // Global brass scroll progress rail
+  useEffect(() => {
+    const onScroll = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      if (railRef.current) {
+        railRef.current.style.transform = `scaleX(${p})`;
+      }
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Tab underline indicator positioning
+  useEffect(() => {
+    const raf = window.requestAnimationFrame(() => moveArchiveBar(activeFilter));
+    const onResize = () => moveArchiveBar(activeFilter);
+    window.addEventListener("resize", onResize);
+    return () => {
+      window.cancelAnimationFrame(raf);
+      window.removeEventListener("resize", onResize);
+    };
+  }, [activeFilter, moveArchiveBar]);
+
+  // Base GSAP ScrollTrigger choreography: Hero parallax, Accordion pin (>900px), Kolam draw
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        if (progressRef.current) {
-          gsap.to(progressRef.current, {
-            scaleX: 1,
+        if (heroBgImgRef.current) {
+          gsap.to(heroBgImgRef.current, {
+            yPercent: 16,
+            scale: 1.1,
             ease: "none",
             scrollTrigger: {
-              trigger: "#galleryArchive",
-              start: "top 65%",
-              end: "bottom 85%",
-              scrub: true,
+              trigger: ".mm-gal-hero",
+              start: "top top",
+              end: "bottom top",
+              scrub: 0.6,
             },
           });
         }
 
-        const cards = gsap.utils.toArray<HTMLElement>(".mm-gallery-card", gridRef.current);
-
-        cards.forEach((card, i) => {
-          const isRight = i % 2 === 1;
-          const img = card.querySelector<HTMLElement>(".mm-gallery-img");
-          const outerPath = card.querySelector<SVGPathElement>(".mm-arch-draw-outer");
-
-          // 1. Fluent jump-in entrance (never fights inner image parallax)
-          gsap.fromTo(
-            card,
-            {
-              x: isRight ? 56 : -56,
-              y: 44,
-              rotation: isRight ? 4 : -4,
-              scale: 0.92,
-              opacity: 0,
+        if (walkSectionRef.current && walkPlates.length > 0) {
+          ScrollTrigger.create({
+            id: "mm-walk-pin",
+            trigger: walkSectionRef.current,
+            start: "top top",
+            end: () => (window.innerWidth <= 900 ? "+=1400" : "+=2100"),
+            pin: true,
+            scrub: 0.35,
+            invalidateOnRefresh: true,
+            refreshPriority: 4,
+            onUpdate: (self) => {
+              const p = self.progress;
+              const targetIdx = Math.min(
+                walkPlates.length - 1,
+                Math.floor(p * walkPlates.length)
+              );
+              setActiveWalkIdx(targetIdx);
+              updateWalkProgressUI(targetIdx, p);
             },
-            {
-              x: 0,
-              y: 0,
-              rotation: 0,
-              scale: 1,
-              opacity: 1,
-              duration: 0.65,
-              ease: "back.out(1.25)",
-              clearProps: "transform",
-              scrollTrigger: {
-                trigger: card,
-                start: "top 95%",
-                once: true,
-                fastScrollEnd: true,
-              },
-            }
-          );
+          });
+        }
 
-          // 2. Smooth Taj Mahal outer border trace on scroll
-          if (outerPath?.getTotalLength) {
-            const len = outerPath.getTotalLength();
-            gsap.set(outerPath, { strokeDasharray: len, strokeDashoffset: len });
-            gsap.to(outerPath, {
-              strokeDashoffset: 0,
-              ease: "none",
-              scrollTrigger: {
-                trigger: card,
-                start: "top 92%",
-                end: "top 52%",
-                scrub: 0.5,
-              },
-            });
+        gsap.fromTo(
+          ".mm-gal-k-svg path",
+          { strokeDashoffset: 240 },
+          {
+            strokeDashoffset: 0,
+            ease: "none",
+            stagger: 0.14,
+            scrollTrigger: {
+              trigger: ".mm-gal-kolam-divider",
+              start: "top 92%",
+              end: "bottom 55%",
+              scrub: 0.6,
+            },
           }
+        );
 
-          // 3. Smooth inner image parallax (compositor-only)
-          if (img) {
-            gsap.fromTo(
-              img,
-              { yPercent: -6 },
-              {
-                yPercent: 6,
-                ease: "none",
-                scrollTrigger: {
-                  trigger: card,
-                  start: "top bottom",
-                  end: "bottom top",
-                  scrub: true,
-                },
-              }
-            );
+        gsap.fromTo(
+          ".mm-gal-k-line",
+          { scaleX: 0.1 },
+          {
+            scaleX: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: ".mm-gal-kolam-divider",
+              start: "top 92%",
+              end: "bottom 55%",
+              scrub: 0.6,
+            },
           }
-        });
-      });
-
-      mm.add("(prefers-reduced-motion: reduce)", () => {
-        gsap.set(".mm-gallery-card", { opacity: 1, clearProps: "transform" });
+        );
       });
     },
-    { scope: rootRef }
+    { scope: rootRef, dependencies: [walkPlates.length, updateWalkProgressUI] }
   );
 
-  // Sync Flip transition & visible-card ScrollTrigger readout on category changes
-  useLayoutEffect(() => {
-    const grid = gridRef.current;
-    if (!grid) return;
+  // Lightbox keyboard & scroll-lock handlers
+  const openLightboxById = useCallback(
+    (id: string) => {
+      const idx = items.findIndex((p) => p.id === id);
+      lastFocusedRef.current = document.activeElement as HTMLElement | null;
+      setLightboxIdx(idx >= 0 ? idx : 0);
+    },
+    [items]
+  );
 
-    readoutTriggersRef.current.forEach((st) => st.kill());
-    readoutTriggersRef.current = [];
-
-    const visibleCards = Array.from(grid.querySelectorAll<HTMLElement>(".mm-gallery-card")).filter(
-      (card) => card.style.display !== "none"
-    );
-
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const pendingFlip = flipStateRef.current;
-    flipStateRef.current = null;
-
-    if (pendingFlip && !prefersReduced) {
-      visibleCards.forEach((card) => {
-        gsap.killTweensOf(card);
-        gsap.set(card, { opacity: 1, x: 0, y: 0, rotation: 0, scale: 1 });
-        const outerPath = card.querySelector<SVGPathElement>(".mm-arch-draw-outer");
-        if (outerPath) {
-          gsap.killTweensOf(outerPath);
-          gsap.set(outerPath, { strokeDashoffset: 0 });
-        }
-      });
-
-      Flip.from(pendingFlip, {
-        targets: ".mm-gallery-card, .mm-filter-pill-bg",
-        duration: 0.5,
-        ease: "power3.out",
-        stagger: 0.03,
-        absolute: true,
-        prune: true,
-        onComplete: () => ScrollTrigger.refresh(),
-      });
-    } else if (pendingFlip) {
-      ScrollTrigger.refresh();
-    }
-
-    const total = visibleCards.length;
-    if (total > 0) {
-      const firstIdx = Number(visibleCards[0].dataset.idx);
-      const firstItem = items[firstIdx];
-      if (firstItem) {
-        setLiveReadout({
-          category: firstItem.category,
-          count: `01 / ${String(total).padStart(2, "0")}`,
-          title: firstItem.title,
-        });
-      }
-    }
-
-    visibleCards.forEach((card, posIdx) => {
-      const idx = Number(card.dataset.idx);
-      const item = items[idx];
-      if (!item) return;
-
-      const update = () =>
-        setLiveReadout({
-          category: item.category,
-          count: `${String(posIdx + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`,
-          title: item.title,
-        });
-
-      const st = ScrollTrigger.create({
-        trigger: card,
-        start: "top 58%",
-        end: "bottom 42%",
-        onEnter: update,
-        onEnterBack: update,
-      });
-
-      readoutTriggersRef.current.push(st);
+  const closeLightbox = useCallback(() => {
+    setLightboxIdx(null);
+    window.requestAnimationFrame(() => {
+      lastFocusedRef.current?.focus();
     });
+  }, []);
 
-    return () => {
-      readoutTriggersRef.current.forEach((st) => st.kill());
-      readoutTriggersRef.current = [];
-    };
-  }, [activeCategory, items]);
-
-  // Modal keyboard, focus, and body-scroll management
   useEffect(() => {
-    if (!selectedItem) return;
+    if (lightboxIdx === null) {
+      document.body.style.overflow = "";
+      return;
+    }
 
-    const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    const raf = requestAnimationFrame(() => closeBtnRef.current?.focus());
+    window.setTimeout(() => lbCloseRef.current?.focus(), 40);
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        setSelectedItem(null);
-      }
-    };
-    window.addEventListener("keydown", onKeyDown);
-
-    return () => {
-      cancelAnimationFrame(raf);
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener("keydown", onKeyDown);
-      lastFocusedRef.current?.focus();
-    };
-  }, [selectedItem]);
-
-  const handleFilterClick = (nextCat: GalleryCategory) => {
-    if (nextCat === activeCategory) return;
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!prefersReduced) {
-      flipStateRef.current = Flip.getState(".mm-gallery-card, .mm-filter-pill-bg");
-    }
-    setActiveCategory(nextCat);
-  };
-
-  const openModal = (item: GalleryItem, triggerEl?: HTMLElement | null) => {
-    lastFocusedRef.current = triggerEl ?? (document.activeElement as HTMLElement | null);
-    setSelectedItem(item);
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReduced) return;
-
-    requestAnimationFrame(() => {
-      if (modalCardRef.current) {
-        gsap.fromTo(
-          modalCardRef.current,
-          { opacity: 0, scale: 0.92, y: 22 },
-          { opacity: 1, scale: 1, y: 0, duration: 0.38, ease: "back.out(1.2)" }
+        closeLightbox();
+      } else if (e.key === "ArrowLeft") {
+        setLightboxIdx((prev) =>
+          prev === null ? 0 : (prev - 1 + items.length) % items.length
+        );
+      } else if (e.key === "ArrowRight") {
+        setLightboxIdx((prev) =>
+          prev === null ? 0 : (prev + 1) % items.length
         );
       }
-    });
-  };
+    };
 
-  let visiblePos = -1;
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [lightboxIdx, items.length, closeLightbox]);
+
+  const activeLbItem = lightboxIdx !== null ? items[lightboxIdx] : null;
 
   return (
-    <div ref={rootRef} className="min-h-screen bg-mm-paper text-mm-ink">
-      {/* Shared Taj Mahal Ogee Arch ClipPath */}
-      <svg width="0" height="0" className="pointer-events-none absolute" aria-hidden="true">
-        <defs>
-          <clipPath id="tajArchClip" clipPathUnits="objectBoundingBox">
-            <path d="M 0.05 0.96 L 0.05 0.456 C 0.05 0.296, 0.20 0.208, 0.35 0.16 C 0.435 0.132, 0.48 0.108, 0.50 0.088 C 0.52 0.108, 0.565 0.132, 0.65 0.16 C 0.80 0.208, 0.95 0.296, 0.95 0.456 L 0.95 0.96 Z" />
-          </clipPath>
-        </defs>
-      </svg>
+    <div ref={rootRef} className="mm-gal-root">
+      <div ref={railRef} className="mm-gal-rail" aria-hidden="true" />
 
-      {/* Stable Sticky Hero (Gallery rises up over it) */}
-      <section
-        id="heroSection"
-        className="sticky top-0 z-10 flex min-h-[64svh] items-end overflow-hidden bg-mm-dark pb-14 pt-28 text-white sm:min-h-[70svh] sm:pb-16"
-      >
-        <img
-          src={heroImage}
-          alt="Mangudi Masala sunlit Chettinad courtyard"
-          className="absolute inset-0 h-full w-full object-cover opacity-55"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-mm-dark/90 via-mm-dark/45 to-mm-dark/60" />
-        <span className="mm-light-wash" aria-hidden="true" />
-
-        <div className="relative z-10 mx-auto w-full max-w-[var(--container-max)] px-[var(--gutter-x)]">
-          <span className="block text-[11px] font-medium uppercase tracking-[0.22em] text-mm-brass">
-            {heroEyebrow}
-          </span>
-          <h1 className="font-display mt-3 text-[clamp(38px,5.2vw,72px)] font-normal uppercase leading-[0.96] text-white">
-            {heroTitle}
-          </h1>
-          <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/75 md:text-base">
-            {heroIntro}
-          </p>
+      {/* 1. Hero */}
+      <header className="mm-gal-hero">
+        <div className="mm-gal-hero-bg">
+          <img ref={heroBgImgRef} src={heroImage} alt={heroTitle} />
         </div>
-      </section>
+        <div className="mm-gal-hero-scrim" aria-hidden="true" />
+        <div className="mm-gal-hero-frame" aria-hidden="true" />
 
-      {/* Editorial Archive Gallery (overflow-x: clip preserves position: sticky) */}
+        <div className="mm-gal-hero-body">
+          <div>
+            <div className="mm-gal-eyebrow">{heroEyebrow}</div>
+            <h1 className="mm-gal-hero-title">{heroTitle}</h1>
+          </div>
+          <div className="mm-gal-hero-script">{heroScript}</div>
+        </div>
+      </header>
+
+      {/* 2. Colonnade Exhibition Walk (Pinned Expanding Accordion) */}
       <section
-        id="galleryArchive"
-        className="relative z-20 bg-mm-paper py-16 shadow-[0_-24px_60px_-20px_rgba(20,11,8,0.45)] sm:py-24"
-        style={{ overflowX: "clip" }}
+        ref={walkSectionRef}
+        id="exhibitionSection"
+        className="mm-gal-walk-section"
+        aria-label={walkLabel}
       >
-        <div className="relative z-10 mx-auto max-w-[var(--container-max)] px-[var(--gutter-x)]">
-          <div className="grid grid-cols-1 gap-12 md:grid-cols-12 md:gap-10">
-            {/* Left Sticky Editorial Index & Category Rail */}
-            <aside className="md:col-span-4">
-              <div className="md:sticky md:top-[calc(var(--header-h)+1.5rem)]">
-                <span className="block text-[11px] font-medium uppercase tracking-[0.22em] text-mm-brass">
-                  THE COURTYARD ARCHIVE
-                </span>
-                <h2 className="font-display mt-2 text-3xl uppercase leading-tight text-mm-ink sm:text-4xl">
-                  PLATES, PILLARS &amp; RITUALS
-                </h2>
-                <p className="mt-3 text-xs leading-relaxed text-mm-ink/75 sm:text-sm">
-                  Scroll to trace each Taj-arched frame into view, or select any plate to inspect it on a carved teak board.
-                </p>
+        <div className="mm-gal-walk-inner">
+          <div className="mm-gal-walk-head">
+            <div>
+              <div className="mm-gal-walk-label">&#9670; {walkLabel}</div>
+              <h2 className="mm-gal-walk-heading">{walkHeading}</h2>
+            </div>
+            <div className="mm-gal-walk-hint">{walkHint}</div>
+          </div>
 
-                <div className="mt-7 flex flex-wrap gap-2" role="tablist" aria-label="Gallery categories">
-                  {categories.map((cat) => {
-                    const isActive = activeCategory === cat;
-                    return (
-                      <button
-                        key={cat}
-                        type="button"
-                        role="tab"
-                        aria-selected={isActive}
-                        onClick={() => handleFilterClick(cat)}
-                        className={`relative min-h-[38px] rounded-button border px-4 py-2 text-[11px] font-medium uppercase tracking-[0.14em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mm-accent ${
-                          isActive
-                            ? "border-mm-dark text-mm-paper"
-                            : "border-[var(--mm-line)] text-mm-ink/75 hover:border-mm-ink/40"
-                        }`}
-                      >
-                        {isActive && (
-                          <span
-                            className="mm-filter-pill-bg absolute inset-0 z-0 rounded-button bg-mm-dark"
-                            data-flip-id="active-pill"
-                            aria-hidden="true"
-                          />
-                        )}
-                        <span className="relative z-10">{cat}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-
-                {/* Live Scroll-Synced Active Plate Readout */}
-                <div className="mt-10 border-t border-[var(--mm-line)] pt-6">
-                  <div className="flex items-center justify-between text-[10px] font-medium uppercase tracking-[0.2em] text-mm-ink/60">
-                    <span>{liveReadout.category}</span>
-                    <span className="tabular-nums text-mm-brass">{liveReadout.count}</span>
-                  </div>
-                  <p className="font-display mt-2 text-2xl uppercase leading-snug text-mm-ink">
-                    {liveReadout.title}
-                  </p>
-                  <div className="mt-4 h-[2px] w-full overflow-hidden bg-[var(--mm-line)]">
-                    <div
-                      ref={progressRef}
-                      className="h-full w-full origin-left scale-x-0 bg-mm-brass"
-                    />
-                  </div>
-                </div>
-              </div>
-            </aside>
-
-            {/* Right Staggered Showcase + Stable Sticky Kolam Backdrop */}
-            <div className="mm-perspective-wrap relative md:col-span-8">
-              <div className="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
-                <div className="sticky top-24 flex justify-end overflow-hidden">
-                  <img
-                    src={kolamBgImage}
-                    alt=""
-                    className="w-[340px] translate-x-8 select-none opacity-[0.16] sm:w-[480px] lg:w-[540px]"
-                  />
-                </div>
-              </div>
-
-              <div
-                ref={gridRef}
-                className="relative z-10 grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2"
-              >
-                {items.map((item, idx) => {
-                  const show = activeCategory === "ALL" || item.category === activeCategory;
-                  if (show) visiblePos += 1;
-                  const isRightCol = show ? visiblePos % 2 === 1 : idx % 2 === 1;
-                  const displayNum = item.num ?? String(idx + 1).padStart(2, "0");
-
-                  return (
-                    <article
-                      key={item.id}
-                      role="button"
-                      tabIndex={show ? 0 : -1}
-                      data-flip-id={item.id}
-                      data-cat={item.category}
-                      data-idx={idx}
-                      style={{ display: show ? undefined : "none" }}
-                      onClick={(e) => openModal(item, e.currentTarget)}
-                      onKeyDown={(e) => {
-                        if (e.key === "Enter" || e.key === " ") {
-                          e.preventDefault();
-                          openModal(item, e.currentTarget);
-                        }
-                      }}
-                      className={`mm-gallery-card group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mm-accent focus-visible:ring-offset-4 focus-visible:ring-offset-mm-paper ${
-                        isRightCol ? "sm:mt-16" : ""
-                      }`}
-                    >
-                      <div className="mm-taj-arch-wrap">
-                        <div className="mm-gallery-media">
-                          <img
-                            src={item.image}
-                            alt={item.title}
-                            className="mm-gallery-img"
-                            loading="lazy"
-                          />
-                          <div className="mm-card-sheen" aria-hidden="true" />
-                        </div>
+          <div className="mm-gal-accordion-wrap">
+            <div
+              className="mm-gal-accordion"
+              role="tablist"
+              aria-label={walkLabel}
+              style={
+                {
+                  "--walk-shift": Math.max(
+                    0,
+                    Math.min(Math.max(0, walkPlates.length - 3), activeWalkIdx - 1)
+                  ),
+                } as CSSProperties
+              }
+            >
+              {walkPlates.map((plate, i) => {
+                const isActive = i === activeWalkIdx;
+                return (
+                  <div
+                    key={plate.id}
+                    ref={(el) => {
+                      panelRefs.current[i] = el;
+                    }}
+                    className={`mm-gal-panel ${isActive ? "is-active" : ""}`}
+                    role="tab"
+                    aria-selected={isActive}
+                    tabIndex={0}
+                    onClick={() => selectWalkPanel(i)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        selectWalkPanel(i);
+                      } else if (e.key === "ArrowRight") {
+                        e.preventDefault();
+                        const next = Math.min(walkPlates.length - 1, activeWalkIdx + 1);
+                        selectWalkPanel(next);
+                        panelRefs.current[next]?.focus();
+                      } else if (e.key === "ArrowLeft") {
+                        e.preventDefault();
+                        const prev = Math.max(0, activeWalkIdx - 1);
+                        selectWalkPanel(prev);
+                        panelRefs.current[prev]?.focus();
+                      }
+                    }}
+                  >
+                    <div className="mm-gal-panel-media">
+                      <img src={plate.image} alt={plate.title.replace(/\.$/, "")} />
+                    </div>
+                    <div className="mm-gal-panel-scrim" aria-hidden="true" />
+                    <div className="mm-gal-panel-top">
+                      <span className="mm-gal-panel-eyebrow">
+                        {plate.eyebrow.replace(/^\d+\s*\/\s*/, "")}
+                      </span>
+                      <span className="mm-gal-panel-toggle" aria-hidden="true">
                         <svg
-                          className="mm-taj-border-svg"
-                          viewBox="0 0 100 125"
+                          width="11"
+                          height="11"
+                          viewBox="0 0 12 12"
                           fill="none"
-                          preserveAspectRatio="none"
-                          aria-hidden="true"
+                          stroke="currentColor"
+                          strokeWidth="1.6"
+                          strokeLinecap="round"
                         >
-                          <path
-                            className="mm-arch-draw-outer"
-                            d="M 2 123 L 2 56 C 2 34, 17 22, 34 15.5 C 43 12, 48 9, 50 6.5 C 52 9, 57 12, 66 15.5 C 83 22, 98 34, 98 56 L 98 123 Z"
-                            stroke="#2A1810"
-                            strokeOpacity="0.92"
-                            strokeWidth="4"
-                            strokeLinejoin="round"
-                            vectorEffect="non-scaling-stroke"
-                          />
-                          <path
-                            d="M 5 120 L 5 57 C 5 37, 20 26, 35 20 C 43.5 16.5, 48 13.5, 50 11 C 52 13.5, 56.5 16.5, 65 20 C 80 26, 95 37, 95 57 L 95 120 Z"
-                            stroke="#2A1810"
-                            strokeWidth="1.8"
-                            strokeLinejoin="round"
-                            vectorEffect="non-scaling-stroke"
-                          />
+                          <line x1="6" y1="1.5" x2="6" y2="10.5" />
+                          <line x1="1.5" y1="6" x2="10.5" y2="6" />
                         </svg>
+                      </span>
+                    </div>
+                    <div className="mm-gal-panel-bottom">
+                      <h3 className="mm-gal-panel-title">{plate.title}</h3>
+                      <div className="mm-gal-panel-details">
+                        <p className="mm-gal-panel-desc">{plate.note}</p>
+                        <button
+                          type="button"
+                          className="mm-gal-panel-cta"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            openLightboxById(plate.id);
+                          }}
+                        >
+                          <span>{plate.cta}</span>
+                          <span aria-hidden="true">&rarr;</span>
+                        </button>
                       </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
 
-                      <div className="pt-4">
-                        <div className="flex items-center justify-between">
-                          <span className="text-[10px] font-medium uppercase tracking-[0.16em] text-mm-ink/60">
-                            {item.category}
-                          </span>
-                          <span className="tabular-nums text-[10px] font-medium tracking-[0.16em] text-mm-brass">
-                            {displayNum}
-                          </span>
-                        </div>
-                        <h3 className="font-display mt-1 text-xl uppercase leading-snug text-mm-ink">
-                          {item.title}
-                        </h3>
-                        <span className="mm-brass-rule" aria-hidden="true" />
-                      </div>
-                    </article>
-                  );
-                })}
-              </div>
+          <div className="mm-gal-walk-ruler" aria-hidden="true">
+            <div className="mm-gal-walk-track">
+              <div ref={walkFillRef} className="mm-gal-walk-fill" />
+              <div ref={walkDiamondRef} className="mm-gal-walk-diamond" />
+            </div>
+            <div className="mm-gal-walk-count">
+              {String(activeWalkIdx + 1).padStart(2, "0")} /{" "}
+              {String(walkPlates.length).padStart(2, "0")}
             </div>
           </div>
         </div>
       </section>
 
-      {/* Carved Burma Teak Wooden Board Lightbox Modal */}
-      {selectedItem && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={selectedItem.title}
-          className="fixed inset-0 z-[120] flex items-center justify-center bg-mm-dark/85 p-4 backdrop-blur-sm"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) setSelectedItem(null);
-          }}
-        >
-          <div ref={modalCardRef} className="mm-wooden-board relative w-full max-w-3xl rounded-sm p-4 sm:p-6">
-            <div className="relative grid grid-cols-1 items-center gap-6 border border-mm-brass/35 p-5 sm:grid-cols-2 sm:gap-8 sm:p-7">
-              <span className="mm-brass-stud left-2.5 top-2.5" aria-hidden="true" />
-              <span className="mm-brass-stud right-2.5 top-2.5" aria-hidden="true" />
-              <span className="mm-brass-stud bottom-2.5 left-2.5" aria-hidden="true" />
-              <span className="mm-brass-stud bottom-2.5 right-2.5" aria-hidden="true" />
+      {/* 3. Botanical Kolam Divider */}
+      <div className="mm-gal-kolam-divider" aria-hidden="true">
+        <span className="mm-gal-k-line" />
+        <svg className="mm-gal-k-svg" viewBox="0 0 68 28">
+          <path d="M4 14 C 14 2, 24 26, 34 14 C 44 2, 54 26, 64 14" strokeLinecap="round" />
+          <path d="M27 14 L34 7 L41 14 L34 21 Z" strokeLinejoin="round" />
+        </svg>
+        <span className="mm-gal-k-line" />
+      </div>
 
-              <div className="mx-auto w-full max-w-[290px]">
-                <div className="mm-taj-arch-wrap">
-                  <div className="mm-gallery-media">
-                    <img
-                      src={selectedItem.image}
-                      alt={selectedItem.title}
-                      className="h-full w-full object-cover"
-                    />
-                  </div>
-                  <svg
-                    className="mm-taj-border-svg"
-                    viewBox="0 0 100 125"
-                    fill="none"
-                    preserveAspectRatio="none"
-                    aria-hidden="true"
+      {/* 4. Curated Archive Grid */}
+      <section className="mm-gal-archive" id="galleryArchive" aria-label={archiveTitle}>
+        <div className="mm-gal-archive-inner">
+          <div className="mm-gal-archive-head">
+            <div>
+              <div className="mm-gal-archive-eyebrow">{archiveEyebrow}</div>
+              <h2 className="mm-gal-archive-title">{archiveTitle}</h2>
+            </div>
+
+            <div
+              ref={tabsContainerRef}
+              className="mm-gal-tabs"
+              role="tablist"
+              aria-label="Gallery chapters"
+            >
+              {categories.map((cat) => {
+                const isActive = cat === activeFilter;
+                const label = cat === "ALL" ? "All" : `${cat.charAt(0) + cat.slice(1).toLowerCase()}`;
+                return (
+                  <button
+                    key={cat}
+                    ref={(el) => {
+                      tabRefs.current[cat] = el;
+                    }}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    className={`mm-gal-tab ${isActive ? "is-active" : ""}`}
+                    onClick={() => {
+                      setActiveFilter(cat);
+                    }}
                   >
-                    <path
-                      d="M 2 123 L 2 56 C 2 34, 17 22, 34 15.5 C 43 12, 48 9, 50 6.5 C 52 9, 57 12, 66 15.5 C 83 22, 98 34, 98 56 L 98 123 Z"
-                      stroke="#B5893D"
-                      strokeWidth="3.6"
-                      strokeLinejoin="round"
-                      vectorEffect="non-scaling-stroke"
-                    />
-                    <path
-                      d="M 5 120 L 5 57 C 5 37, 20 26, 35 20 C 43.5 16.5, 48 13.5, 50 11 C 52 13.5, 56.5 16.5, 65 20 C 80 26, 95 37, 95 57 L 95 120 Z"
-                      stroke="#FAF6F0"
-                      strokeOpacity="0.7"
-                      strokeWidth="1.4"
-                      strokeLinejoin="round"
-                      vectorEffect="non-scaling-stroke"
-                    />
-                  </svg>
-                </div>
-              </div>
+                    {label}
+                  </button>
+                );
+              })}
+              <span ref={tabBarRef} className="mm-gal-tab-bar" aria-hidden="true" />
+            </div>
+          </div>
 
-              <div className="flex h-full flex-col justify-between py-2">
-                <div>
-                  <span className="text-[10px] font-medium uppercase tracking-[0.22em] text-[#E5C17B]">
-                    {selectedItem.category}
-                  </span>
-                  <h2 className="font-display mt-2 text-2xl uppercase leading-tight text-mm-paper sm:text-3xl">
-                    {selectedItem.title}
-                  </h2>
-                  <div className="mt-3 h-px w-14 bg-[#E5C17B]/55" />
-                  {selectedItem.note && (
-                    <p className="mt-4 text-xs leading-relaxed text-mm-sand sm:text-sm">
-                      {selectedItem.note}
-                    </p>
-                  )}
-                </div>
+          <CuratedCinemaArchive
+            items={filteredItems}
+            onInspectDetails={openLightboxById}
+          />
+        </div>
+      </section>
+
+      {/* 5. Lightbox Dialog */}
+      <div
+        className={`mm-gal-lightbox ${activeLbItem ? "is-open" : ""}`}
+        role="dialog"
+        aria-modal="true"
+        aria-hidden={!activeLbItem}
+        aria-label={activeLbItem ? activeLbItem.title.replace(/\.$/, "") : "Gallery preview"}
+        onClick={(e) => {
+          if (e.target === e.currentTarget) closeLightbox();
+        }}
+      >
+        <button
+          ref={lbCloseRef}
+          type="button"
+          className="mm-gal-lb-close"
+          aria-label="Close lightbox"
+          onClick={closeLightbox}
+        >
+          &times;
+        </button>
+
+        {activeLbItem && (
+          <div className="mm-gal-lb-shell">
+            <div className="mm-gal-lb-img-box">
+              <img
+                src={activeLbItem.image}
+                alt={activeLbItem.title.replace(/\.$/, "")}
+              />
+            </div>
+            <div>
+              <div className="mm-gal-lb-meta">
+                {activeLbItem.num} / {String(items.length).padStart(2, "0")} &middot;{" "}
+                {activeLbItem.category} &middot; {activeLbItem.location}
+              </div>
+              <h2 className="mm-gal-lb-title">
+                {activeLbItem.title.replace(/\.$/, "")}
+              </h2>
+              <div className="mm-gal-lb-script">{activeLbItem.script}</div>
+              <p className="mm-gal-lb-note">{activeLbItem.note}</p>
+              <div>
                 <button
-                  ref={closeBtnRef}
                   type="button"
-                  onClick={() => setSelectedItem(null)}
-                  className="mt-7 min-h-[40px] self-start rounded-button border border-[#E5C17B]/75 px-5 py-2 text-[11px] font-medium uppercase tracking-[0.14em] text-mm-paper transition-colors hover:bg-mm-brass hover:text-mm-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mm-brass"
+                  className="mm-gal-lb-btn"
+                  onClick={() =>
+                    setLightboxIdx((prev) =>
+                      prev === null ? 0 : (prev - 1 + items.length) % items.length
+                    )
+                  }
                 >
-                  Close View
+                  &larr; Prev
+                </button>
+                <button
+                  type="button"
+                  className="mm-gal-lb-btn"
+                  onClick={() =>
+                    setLightboxIdx((prev) =>
+                      prev === null ? 0 : (prev + 1) % items.length
+                    )
+                  }
+                >
+                  Next &rarr;
                 </button>
               </div>
             </div>
           </div>
-        </div>
-      )}
+        )}
+      </div>
     </div>
   );
 }

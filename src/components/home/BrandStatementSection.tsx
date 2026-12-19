@@ -439,56 +439,6 @@ export function BrandStatementSection() {
         id="beliefsSection"
         aria-label="What We Believe In"
       >
-        {/* Very Mild Traditional Tamil Kolam Background Sketch */}
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 600 600"
-          fill="none"
-          className="pointer-events-none absolute left-1/2 top-1/2 z-[1] h-[min(86vw,680px)] w-[min(86vw,680px)] -translate-x-1/2 -translate-y-1/2 text-mm-ink opacity-[0.065] select-none"
-        >
-          {/* Outer Sikku Kolam Diamond Loops */}
-          <path
-            d="M300 36 C332 36 346 68 320 94 L94 320 C68 346 36 332 36 300 C36 268 68 254 94 280 L320 506 C346 532 332 564 300 564 C268 564 254 532 280 506 L506 280 C532 254 564 268 564 300 C564 332 532 346 506 320 L280 94 C254 68 268 36 300 36 Z"
-            stroke="currentColor"
-            strokeWidth="1.2"
-          />
-          {/* Rotated Interlocking Square Lattice */}
-          <path
-            d="M150 150 C175 125 210 135 225 165 L435 375 C465 390 475 425 450 450 C425 475 390 465 375 435 L165 225 C135 210 125 175 150 150 Z"
-            stroke="currentColor"
-            strokeWidth="1.1"
-          />
-          <path
-            d="M450 150 C475 175 465 210 435 225 L225 435 C210 465 175 475 150 450 C125 425 135 390 165 375 L375 165 C390 135 425 125 450 150 Z"
-            stroke="currentColor"
-            strokeWidth="1.1"
-          />
-          {/* Inner 8-Petal Tamil Lotus Kolam */}
-          <circle cx="300" cy="300" r="118" stroke="currentColor" strokeWidth="1" strokeDasharray="4 6" />
-          <path
-            d="M300 182 C322 222 322 260 300 300 C278 260 278 222 300 182 Z
-               M300 418 C322 378 322 340 300 300 C278 340 278 378 300 418 Z
-               M182 300 C222 278 260 278 300 300 C260 322 222 322 182 300 Z
-               M418 300 C378 278 340 278 300 300 C340 322 378 322 418 300 Z
-               M217 217 C255 232 280 257 300 300 C257 280 232 255 217 217 Z
-               M383 383 C345 368 320 343 300 300 C343 320 368 345 383 383 Z
-               M383 217 C368 255 343 280 300 300 C320 257 345 232 383 217 Z
-               M217 383 C232 345 257 320 300 300 C280 343 255 368 217 383 Z"
-            stroke="currentColor"
-            strokeWidth="1"
-          />
-          {/* Traditional Pulli (Grid Dots) */}
-          {[
-            [300, 68], [300, 532], [68, 300], [532, 300],
-            [180, 180], [420, 180], [180, 420], [420, 420],
-            [240, 240], [360, 240], [240, 360], [360, 360],
-            [300, 150], [300, 450], [150, 300], [450, 300],
-            [300, 300],
-          ].map(([cx, cy], idx) => (
-            <circle key={idx} cx={cx} cy={cy} r="3.2" fill="currentColor" />
-          ))}
-        </svg>
-
         {/* Subtle Botanical Line-Art Accents */}
         <svg className="mm-botanical mm-botanical-tl" viewBox="0 0 240 240" fill="none" aria-hidden="true">
           <path d="M220 220 C160 180, 120 120, 48 34" stroke="currentColor" strokeWidth="1" />
@@ -556,6 +506,13 @@ export function BrandStatementSection() {
 
         {/* Centered Editorial Manifesto */}
         <div className="mm-beliefs-center">
+          {/* Light Traditional Sikku Kolam Watermark Behind Headlines */}
+          <img
+            src="/images/beliefs/sikku-kolam.png"
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none absolute left-1/2 top-1/2 z-[1] w-[min(86vw,520px)] -translate-x-1/2 -translate-y-1/2 opacity-[0.22] select-none"
+          />
           <p className="mm-beliefs-eyebrow">WE BELIEVE IN</p>
 
           <div className="mm-headline-stage">

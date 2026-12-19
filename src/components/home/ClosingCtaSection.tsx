@@ -273,6 +273,11 @@ export function ClosingCtaSection() {
           targetProgress = self.progress;
           startRaf();
         },
+        onRefresh: (self) => {
+          targetProgress = self.progress;
+          currentProgress = self.progress;
+          renderAtProgress(self.progress);
+        },
       });
     }
 

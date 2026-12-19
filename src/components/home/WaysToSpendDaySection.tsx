@@ -168,7 +168,7 @@ export function WaysToSpendDaySection() {
 
         <div className="relative z-10 mx-auto flex h-full w-full max-w-[1440px] flex-col px-[var(--gutter-x)] md:block md:h-auto">
           {/* Header Row */}
-          <div className="mb-1 grid grid-cols-1 gap-1 md:mb-3 md:grid-cols-12 md:items-end">
+          <div className="-translate-x-4 -translate-y-3 mb-1 grid grid-cols-1 gap-1 md:-translate-x-8 md:-translate-y-6 md:mb-3 md:grid-cols-12 md:items-end">
             <div className="md:col-span-8">
               <p className="mb-1.5 text-[11px] font-medium uppercase tracking-[0.2em] text-mm-soft">
                 {siteData.home.waysToSpendDay.eyebrow}
@@ -181,9 +181,7 @@ export function WaysToSpendDaySection() {
                   {siteData.home.waysToSpendDay.script}
                 </span>
               </div>
-              <p className="mt-1.5 text-xs leading-relaxed text-mm-soft md:text-sm">
-                Six courtyard rituals from dawn kaapi to twilight lamps.
-              </p>
+
             </div>
 
 
@@ -219,9 +217,9 @@ export function WaysToSpendDaySection() {
                 onClick={prevCard}
                 disabled={activeIdx === 0}
                 aria-label="Previous experience"
-                className="absolute left-0 top-1/2 z-[60] -translate-y-1/2 inline-flex size-9 items-center justify-center rounded-full border border-mm-ink/15 bg-mm-paper/90 text-mm-ink backdrop-blur-sm transition-colors hover:border-mm-accent hover:text-mm-accent disabled:pointer-events-none disabled:opacity-25 md:left-2 md:size-11"
+                className="absolute left-0 top-1/2 z-[60] -translate-y-1/2 inline-flex size-9 items-center justify-center text-[var(--footer-brown,#3B2314)] transition-opacity hover:opacity-70 disabled:pointer-events-none disabled:opacity-25 md:left-2 md:size-11"
               >
-                <ChevronLeft className="size-5 md:size-6" strokeWidth={1.5} />
+                <ChevronLeft className="size-5 md:size-6" strokeWidth={2.25} />
               </button>
 
               <button
@@ -229,9 +227,9 @@ export function WaysToSpendDaySection() {
                 onClick={nextCard}
                 disabled={activeIdx === cards.length - 1}
                 aria-label="Next experience"
-                className="absolute right-0 top-1/2 z-[60] -translate-y-1/2 inline-flex size-9 items-center justify-center rounded-full border border-mm-ink/15 bg-mm-paper/90 text-mm-ink backdrop-blur-sm transition-colors hover:border-mm-accent hover:text-mm-accent disabled:pointer-events-none disabled:opacity-25 md:right-2 md:size-11"
+                className="absolute right-0 top-1/2 z-[60] -translate-y-1/2 inline-flex size-9 items-center justify-center text-[var(--footer-brown,#3B2314)] transition-opacity hover:opacity-70 disabled:pointer-events-none disabled:opacity-25 md:right-2 md:size-11"
               >
-                <ChevronRight className="size-5 md:size-6" strokeWidth={1.5} />
+                <ChevronRight className="size-5 md:size-6" strokeWidth={2.25} />
               </button>
 
               <div
@@ -287,7 +285,7 @@ export function WaysToSpendDaySection() {
             <h3 className="font-display text-xl uppercase text-mm-ink md:text-3xl">
               {activeCard.title}
             </h3>
-            <p className="mt-0.5 line-clamp-2 text-xs leading-relaxed text-mm-soft md:mt-1.5 md:line-clamp-1 md:text-[15px]">
+            <p className="mt-0.5 line-clamp-2 text-base leading-relaxed text-mm-soft md:mt-1.5 md:line-clamp-2 md:text-lg">
               {activeCard.blurb}
             </p>
           </div>

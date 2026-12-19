@@ -21,7 +21,7 @@ export function ContactPageClient() {
       </section>
 
       <section className="bg-mm-paper text-mm-ink pt-2 md:pt-4 pb-0">
-        <div className="px-3 md:px-6">
+        <div className="px-3 py-2 md:px-6 md:py-0">
           <WaterGlassEnquiry
             brandName={siteData.brand.name}
             address={siteData.brand.address}

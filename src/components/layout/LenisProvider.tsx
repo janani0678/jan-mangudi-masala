@@ -10,16 +10,19 @@ gsap.registerPlugin(ScrollTrigger);
 export function LenisProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const isMobileOrTouch = window.matchMedia(
+      "(max-width: 767px), (pointer: coarse)"
+    ).matches;
 
-    if (prefersReduced) {
+    if (prefersReduced || isMobileOrTouch) {
       return;
     }
 
     const lenis = new Lenis({
-      lerp: 0.07,
+      lerp: 0.08,
       smoothWheel: true,
       wheelMultiplier: 1,
-      syncTouch: true,
+      syncTouch: false,
     });
 
     lenis.on("scroll", ScrollTrigger.update);
