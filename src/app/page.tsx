@@ -1,4 +1,4 @@
-import { HeroSection } from "@/components/home/HeroSection";
+import { EntranceIntroSection } from "@/components/home/EntranceIntroSection";
 import { BrandStatementSection } from "@/components/home/BrandStatementSection";
 import { PlateJourneySection } from "@/components/home/PlateJourneySection";
 import { AtmosphereBandSection } from "@/components/home/AtmosphereBandSection";
@@ -12,7 +12,7 @@ import { EventsCalendarSection } from "@/components/home/EventsCalendarSection";
 export default function HomePage() {
   return (
     <>
-      <HeroSection />
+      <EntranceIntroSection />
       <BrandStatementSection />
       <PlateJourneySection />
       <AtmosphereBandSection />

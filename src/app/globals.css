@@ -51,6 +51,29 @@
   border-bottom: 1px solid rgba(42, 24, 16, 0.08);
 }
 
+html[data-mm-intro="active"] .mm-header {
+  --glass-reveal: 0%;
+  background-color: transparent !important;
+  background-image: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+  border-bottom-color: transparent !important;
+  color: #ffffff !important;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
+}
+
+html[data-mm-intro="active"] .mm-header a,
+html[data-mm-intro="active"] .mm-header button,
+html[data-mm-intro="active"] .mm-header svg {
+  color: #ffffff !important;
+  stroke: #ffffff;
+}
+
+html[data-mm-intro="active"] .mm-header .rounded-full {
+  border-color: rgba(255, 255, 255, 0.55) !important;
+}
+
 /* Liquid Wave CTA Button (Pier88 .p88-waves-cta__button::before) */
 .mm-wave-btn {
   position: relative;
@@ -2316,5 +2339,505 @@
   .mm-kaapi-card--left,
   .mm-kaapi-card--right {
     transform: none !important;
+  }
+}
+
+/* ── Cinematic Temple Entrance (Home Opening) ─────────────── */
+.mm-ent-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.15rem;
+  background: radial-gradient(circle at 50% 42%, #24120d 0%, rgb(var(--mm-dark)) 75%);
+  color: rgb(var(--mm-paper));
+  transition: opacity 0.36s ease, visibility 0.36s ease;
+}
+
+.mm-ent-preloader.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.mm-ent-preloader-kicker {
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgb(var(--mm-brass));
+}
+
+.mm-ent-preloader-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 5vw, 3.5rem);
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.mm-ent-preloader-track {
+  width: min(260px, 68vw);
+  height: 2px;
+  background: rgb(var(--mm-brass) / 0.22);
+  overflow: hidden;
+}
+
+.mm-ent-preloader-fill {
+  height: 100%;
+  background: linear-gradient(90deg, rgb(var(--mm-brass) / 0.7), rgb(var(--mm-brass)), #e8cb88);
+  transition: width 0.1s linear;
+}
+
+.mm-ent-preloader-pct {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  letter-spacing: 0.16em;
+  color: rgb(var(--mm-brass));
+  font-variant-numeric: tabular-nums;
+}
+
+.mm-ent-track {
+  position: relative;
+  height: 260vh;
+  background: #0e0705;
+}
+
+.mm-ent-stage {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+  background: #0e0705;
+}
+
+.mm-ent-canvas {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+}
+
+.mm-ent-portal-frame {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  clip-path: inset(50% 50% 50% 50%);
+}
+
+.mm-ent-portal-frame.is-interactive {
+  pointer-events: auto;
+}
+
+.mm-ent-portal-site {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform-origin: center center;
+  backface-visibility: hidden;
+  will-change: transform;
+}
+
+.mm-ent-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(10, 5, 3, 0.36) 0%,
+    rgba(10, 5, 3, 0.18) 58%,
+    rgba(10, 5, 3, 0.42) 100%
+  );
+}
+
+.mm-ent-chapter {
+  position: absolute;
+  top: calc(var(--header-h) + 12px);
+  left: clamp(14px, 2.5vw, 32px);
+  z-index: 25;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgb(var(--mm-paper));
+  background: rgba(18, 10, 7, 0.86);
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid rgb(var(--mm-brass) / 0.38);
+  pointer-events: none;
+}
+
+.mm-ent-skip {
+  position: absolute;
+  top: calc(var(--header-h) + 12px);
+  right: clamp(14px, 2.5vw, 32px);
+  z-index: 25;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid rgb(var(--mm-brass) / 0.65);
+  border-radius: 999px;
+  background: rgba(18, 10, 7, 0.88);
+  color: rgb(var(--mm-paper));
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+}
+
+.mm-ent-skip:hover,
+.mm-ent-skip:focus-visible {
+  background: #5a1818;
+  border-color: rgb(var(--mm-brass));
+  color: #ffffff;
+  outline: none;
+}
+
+.mm-ent-panel {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: calc(var(--header-h) + 3.5rem) 1.5rem 3.5rem;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(14px);
+  backface-visibility: hidden;
+  transition:
+    opacity 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 320ms;
+}
+
+.mm-ent-panel.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0px);
+  transition:
+    opacity 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0s;
+}
+
+.mm-ent-kicker {
+  margin: 0 0 0.85rem;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: rgb(var(--mm-brass));
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+}
+
+.mm-ent-hero-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.65rem, 7.6vw, 6.1rem);
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  line-height: 1.02;
+  text-transform: uppercase;
+  color: rgb(var(--mm-paper));
+  text-shadow: 0 3px 18px rgba(0, 0, 0, 0.65);
+}
+
+.mm-ent-hero-rule {
+  width: 72px;
+  height: 1px;
+  margin: 1.25rem auto 1rem;
+  background: linear-gradient(90deg, transparent, rgb(var(--mm-brass)), transparent);
+}
+
+.mm-ent-hero-sub {
+  margin: 0;
+  font-family: var(--font-script);
+  font-size: clamp(1.5rem, 2.8vw, 2.25rem);
+  line-height: 1.1;
+  color: rgb(var(--mm-paper));
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65);
+}
+
+.mm-ent-sanctum-card {
+  width: min(820px, 100%);
+  padding: clamp(1.75rem, 4.5vw, 3.25rem) clamp(1.35rem, 4vw, 3rem);
+  background: rgba(20, 10, 8, 0.82);
+  border: 1px solid rgb(var(--mm-brass) / 0.8);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.48);
+  backdrop-filter: blur(8px);
+}
+
+.mm-ent-sanctum-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 4.4vw, 3.35rem);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: 0.05em;
+  color: rgb(var(--mm-paper));
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
+}
+
+.mm-ent-sanctum-copy {
+  max-width: 580px;
+  margin: 1rem auto 1.75rem;
+  font-size: 0.96rem;
+  line-height: 1.7;
+  color: #f3e9dc;
+}
+
+.mm-ent-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.9rem;
+}
+
+.mm-ent-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0.8rem 1.75rem;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+}
+
+.mm-ent-btn--gold {
+  background: rgb(var(--mm-brass));
+  color: rgb(var(--mm-dark));
+  border-color: rgb(var(--mm-brass));
+}
+
+.mm-ent-btn--gold:hover {
+  background: #d5ae5e;
+}
+
+.mm-ent-btn--outline {
+  background: transparent;
+  color: rgb(var(--mm-paper));
+  border-color: rgb(var(--mm-brass) / 0.85);
+}
+
+.mm-ent-btn--outline:hover {
+  background: rgb(var(--mm-brass) / 0.18);
+}
+
+.mm-ent-ritual-inner {
+  width: min(980px, 100%);
+}
+
+.mm-ent-ritual-grid {
+  margin-top: 1.85rem;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  text-align: left;
+}
+
+.mm-ent-ritual-card {
+  padding: 1.45rem 1.35rem;
+  background: rgba(68, 19, 19, 0.9);
+  border: 1px solid rgb(var(--mm-brass) / 0.65);
+}
+
+.mm-ent-ritual-num {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  line-height: 1;
+  color: rgb(var(--mm-brass));
+}
+
+.mm-ent-ritual-head {
+  margin: 0.6rem 0 0.35rem;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgb(var(--mm-paper));
+}
+
+.mm-ent-ritual-text {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #eedfd0;
+}
+
+.mm-ent-cue {
+  position: absolute;
+  left: 50%;
+  bottom: 2.1rem;
+  z-index: 15;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  color: rgb(var(--mm-paper));
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 300ms ease, visibility 0s linear 0s;
+}
+
+.mm-ent-cue.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 300ms ease, visibility 0s linear 300ms;
+}
+
+.mm-ent-cue-label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+}
+
+.mm-ent-cue-line {
+  width: 1px;
+  height: 28px;
+  background: linear-gradient(to bottom, rgb(var(--mm-brass)), transparent);
+}
+
+.mm-ent-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: rgba(250, 246, 240, 0.14);
+  z-index: 25;
+}
+
+.mm-ent-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, rgb(var(--mm-brass) / 0.75), rgb(var(--mm-brass)), #f0d797);
+}
+
+.mm-ent-reduced {
+  display: none;
+  position: relative;
+  min-height: 82svh;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: calc(var(--header-h) + 3rem) 1.5rem 3.5rem;
+  background: rgb(var(--mm-dark));
+  color: rgb(var(--mm-paper));
+  overflow: hidden;
+}
+
+.mm-ent-reduced-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.mm-ent-reduced-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    to bottom,
+    rgba(10, 5, 3, 0.36) 0%,
+    rgba(10, 5, 3, 0.25) 60%,
+    rgba(10, 5, 3, 0.5) 100%
+  );
+}
+
+.mm-ent-reduced-content {
+  position: relative;
+  z-index: 2;
+  max-width: 680px;
+}
+
+.mm-ent-reduced-actions {
+  margin-top: 2rem;
+}
+
+@media (max-width: 820px) {
+  .mm-ent-track {
+    height: 220vh;
+  }
+
+  .mm-ent-chapter {
+    display: none;
+  }
+
+  .mm-ent-skip {
+    top: calc(var(--header-h) + 26px);
+    right: 12px;
+    padding: 0.45rem 0.85rem;
+    font-size: 10px;
+  }
+
+  .mm-ent-panel {
+    padding: calc(var(--header-h) + 48px) 1rem 84px;
+  }
+
+  .mm-ent-ritual-grid {
+    margin-top: 1rem;
+    grid-template-columns: 1fr;
+    gap: 0.7rem;
+  }
+
+  .mm-ent-ritual-card {
+    padding: 0.85rem 1rem;
+  }
+
+  .mm-ent-ritual-num {
+    font-size: 1.4rem;
+  }
+
+  .mm-ent-cue {
+    bottom: 5.5rem;
+  }
+
+  .mm-ent-cta-row .mm-ent-btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mm-ent-preloader,
+  .mm-ent-track {
+    display: none !important;
+  }
+
+  .mm-ent-reduced {
+    display: flex;
   }
 }

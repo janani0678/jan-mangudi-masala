@@ -29,8 +29,28 @@ export function Header() {
   useEffect(() => {
     let ticking = false;
 
+    const isInsideIntro = (y: number) => {
+      if (document.documentElement.getAttribute("data-mm-intro") === "active") {
+        return true;
+      }
+      if (normalizedPath !== "/") return false;
+      const introEl = document.getElementById("introTrack");
+      if (!introEl || introEl.offsetHeight <= 0) return false;
+      const scrollable = Math.max(1, introEl.offsetHeight - window.innerHeight);
+      return y < introEl.offsetTop + scrollable * 0.96;
+    };
+
     const updateGlass = () => {
       const y = window.scrollY || window.pageYOffset || 0;
+      if (isInsideIntro(y)) {
+        if (isActiveRef.current) {
+          isActiveRef.current = false;
+          setScrolled(false);
+        }
+        ticking = false;
+        return;
+      }
+
       const now = performance.now();
       if (now < lockUntilRef.current) {
         ticking = false;
@@ -56,10 +76,19 @@ export function Header() {
       }
     };
 
+    const observer = new MutationObserver(() => updateGlass());
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-mm-intro"],
+    });
+
     updateGlass();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, [normalizedPath]);
 
   useEffect(() => {
     setOverlayOpen(false);
