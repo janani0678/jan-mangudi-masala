@@ -20,8 +20,8 @@ const ENTRANCE_CONFIG = {
   heroEnd: 0.08,
   approachEnd: 0.56,
   portalZoomStart: 0.54,
-  portalFadeStart: 0.56,
-  portalFadeEnd: 0.62,
+  portalFadeStart: 0.54,
+  portalFadeEnd: 0.74,
   portalZoomEnd: 0.96,
 };
 
@@ -50,6 +50,8 @@ const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 const seg = (p: number, a: number, b: number) => clamp01((p - a) / (b - a));
 const easeInOutQuad = (t: number) =>
   t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+const easeInOutCubic = (t: number) =>
+  t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 const easeOutQuad = (t: number) => 1 - Math.pow(1 - t, 2);
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
@@ -347,13 +349,13 @@ export function EntranceIntroSection() {
       }
 
       // Fade outer stone walls cleanly near full doorway expansion without CSS scale blur
-      canvas.style.opacity = lerp(1, 0, easeOutQuad(seg(p, 0.82, 0.94))).toFixed(3);
+      canvas.style.opacity = lerp(1, 0, easeInOutCubic(seg(p, 0.8, 0.95))).toFixed(3);
 
-      // Compositor-only GPU doorway clip-path + transform (keep visibility hidden during 0%..56% so zero hero repaint happens behind canvas)
+      // Compositor-only GPU doorway clip-path + transform (keep visibility hidden during 0%..54% so zero hero repaint happens behind canvas)
       const portalFrame = portalFrameRef.current;
       const portalSite = portalSiteRef.current;
       if (portalFrame && portalSite) {
-        const portalOpacity = easeOutQuad(seg(p, portalFadeStart, portalFadeEnd));
+        const portalOpacity = easeInOutCubic(seg(p, portalFadeStart, portalFadeEnd));
         if (portalOpacity <= 0.002) {
           portalFrame.style.visibility = "hidden";
           portalFrame.style.opacity = "0";
@@ -382,7 +384,7 @@ export function EntranceIntroSection() {
           const ty = cy - H * 0.5;
           portalSite.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) scale(${fitScale.toFixed(4)})`;
 
-          const nowInteractive = p >= 0.68;
+          const nowInteractive = p >= 0.72;
           if (nowInteractive !== portalInteractiveRef.current) {
             portalInteractiveRef.current = nowInteractive;
             setPortalInteractive(nowInteractive);
