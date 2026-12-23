@@ -35,9 +35,8 @@ export function EventsCurtainPage({
     () => {
       const mm = gsap.matchMedia();
 
-      // Rising curtain choreography only on tablet/desktop viewports;
-      // mobile uses clean normal document flow to prevent touch-scroll stalls or jumps.
-      mm.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
+      // Rising curtain choreography across all viewports (mobile + desktop).
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
         if (
           !curtainRef.current ||
           !heroBgRef.current ||
@@ -51,10 +50,10 @@ export function EventsCurtainPage({
         gsap.set(heroContentRef.current, { opacity: 1, y: 0 });
         gsap.set(heroBgRef.current, { scale: 1 });
         gsap.set(curtainRef.current, {
-          marginLeft: 24,
-          marginRight: 24,
-          borderTopLeftRadius: 24,
-          borderTopRightRadius: 24,
+          marginLeft: window.innerWidth < 768 ? 10 : 24,
+          marginRight: window.innerWidth < 768 ? 10 : 24,
+          borderTopLeftRadius: window.innerWidth < 768 ? 18 : 24,
+          borderTopRightRadius: window.innerWidth < 768 ? 18 : 24,
         });
 
         const tl = gsap.timeline({
@@ -112,27 +111,27 @@ export function EventsCurtainPage({
 
   return (
     <div ref={containerRef} className="relative bg-mm-dark">
-      {/* Section 1: Mobile normal-flow hero; Desktop fixed full-viewport hero */}
-      <section className="relative z-0 flex min-h-[76svh] w-full items-end overflow-hidden bg-mm-dark pb-14 pt-28 text-white md:fixed md:inset-x-0 md:top-0 md:h-screen md:min-h-0 md:pb-20 md:pt-32">
+      {/* Section 1: Fixed full-viewport hero on both mobile and desktop */}
+      <section className="fixed inset-x-0 top-0 z-0 flex h-[100svh] w-full items-end overflow-hidden bg-mm-dark pb-20 pt-28 text-white md:pt-32">
         <img
           ref={heroBgRef}
           src={imageSrc}
           alt={imageAlt}
-          className="absolute inset-0 h-full w-full object-cover opacity-75 md:will-change-transform"
+          className="absolute inset-0 h-full w-full object-cover opacity-75 will-change-transform"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-mm-dark via-mm-dark/45 to-mm-dark/60" />
         <span className="mm-light-wash" aria-hidden="true" />
 
-        {/* Desktop scroll-driven black dimming layer */}
+        {/* Scroll-driven black dimming layer */}
         <div
           ref={heroDarkOverlayRef}
           aria-hidden="true"
-          className="pointer-events-none hidden md:block absolute inset-0 z-[2] bg-black opacity-0 will-change-[opacity]"
+          className="pointer-events-none absolute inset-0 z-[2] bg-black opacity-0 will-change-[opacity]"
         />
 
         <div
           ref={heroContentRef}
-          className="relative z-10 mx-auto w-full max-w-[1280px] px-[var(--gutter-x)] md:will-change-[transform,opacity]"
+          className="relative z-10 mx-auto w-full max-w-[1280px] px-[var(--gutter-x)] will-change-[transform,opacity]"
         >
           <p className="mb-3 text-[11px] font-medium uppercase tracking-[0.22em] text-mm-brass">
             {eyebrow}
@@ -146,13 +145,13 @@ export function EventsCurtainPage({
         </div>
       </section>
 
-      {/* Desktop spacer matching fixed hero height */}
-      <div aria-hidden="true" className="pointer-events-none hidden md:block h-screen" />
+      {/* Spacer matching fixed hero height */}
+      <div aria-hidden="true" className="pointer-events-none block h-[100svh]" />
 
       {/* Section 2: Calendar Stack */}
       <div
         ref={curtainRef}
-        className="relative z-[1] bg-mm-dark border-t border-mm-brass/25 overflow-x-clip md:shadow-[0_-24px_60px_rgba(0,0,0,0.55)]"
+        className="relative z-[1] bg-mm-dark border-t border-mm-brass/25 overflow-x-clip shadow-[0_-24px_60px_rgba(0,0,0,0.55)]"
       >
         <EventsScrollSection events={events} />
       </div>

@@ -498,10 +498,7 @@ function ChapterFrontPage({
                 >
                   <div className="dish-left">
                     <span className="dish-terracotta-dot" />
-                    <div>
-                      <div className="dish-title">{dish.title}</div>
-                      <div className="dish-desc">{dish.desc}</div>
-                    </div>
+                    <div className="dish-title">{dish.title}</div>
                   </div>
                   <span className="dish-price">{dish.price}</span>
                 </div>
@@ -713,6 +710,7 @@ export function MenuBookSection({
 
               {/* LEAF 5: Front = Chapter V (KAAPI & BOTANICALS) | Back = CHETTINAD VIRUNDHU */}
               <div
+                id="leaf5"
                 ref={(el) => {
                   leafRefs.current[5] = el;
                 }}
@@ -811,6 +809,7 @@ export function MenuBookSection({
                 const leafIndex = chapterIdx + 1;
                 return (
                   <div
+                    id={`leaf${leafIndex}`}
                     key={CHAPTERS[chapterIdx].eyebrow}
                     ref={(el) => {
                       leafRefs.current[leafIndex] = el;
@@ -828,8 +827,9 @@ export function MenuBookSection({
                 );
               })}
 
-              {/* LEAF 0 (THE HARDCOVER): Front = Chettinad Courtyard Photo | Back = Spread 1 Left */}
+              {/* LEAF 0 (THE HARDCOVER): Front = Antique Gold-Tooled Oxblood Cover | Back = Spread 1 Left */}
               <div
+                id="leaf0"
                 ref={(el) => {
                   leafRefs.current[0] = el;
                 }}
@@ -837,13 +837,33 @@ export function MenuBookSection({
                 style={{ zIndex: 11 }}
               >
                 <div className="leaf-face leaf-front cover-leather">
-                  <img
-                    className="cover-photo-bg"
-                    src="/images/menu/menufront-brown.png"
-                    alt="Mangudi Masala menu book front cover"
-                    width={1254}
-                    height={1254}
-                  />
+                  <div className="curl-gradient" />
+                  <div className="cover-ornate-box">
+                    <img
+                      className="cover-photo-bg"
+                      src="/images/menu/antique-cover.webp"
+                      alt="Antique gold-tooled oxblood burgundy leather book cover with scalloped gilt dentelle border and floral corner ornaments"
+                      width={820}
+                      height={1292}
+                      decoding="async"
+                    />
+                    <div className="cover-photo-scrim" aria-hidden="true" />
+
+                    <div className="cover-bottom-stack">
+                      <span className="cover-top-motto">CHETTINAD HERITAGE LUXURY</span>
+                      <span className="cover-crest-pill">
+                        MM <small>EST. 1924</small>
+                      </span>
+                      <div className="cover-brand-title">
+                        MANGUDI
+                        <br />
+                        MASALA
+                      </div>
+                      <div className="cover-gold-divider" aria-hidden="true" />
+                      <div className="cover-script-label">Heritage Dining Ledger</div>
+                      <span className="cover-sub-region">KARAIKUDI • CHENNAI</span>
+                    </div>
+                  </div>
                 </div>
 
                 <HeritageVisualBackPage visual={HERITAGE_VISUALS[0]} />

@@ -26,10 +26,11 @@ export function WaysToSpendDaySection() {
     const vw = window.innerWidth;
     const isMobile = vw < 768;
     const isLarge = vw >= 1024;
-    const sideAngle = isMobile ? 32 : 55;
-    const neighborGap = isMobile ? 118 : isLarge ? 230 : 190;
-    const stackStep = isMobile ? 44 : isLarge ? 60 : 50;
-    const maxVisible = isMobile ? 1.55 : 2.8;
+    const isXL = vw >= 1280;
+    const sideAngle = isMobile ? 32 : 52;
+    const neighborGap = isMobile ? 118 : isXL ? 650 : isLarge ? 590 : 490;
+    const stackStep = isMobile ? 44 : isLarge ? 80 : 64;
+    const maxVisible = isMobile ? 1.55 : 2.2;
 
     cardRefs.current.forEach((el, idx) => {
       if (!el) return;
@@ -159,23 +160,14 @@ export function WaysToSpendDaySection() {
               ))}
             </div>
           ) : (
-            <div className="relative mt-1 flex-none md:mt-0 md:block">
+            <div className="relative mt-1 flex items-center gap-1 md:mt-0 md:gap-3 -mx-3 md:-mx-8 lg:-mx-12">
               <button
                 type="button"
                 onClick={prevCard}
                 aria-label="Previous experience"
-                className="absolute -left-[var(--gutter-x)] top-1/2 z-[60] -translate-y-1/2 inline-flex size-14 items-center justify-start pl-1 text-[var(--footer-brown,#3B2314)] transition-opacity hover:opacity-70 md:left-2 md:size-16 md:justify-center md:pl-0"
+                className="relative z-[60] inline-flex size-10 shrink-0 items-center justify-center rounded-full text-[var(--footer-brown,#3B2314)] transition-opacity hover:opacity-70 md:size-12"
               >
-                <ChevronLeft className="size-10 md:size-12" strokeWidth={2.25} />
-              </button>
-
-              <button
-                type="button"
-                onClick={nextCard}
-                aria-label="Next experience"
-                className="absolute -right-[var(--gutter-x)] top-1/2 z-[60] -translate-y-1/2 inline-flex size-14 items-center justify-end pr-1 text-[var(--footer-brown,#3B2314)] transition-opacity hover:opacity-70 md:right-2 md:size-16 md:justify-center md:pr-0"
-              >
-                <ChevronRight className="size-10 md:size-12" strokeWidth={2.25} />
+                <ChevronLeft className="size-8 md:size-10" strokeWidth={2.25} />
               </button>
 
               <div
@@ -187,7 +179,7 @@ export function WaysToSpendDaySection() {
                 onPointerLeave={() => {
                   dragStartX.current = null;
                 }}
-                className="relative mx-auto flex h-[330px] sm:h-[340px] md:h-[320px] lg:h-[360px] w-full touch-pan-y select-none cursor-grab items-center justify-center overflow-hidden active:cursor-grabbing [perspective:1100px]"
+                className="relative min-w-0 flex-1 flex h-[330px] sm:h-[340px] md:h-[340px] lg:h-[400px] touch-pan-y select-none cursor-grab items-center justify-center overflow-hidden active:cursor-grabbing [perspective:1100px]"
               >
                 <div className="relative flex h-full w-full items-center justify-center [transform-style:preserve-3d]">
                   {cards.map((card, idx) => {
@@ -208,7 +200,7 @@ export function WaysToSpendDaySection() {
                         }}
                         aria-label={isActive ? `Next experience after ${card.title}` : `View ${card.title}`}
                         aria-pressed={isActive}
-                        className={`absolute w-[62vw] max-w-[250px] sm:w-[300px] md:max-w-none md:w-[500px] lg:w-[600px] overflow-hidden rounded-card border bg-mm-surface transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mm-accent ${
+                        className={`absolute w-[62vw] max-w-[250px] sm:w-[300px] md:max-w-none md:w-[640px] lg:w-[780px] xl:w-[860px] overflow-hidden rounded-card border bg-mm-surface transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mm-accent ${
                           isActive
                             ? "border-mm-accent/40 shadow-[0_20px_44px_rgba(42,24,16,0.16)]"
                             : "border-mm-ink/[12%] shadow-[0_12px_28px_rgba(42,24,16,0.10)]"
@@ -219,7 +211,7 @@ export function WaysToSpendDaySection() {
                           alt={card.title}
                           loading="lazy"
                           draggable={false}
-                          className="aspect-[4/5] w-full object-cover md:aspect-[16/10]"
+                          className="aspect-[4/5] w-full object-cover md:aspect-[2/1] lg:aspect-[21/10]"
                         />
                       </button>
                     );
@@ -232,6 +224,15 @@ export function WaysToSpendDaySection() {
                   className="pointer-events-none absolute bottom-1 left-1/2 h-5 w-[min(74vw,480px)] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(42,24,16,0.14)_0%,transparent_72%)] blur-sm"
                 />
               </div>
+
+              <button
+                type="button"
+                onClick={nextCard}
+                aria-label="Next experience"
+                className="relative z-[60] inline-flex size-10 shrink-0 items-center justify-center rounded-full text-[var(--footer-brown,#3B2314)] transition-opacity hover:opacity-70 md:size-12"
+              >
+                <ChevronRight className="size-8 md:size-10" strokeWidth={2.25} />
+              </button>
             </div>
           )}
 

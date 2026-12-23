@@ -73,9 +73,8 @@ export function EventsScrollSection({ events }: EventsScrollSectionProps) {
     () => {
       const mm = gsap.matchMedia();
 
-      // Desktop (>= 768px): Sticky editorial quote + frosted curtain reveal + solid opaque card stack
-      // Mobile (< 768px): Native compositor scrolling with zero ScrollTrigger card locks or shifts.
-      mm.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
+      // Sticky editorial quote + frosted curtain reveal + solid opaque card stack on ALL viewports.
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
         const desktopScope = desktopQuoteInnerRef.current;
         const quoteLines = desktopScope
           ? gsap.utils.toArray<HTMLElement>(".mm-quote-line", desktopScope)
@@ -165,25 +164,6 @@ export function EventsScrollSection({ events }: EventsScrollSectionProps) {
             );
         }
 
-        // Keep opacity: 1 on stacked solid cards while dimming brightness to prevent bleed-through
-        const cards = gsap.utils.toArray<HTMLElement>(".mm-stack-card", eventsListRef.current);
-        cards.forEach((card, idx) => {
-          const nextCard = cards[idx + 1];
-          if (!nextCard) return;
-
-          gsap.to(card, {
-            scale: 0.94,
-            filter: "brightness(0.74)",
-            ease: "none",
-            scrollTrigger: {
-              trigger: nextCard,
-              start: "top 82%",
-              end: "top 24%",
-              scrub: true,
-              invalidateOnRefresh: true,
-            },
-          });
-        });
       });
 
       return () => mm.revert();
@@ -197,17 +177,12 @@ export function EventsScrollSection({ events }: EventsScrollSectionProps) {
       aria-label="Evenings at Mangudi Calendar"
       className="relative bg-[radial-gradient(ellipse_at_center,#2A1810_0%,#140B08_80%)] text-mm-paper"
     >
-      {/* Mobile-only clean editorial quote header (normal flow — zero overlap) */}
-      <div className="px-5 pt-12 pb-8 text-center md:hidden">
-        <HeritageQuoteContent />
-      </div>
-
-      {/* Desktop-only Sticky Quote + Frosted Glass Overlay (z-[5], behind pillars z-20 & events z-10) */}
-      <div className="pointer-events-none hidden md:block md:absolute md:inset-0 md:z-[5]">
-        <div className="sticky top-0 flex h-screen w-full items-center justify-center overflow-hidden px-4 text-center">
+      {/* Sticky Quote + Frosted Glass Overlay across all viewports (z-[5], behind pillars z-20 & events z-10) */}
+      <div className="pointer-events-none absolute inset-0 z-[5]">
+        <div className="sticky top-0 flex h-[100svh] w-full items-center justify-center overflow-hidden px-4 text-center">
           <div
             ref={desktopQuoteInnerRef}
-            className="relative z-0 px-[clamp(140px,14vw,220px)] will-change-[transform,opacity,filter]"
+            className="relative z-0 px-[clamp(36px,11vw,220px)] will-change-[transform,opacity,filter]"
           >
             <HeritageQuoteContent />
           </div>
@@ -223,31 +198,27 @@ export function EventsScrollSection({ events }: EventsScrollSectionProps) {
       </div>
 
       <div className="relative flex w-full items-start justify-between">
-        {/* Desktop-only Left Highlighted Temple Pillar */}
-        <div className="pointer-events-none hidden md:sticky md:top-0 md:z-20 md:block md:h-screen md:w-[clamp(136px,13.5vw,216px)] md:shrink-0 select-none">
-          <div
-            aria-hidden="true"
-            className="absolute inset-y-0 left-0 w-[135%] bg-gradient-to-r from-[#2A1810]/70 via-[#2A1810]/30 to-transparent"
-          />
+        {/* Left Highlighted Temple Pillar (pure transparent HD, shows inner half on mobile, full on desktop) */}
+        <div className="pointer-events-none sticky top-0 z-20 block h-[100svh] w-[clamp(52px,14vw,216px)] shrink-0 overflow-hidden select-none md:overflow-visible">
           <img
-            src="/images/pillar-dark-left.png"
+            src="/images/pillar-dark-left-hd.png"
             alt=""
             aria-hidden="true"
-            width={303}
-            height={990}
+            width={606}
+            height={1980}
             decoding="async"
-            className="relative h-full w-full object-fill brightness-[0.80] contrast-[1.08] sepia-[0.42] saturate-[1.2] drop-shadow-[0_0_28px_rgba(181,137,61,0.28)]"
+            className="relative h-full w-[200%] max-w-none -translate-x-1/2 object-fill brightness-[0.88] contrast-[1.08] sepia-[0.36] saturate-[1.18] drop-shadow-[0_0_24px_rgba(181,137,61,0.24)] md:w-full md:translate-x-0"
           />
         </div>
 
-        {/* Center Editorial Event Cards: clean stack on mobile, sticky deck on desktop */}
-        <div className="relative z-10 mx-auto w-full max-w-[1040px] flex-1 px-4 pb-20 sm:px-6 md:px-8 md:pb-24">
-          {/* Desktop spacer for quote reveal before cards enter */}
-          <div aria-hidden="true" className="hidden md:block h-[105vh]" />
+        {/* Center Editorial Event Cards: sticky deck on both mobile and desktop */}
+        <div className="relative z-10 mx-auto w-full max-w-[1040px] flex-1 px-2 pb-24 sm:px-6 md:px-8">
+          {/* Spacer for quote reveal before cards enter */}
+          <div aria-hidden="true" className="block h-[96svh] md:h-[105vh]" />
 
           <div
             ref={eventsListRef}
-            className="space-y-6 md:space-y-28"
+            className="space-y-28"
           >
             {events.map((ev, index) => {
               const isReversed = index % 2 === 1;
@@ -260,9 +231,9 @@ export function EventsScrollSection({ events }: EventsScrollSectionProps) {
                       zIndex: 10 + index,
                     } as CSSProperties
                   }
-                  className="relative md:sticky md:top-[var(--stack-top)] motion-reduce:static"
+                  className="relative sticky top-[var(--stack-top)] motion-reduce:static"
                 >
-                  <article className="mm-stack-card grid grid-cols-1 items-center gap-4 rounded-card border border-mm-brass/35 bg-[#FAF6F0] p-4 text-mm-ink shadow-[0_26px_60px_-18px_rgba(0,0,0,0.85)] md:will-change-[transform,opacity] sm:p-6 md:grid-cols-12 md:gap-10 md:p-9">
+                  <article className="mm-stack-card grid grid-cols-1 items-center gap-4 rounded-card border border-mm-brass/35 bg-[#FAF6F0] p-4 text-mm-ink shadow-[0_26px_60px_-18px_rgba(0,0,0,0.85)] sm:p-6 md:grid-cols-12 md:gap-10 md:p-9">
                     {/* Image Box */}
                     <div
                       className={`relative overflow-hidden rounded-image border border-mm-ink/10 md:col-span-5 ${
@@ -321,20 +292,16 @@ export function EventsScrollSection({ events }: EventsScrollSectionProps) {
           </div>
         </div>
 
-        {/* Desktop-only Right Highlighted Temple Pillar */}
-        <div className="pointer-events-none hidden md:sticky md:top-0 md:z-20 md:block md:h-screen md:w-[clamp(136px,13.5vw,216px)] md:shrink-0 select-none">
-          <div
-            aria-hidden="true"
-            className="absolute inset-y-0 right-0 w-[135%] bg-gradient-to-l from-[#2A1810]/70 via-[#2A1810]/30 to-transparent"
-          />
+        {/* Right Highlighted Temple Pillar (pure transparent HD, shows inner half on mobile, full on desktop) */}
+        <div className="pointer-events-none sticky top-0 z-20 block h-[100svh] w-[clamp(52px,14vw,216px)] shrink-0 overflow-hidden select-none md:overflow-visible">
           <img
-            src="/images/pillar-dark-right.png"
+            src="/images/pillar-dark-right-hd.png"
             alt=""
             aria-hidden="true"
-            width={303}
-            height={990}
+            width={602}
+            height={1980}
             decoding="async"
-            className="relative h-full w-full object-fill brightness-[0.80] contrast-[1.08] sepia-[0.42] saturate-[1.2] drop-shadow-[0_0_28px_rgba(181,137,61,0.28)]"
+            className="relative h-full w-[200%] max-w-none object-fill brightness-[0.88] contrast-[1.08] sepia-[0.36] saturate-[1.18] drop-shadow-[0_0_24px_rgba(181,137,61,0.24)] md:w-full"
           />
         </div>
       </div>

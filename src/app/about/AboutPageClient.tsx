@@ -320,17 +320,17 @@ export function AboutPageClient() {
           >
             {[
               {
-                src: "/images/about-kolam-top-right.png",
+                src: "/images/about-kolam-top-right.png?v=2",
                 style: {
-                  top: 0,
-                  right: 0,
+                  top: "clamp(12px, 2vw, 28px)",
+                  right: "clamp(12px, 2vw, 28px)",
                 },
               },
               {
-                src: "/images/about-kolam-bottom-left.png",
+                src: "/images/about-kolam-bottom-left.png?v=2",
                 style: {
-                  bottom: 0,
-                  left: 0,
+                  bottom: "clamp(12px, 2vw, 28px)",
+                  left: "clamp(12px, 2vw, 28px)",
                 },
               },
             ].map((kolam) => (
@@ -339,7 +339,7 @@ export function AboutPageClient() {
                 src={kolam.src}
                 alt=""
                 aria-hidden="true"
-                className="pointer-events-none absolute z-0 h-auto w-[clamp(80px,20vw,124px)] md:w-[clamp(130px,14vw,196px)] opacity-60 lg:opacity-80 select-none"
+                className="pointer-events-none absolute z-0 h-auto w-[clamp(86px,20vw,132px)] md:w-[clamp(140px,15vw,210px)] opacity-75 lg:opacity-90 select-none"
                 style={kolam.style}
                 loading="lazy"
                 draggable={false}

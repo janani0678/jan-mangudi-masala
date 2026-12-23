@@ -1987,15 +1987,11 @@ html[data-mm-intro="active"] .mm-header .rounded-full {
 .mm-kaapi-editorial-stage {
   position: relative;
   width: 100%;
-  min-height: 122svh;
-  flex-shrink: 0;
   background: radial-gradient(circle at 50% 42%, rgb(var(--mm-paper)) 0%, #F3EBE0 70%, #EDE2D3 100%);
   color: rgb(var(--mm-ink));
   display: flex;
   flex-direction: column;
-  transform-origin: center center;
-  transform: translateY(0px) scale(0.18);
-  will-change: transform;
+  overflow: hidden;
 }
 
 .mm-kaapi-corner-arc {
@@ -2022,7 +2018,7 @@ html[data-mm-intro="active"] .mm-header .rounded-full {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: calc(var(--header-h) + clamp(16px, 2.8vh, 32px)) clamp(16px, 5vw, 72px) clamp(40px, 6vh, 64px);
+  padding: clamp(56px, 8vh, 96px) clamp(16px, 5vw, 72px) clamp(56px, 8vh, 96px);
   max-width: var(--container-max);
   width: 100%;
   margin: 0 auto;
@@ -2231,7 +2227,7 @@ html[data-mm-intro="active"] .mm-header .rounded-full {
   }
 
   .mm-kaapi-editorial-inner {
-    padding: 22px 16px 104px;
+    padding: 48px 16px 64px;
   }
 
   .mm-kaapi-header {
@@ -2401,7 +2397,7 @@ html[data-mm-intro="active"] .mm-header .rounded-full {
 
 .mm-ent-track {
   position: relative;
-  height: 260vh;
+  height: 520vh;
   background: #0e0705;
 }
 
@@ -2790,7 +2786,7 @@ html[data-mm-intro="active"] .mm-header .rounded-full {
 
 @media (max-width: 820px) {
   .mm-ent-track {
-    height: 220vh;
+    height: 400vh;
   }
 
   .mm-ent-chapter {

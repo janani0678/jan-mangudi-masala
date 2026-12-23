@@ -1,10 +1,10 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { CuratedCinemaArchive } from "./CuratedCinemaArchive";
+import "./gallery-code.css";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -47,7 +47,7 @@ export function CourtyardGallery({
   heroImage = "/images/gallery/courtyard-hero.jpg",
   walkLabel = "Colonnade Exhibition Walk",
   walkHeading = "Select a Chapter",
-  walkHint = "Scroll to expand · or click any panel",
+  walkHint = "Hover or tap a panel to expand",
   archiveEyebrow = "Browse by Chapter",
   archiveTitle = "Curated Archive",
   categories = DEFAULT_CATEGORIES,
@@ -56,10 +56,8 @@ export function CourtyardGallery({
   const rootRef = useRef<HTMLDivElement>(null);
   const railRef = useRef<HTMLDivElement>(null);
   const heroBgImgRef = useRef<HTMLImageElement>(null);
-  const walkSectionRef = useRef<HTMLElement>(null);
-  const walkFillRef = useRef<HTMLDivElement>(null);
-  const walkDiamondRef = useRef<HTMLDivElement>(null);
   const panelRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const archiveGridRef = useRef<HTMLDivElement>(null);
   const tabsContainerRef = useRef<HTMLDivElement>(null);
   const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const tabBarRef = useRef<HTMLSpanElement>(null);
@@ -93,29 +91,12 @@ export function CourtyardGallery({
     return map;
   }, [items]);
 
-  const updateWalkProgressUI = useCallback(
-    (idx: number, progressOverride?: number) => {
-      const p =
-        progressOverride !== undefined
-          ? progressOverride
-          : idx / Math.max(1, walkPlates.length - 1);
-      if (walkFillRef.current) {
-        walkFillRef.current.style.transform = `scaleX(${p})`;
-      }
-      if (walkDiamondRef.current) {
-        walkDiamondRef.current.style.left = `${p * 100}%`;
-      }
-    },
-    [walkPlates.length]
-  );
-
   const selectWalkPanel = useCallback(
-    (idx: number, progressOverride?: number) => {
+    (idx: number) => {
       const clamped = Math.max(0, Math.min(walkPlates.length - 1, idx));
       setActiveWalkIdx(clamped);
-      updateWalkProgressUI(clamped, progressOverride);
     },
-    [walkPlates.length, updateWalkProgressUI]
+    [walkPlates.length]
   );
 
   const moveArchiveBar = useCallback((cat: GalleryCategory) => {
@@ -154,7 +135,7 @@ export function CourtyardGallery({
     };
   }, [activeFilter, moveArchiveBar]);
 
-  // Base GSAP ScrollTrigger choreography: Hero parallax, Accordion pin (>900px), Kolam draw
+  // GSAP ScrollTrigger choreography: Hero parallax + Kolam draw (NO pin/scroll lock on Select a Chapter)
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
@@ -170,28 +151,6 @@ export function CourtyardGallery({
               start: "top top",
               end: "bottom top",
               scrub: 0.6,
-            },
-          });
-        }
-
-        if (walkSectionRef.current && walkPlates.length > 0) {
-          ScrollTrigger.create({
-            id: "mm-walk-pin",
-            trigger: walkSectionRef.current,
-            start: "top top",
-            end: () => (window.innerWidth <= 900 ? "+=1400" : "+=2100"),
-            pin: true,
-            scrub: 0.35,
-            invalidateOnRefresh: true,
-            refreshPriority: 4,
-            onUpdate: (self) => {
-              const p = self.progress;
-              const targetIdx = Math.min(
-                walkPlates.length - 1,
-                Math.floor(p * walkPlates.length)
-              );
-              setActiveWalkIdx(targetIdx);
-              updateWalkProgressUI(targetIdx, p);
             },
           });
         }
@@ -228,7 +187,62 @@ export function CourtyardGallery({
         );
       });
     },
-    { scope: rootRef, dependencies: [walkPlates.length, updateWalkProgressUI] }
+    { scope: rootRef }
+  );
+
+  // Curated Archive card parallax & filter switch stagger
+  useGSAP(
+    () => {
+      const grid = archiveGridRef.current;
+      if (!grid) return;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+      const cards = Array.from(grid.querySelectorAll<HTMLButtonElement>(".mm-gal-card"));
+      if (cards.length === 0) return;
+
+      ScrollTrigger.getAll().forEach((st) => {
+        if (typeof st.vars.id === "string" && st.vars.id.startsWith("mm-arch-")) {
+          st.kill();
+        }
+      });
+
+      gsap.fromTo(
+        cards,
+        { opacity: 0, y: 24, scale: 0.96 },
+        {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          duration: 0.55,
+          ease: "power3.out",
+          stagger: 0.05,
+          clearProps: "scale",
+        }
+      );
+
+      cards.forEach((card, i) => {
+        const shift = i % 3 === 1 ? 26 : -12;
+        gsap.fromTo(
+          card,
+          { y: shift + 18, opacity: 0.35 },
+          {
+            y: -shift * 0.45,
+            opacity: 1,
+            ease: "none",
+            scrollTrigger: {
+              id: `mm-arch-${i}`,
+              trigger: card,
+              start: "top 96%",
+              end: "top 45%",
+              scrub: 0.6,
+            },
+          }
+        );
+      });
+
+      ScrollTrigger.refresh();
+    },
+    { scope: archiveGridRef, dependencies: [activeFilter, filteredItems.length] }
   );
 
   // Lightbox keyboard & scroll-lock handlers
@@ -301,9 +315,8 @@ export function CourtyardGallery({
         </div>
       </header>
 
-      {/* 2. Colonnade Exhibition Walk (Pinned Expanding Accordion) */}
+      {/* 2. Colonnade Exhibition Walk — Hover (Desktop) / Vertical Step-by-Step Tap (Mobile), No Scroll Lock */}
       <section
-        ref={walkSectionRef}
         id="exhibitionSection"
         className="mm-gal-walk-section"
         aria-label={walkLabel}
@@ -314,7 +327,11 @@ export function CourtyardGallery({
               <div className="mm-gal-walk-label">&#9670; {walkLabel}</div>
               <h2 className="mm-gal-walk-heading">{walkHeading}</h2>
             </div>
-            <div className="mm-gal-walk-hint">{walkHint}</div>
+            <div className="mm-gal-walk-hint">
+              {walkHint.toLowerCase().includes("scroll")
+                ? "Hover or tap a panel to expand"
+                : walkHint}
+            </div>
           </div>
 
           <div className="mm-gal-accordion-wrap">
@@ -322,14 +339,6 @@ export function CourtyardGallery({
               className="mm-gal-accordion"
               role="tablist"
               aria-label={walkLabel}
-              style={
-                {
-                  "--walk-shift": Math.max(
-                    0,
-                    Math.min(Math.max(0, walkPlates.length - 3), activeWalkIdx - 1)
-                  ),
-                } as CSSProperties
-              }
             >
               {walkPlates.map((plate, i) => {
                 const isActive = i === activeWalkIdx;
@@ -343,17 +352,23 @@ export function CourtyardGallery({
                     role="tab"
                     aria-selected={isActive}
                     tabIndex={0}
+                    onMouseEnter={() => {
+                      if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+                        selectWalkPanel(i);
+                      }
+                    }}
+                    onFocus={() => selectWalkPanel(i)}
                     onClick={() => selectWalkPanel(i)}
                     onKeyDown={(e) => {
                       if (e.key === "Enter" || e.key === " ") {
                         e.preventDefault();
                         selectWalkPanel(i);
-                      } else if (e.key === "ArrowRight") {
+                      } else if (e.key === "ArrowRight" || e.key === "ArrowDown") {
                         e.preventDefault();
                         const next = Math.min(walkPlates.length - 1, activeWalkIdx + 1);
                         selectWalkPanel(next);
                         panelRefs.current[next]?.focus();
-                      } else if (e.key === "ArrowLeft") {
+                      } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
                         e.preventDefault();
                         const prev = Math.max(0, activeWalkIdx - 1);
                         selectWalkPanel(prev);
@@ -366,9 +381,7 @@ export function CourtyardGallery({
                     </div>
                     <div className="mm-gal-panel-scrim" aria-hidden="true" />
                     <div className="mm-gal-panel-top">
-                      <span className="mm-gal-panel-eyebrow">
-                        {plate.eyebrow.replace(/^\d+\s*\/\s*/, "")}
-                      </span>
+                      <span className="mm-gal-panel-eyebrow">{plate.eyebrow}</span>
                       <span className="mm-gal-panel-toggle" aria-hidden="true">
                         <svg
                           width="11"
@@ -406,17 +419,6 @@ export function CourtyardGallery({
               })}
             </div>
           </div>
-
-          <div className="mm-gal-walk-ruler" aria-hidden="true">
-            <div className="mm-gal-walk-track">
-              <div ref={walkFillRef} className="mm-gal-walk-fill" />
-              <div ref={walkDiamondRef} className="mm-gal-walk-diamond" />
-            </div>
-            <div className="mm-gal-walk-count">
-              {String(activeWalkIdx + 1).padStart(2, "0")} /{" "}
-              {String(walkPlates.length).padStart(2, "0")}
-            </div>
-          </div>
         </div>
       </section>
 
@@ -430,7 +432,7 @@ export function CourtyardGallery({
         <span className="mm-gal-k-line" />
       </div>
 
-      {/* 4. Curated Archive Grid */}
+      {/* 4. Curated Archive 3-Column Framed & Arched Grid */}
       <section className="mm-gal-archive" id="galleryArchive" aria-label={archiveTitle}>
         <div className="mm-gal-archive-inner">
           <div className="mm-gal-archive-head">
@@ -447,7 +449,9 @@ export function CourtyardGallery({
             >
               {categories.map((cat) => {
                 const isActive = cat === activeFilter;
-                const label = cat === "ALL" ? "All" : `${cat.charAt(0) + cat.slice(1).toLowerCase()}`;
+                const count = String(categoryCounts[cat] ?? 0).padStart(2, "0");
+                const baseLabel =
+                  cat === "ALL" ? "All" : `${cat.charAt(0) + cat.slice(1).toLowerCase()}`;
                 return (
                   <button
                     key={cat}
@@ -458,11 +462,9 @@ export function CourtyardGallery({
                     role="tab"
                     aria-selected={isActive}
                     className={`mm-gal-tab ${isActive ? "is-active" : ""}`}
-                    onClick={() => {
-                      setActiveFilter(cat);
-                    }}
+                    onClick={() => setActiveFilter(cat)}
                   >
-                    {label}
+                    {baseLabel} ({count})
                   </button>
                 );
               })}
@@ -470,10 +472,33 @@ export function CourtyardGallery({
             </div>
           </div>
 
-          <CuratedCinemaArchive
-            items={filteredItems}
-            onInspectDetails={openLightboxById}
-          />
+          <div ref={archiveGridRef} className="mm-gal-grid">
+            {filteredItems.map((plate) => (
+              <button
+                key={plate.id}
+                type="button"
+                className="mm-gal-card"
+                data-arch={plate.arch ? "true" : "false"}
+                onClick={() => openLightboxById(plate.id)}
+              >
+                <div className="mm-gal-card-frame">
+                  <div className="mm-gal-card-img">
+                    <img
+                      src={plate.image}
+                      alt={plate.title.replace(/\.$/, "")}
+                      loading="lazy"
+                    />
+                  </div>
+                </div>
+                <div className="mm-gal-card-cat">
+                  {plate.num} &middot; {plate.category} &middot; {plate.location}
+                </div>
+                <div className="mm-gal-card-title">
+                  {plate.title.replace(/\.$/, "")}
+                </div>
+              </button>
+            ))}
+          </div>
         </div>
       </section>
 
