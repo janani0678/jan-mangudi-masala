@@ -66,7 +66,9 @@ export function WaysToSpendDaySection() {
 
   const goToCard = useCallback(
     (targetIdx: number) => {
-      setActiveIdx(Math.max(0, Math.min(cards.length - 1, targetIdx)));
+      const len = cards.length;
+      if (len === 0) return;
+      setActiveIdx(((targetIdx % len) + len) % len);
     },
     [cards.length]
   );
@@ -140,7 +142,7 @@ export function WaysToSpendDaySection() {
                 <button
                   key={card.title}
                   type="button"
-                  onClick={() => setActiveIdx(idx)}
+                  onClick={() => goToCard(idx === activeIdx ? activeIdx + 1 : idx)}
                   className={`w-[72vw] sm:w-[300px] shrink-0 snap-center overflow-hidden rounded-card border transition-opacity ${
                     idx === activeIdx
                       ? "border-mm-accent/40 shadow-[0_14px_34px_rgba(42,24,16,0.12)]"
@@ -161,9 +163,8 @@ export function WaysToSpendDaySection() {
               <button
                 type="button"
                 onClick={prevCard}
-                disabled={activeIdx === 0}
                 aria-label="Previous experience"
-                className="absolute -left-[var(--gutter-x)] top-1/2 z-[60] -translate-y-1/2 inline-flex size-14 items-center justify-start pl-1 text-[var(--footer-brown,#3B2314)] transition-opacity hover:opacity-70 disabled:pointer-events-none disabled:opacity-25 md:left-2 md:size-16 md:justify-center md:pl-0"
+                className="absolute -left-[var(--gutter-x)] top-1/2 z-[60] -translate-y-1/2 inline-flex size-14 items-center justify-start pl-1 text-[var(--footer-brown,#3B2314)] transition-opacity hover:opacity-70 md:left-2 md:size-16 md:justify-center md:pl-0"
               >
                 <ChevronLeft className="size-10 md:size-12" strokeWidth={2.25} />
               </button>
@@ -171,9 +172,8 @@ export function WaysToSpendDaySection() {
               <button
                 type="button"
                 onClick={nextCard}
-                disabled={activeIdx === cards.length - 1}
                 aria-label="Next experience"
-                className="absolute -right-[var(--gutter-x)] top-1/2 z-[60] -translate-y-1/2 inline-flex size-14 items-center justify-end pr-1 text-[var(--footer-brown,#3B2314)] transition-opacity hover:opacity-70 disabled:pointer-events-none disabled:opacity-25 md:right-2 md:size-16 md:justify-center md:pr-0"
+                className="absolute -right-[var(--gutter-x)] top-1/2 z-[60] -translate-y-1/2 inline-flex size-14 items-center justify-end pr-1 text-[var(--footer-brown,#3B2314)] transition-opacity hover:opacity-70 md:right-2 md:size-16 md:justify-center md:pr-0"
               >
                 <ChevronRight className="size-10 md:size-12" strokeWidth={2.25} />
               </button>
@@ -181,10 +181,13 @@ export function WaysToSpendDaySection() {
               <div
                 onPointerDown={onPointerDown}
                 onPointerUp={onPointerUp}
+                onPointerCancel={() => {
+                  dragStartX.current = null;
+                }}
                 onPointerLeave={() => {
                   dragStartX.current = null;
                 }}
-                className="relative mx-auto flex h-[330px] sm:h-[340px] md:h-[320px] lg:h-[360px] w-full touch-pan-y cursor-grab items-center justify-center overflow-hidden active:cursor-grabbing [perspective:1100px]"
+                className="relative mx-auto flex h-[330px] sm:h-[340px] md:h-[320px] lg:h-[360px] w-full touch-pan-y select-none cursor-grab items-center justify-center overflow-hidden active:cursor-grabbing [perspective:1100px]"
               >
                 <div className="relative flex h-full w-full items-center justify-center [transform-style:preserve-3d]">
                   {cards.map((card, idx) => {
@@ -201,11 +204,11 @@ export function WaysToSpendDaySection() {
                             didSwipe.current = false;
                             return;
                           }
-                          goToCard(idx);
+                          goToCard(isActive ? activeIdx + 1 : idx);
                         }}
-                        aria-label={`View ${card.title}`}
+                        aria-label={isActive ? `Next experience after ${card.title}` : `View ${card.title}`}
                         aria-pressed={isActive}
-                        className={`absolute w-[62vw] max-w-[250px] sm:w-[300px] md:max-w-none md:w-[500px] lg:w-[600px] overflow-hidden rounded-card border bg-mm-surface will-change-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mm-accent ${
+                        className={`absolute w-[62vw] max-w-[250px] sm:w-[300px] md:max-w-none md:w-[500px] lg:w-[600px] overflow-hidden rounded-card border bg-mm-surface transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mm-accent ${
                           isActive
                             ? "border-mm-accent/40 shadow-[0_20px_44px_rgba(42,24,16,0.16)]"
                             : "border-mm-ink/[12%] shadow-[0_12px_28px_rgba(42,24,16,0.10)]"
