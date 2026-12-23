@@ -28,7 +28,12 @@ export function FeatureRitualSection() {
   const archWrapRef = useRef<HTMLDivElement>(null);
   const editorialStageRef = useRef<HTMLDivElement>(null);
   const cardLeftRef = useRef<HTMLElement>(null);
+  const cardCenterRef = useRef<HTMLElement>(null);
   const cardRightRef = useRef<HTMLElement>(null);
+  const cardLeftImgRef = useRef<HTMLImageElement>(null);
+  const cardRightImgRef = useRef<HTMLImageElement>(null);
+  const cardLeftMetaRef = useRef<HTMLDivElement>(null);
+  const cardRightMetaRef = useRef<HTMLDivElement>(null);
   const scrollCueRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<ScrollTrigger | null>(null);
 
@@ -52,11 +57,11 @@ export function FeatureRitualSection() {
 
     // Exact sanctuary cutout coordinates:
     // Desktop (1920x3072): bbox (354, 1938, 1560, 2550) -> 62.81% x 19.92%, center (49.84%, 73.05%)
-    // Mobile  (1920x4242): bbox (354, 1938, 1560, 3720) -> 62.81% x 42.01%, center (49.84%, 66.69%)
-    const rectPctW = 0.6281;
-    const rectPctH = isMobile ? 0.4201 : 0.1992;
+    // Mobile  (1920x3852): bbox (478, 1938, 1436, 3330) -> 49.90% x 36.14%, center (49.84%, 68.38%)
+    const rectPctW = isMobile ? 0.499 : 0.6281;
+    const rectPctH = isMobile ? 0.3614 : 0.1992;
     const centerX = 0.4984;
-    const centerY = isMobile ? 0.6669 : 0.7305;
+    const centerY = isMobile ? 0.6838 : 0.7305;
 
     const rectW = aW * rectPctW;
     const rectH = aH * rectPctH;
@@ -84,29 +89,89 @@ export function FeatureRitualSection() {
       easeOutQuad(seg(p, isMobile ? 0.24 : 0.28, isMobile ? 0.44 : 0.48))
     ).toFixed(3);
 
-    // Single unified editorial stage fills the cutout edge-to-edge on both desktop (horizontal hole)
-    // and mobile (vertical hole), settles smoothly to scale(1), then pans vertically down to footer copy.
+    // Single unified editorial stage fills the cutout edge-to-edge on both desktop and mobile,
+    // settles cleanly to scale(1), then pans vertically down to footer copy.
     editorialStage.style.width = `${W}px`;
     editorialStage.style.opacity = "1";
     const contentH = editorialStage.offsetHeight || H * 1.22;
     const extraScroll = Math.max(0, contentH - H);
     const fillScale = Math.min(1.0, Math.max(curW / W, curH / contentH));
     const sc = lerp(fillScale, 1.0, easeInOutQuad(seg(p, 0.35, 0.56)));
-    const panTopY = Math.max(0, (contentH * sc - curH) * 0.5);
+    const headerClearance = isMobile ? lerp(0, 56, easeInOutQuad(seg(p, 0.35, 0.56))) : 0;
+    const panTopY = Math.max(0, (contentH * sc - curH) * 0.5) + headerClearance;
     const tPan = easeInOutQuad(seg(p, 0.58, 1.0));
     const panY = lerp(panTopY, -extraScroll * 0.5, tPan);
     editorialStage.style.transform = `translateY(${panY.toFixed(2)}px) scale(${sc.toFixed(4)})`;
 
-    if (cardLeftRef.current && cardRightRef.current) {
+    // Phase 2 (0.52 -> 0.88): Circular left & right medallions start stacked behind center coffee card,
+    // then roll down/outward 360deg into their left and right positions with a light landing bounce.
+    const leftCard = cardLeftRef.current;
+    const centerCard = cardCenterRef.current;
+    const rightCard = cardRightRef.current;
+    if (leftCard && centerCard && rightCard) {
+      const tRoll = seg(p, 0.52, 0.88);
+      const tMove = easeOutQuad(tRoll);
+      const tScale = easeOutQuad(clamp01(tRoll / 0.72));
+      const hopPrimary = Math.sin(clamp01(tRoll / 0.82) * Math.PI);
+      const hopBounce = Math.sin(clamp01((tRoll - 0.82) / 0.18) * Math.PI);
+      const sideScale = lerp(0.78, 1.0, tScale);
+      const metaOpacity = easeOutQuad(seg(tRoll, 0.4, 0.78));
+      const sideZ = tRoll < 0.35 ? "2" : "6";
+
+      centerCard.style.zIndex = "5";
+      leftCard.style.zIndex = sideZ;
+      rightCard.style.zIndex = sideZ;
+      if (cardLeftMetaRef.current) cardLeftMetaRef.current.style.opacity = metaOpacity.toFixed(3);
+      if (cardRightMetaRef.current) cardRightMetaRef.current.style.opacity = metaOpacity.toFixed(3);
+
+      // Spin circular spice/halwa discs like wheels while keeping metadata text crisp & upright
+      if (cardLeftImgRef.current) {
+        cardLeftImgRef.current.style.transform = `rotate(${(-360 * tMove).toFixed(1)}deg)`;
+      }
+      if (cardRightImgRef.current) {
+        cardRightImgRef.current.style.transform = `rotate(${(360 * tMove).toFixed(1)}deg)`;
+      }
+
+      const leftMidX = leftCard.offsetLeft + leftCard.offsetWidth / 2;
+      const centerMidX = centerCard.offsetLeft + centerCard.offsetWidth / 2;
+      const rightMidX = rightCard.offsetLeft + rightCard.offsetWidth / 2;
+
       if (!isMobile) {
-        const tTilt = easeOutQuad(seg(p, 0.45, 0.9));
-        const deg = lerp(2.4, 0, tTilt);
-        const yOff = lerp(16, 0, tTilt);
-        cardLeftRef.current.style.transform = `rotate(${(-deg).toFixed(2)}deg) translateY(${yOff.toFixed(2)}px)`;
-        cardRightRef.current.style.transform = `rotate(${deg.toFixed(2)}deg) translateY(${yOff.toFixed(2)}px)`;
+        centerCard.style.transform = "none";
+
+        const startLeftX = centerMidX - leftMidX;
+        const startRightX = centerMidX - rightMidX;
+        const elevatedBehindCenterY = centerCard.offsetTop + centerCard.offsetHeight * 0.1;
+        const startLeftY = elevatedBehindCenterY - leftCard.offsetTop;
+        const startRightY = elevatedBehindCenterY - rightCard.offsetTop;
+
+        const bounceY = -20 * hopBounce;
+        const lx = lerp(startLeftX, 0, tMove);
+        const ly = lerp(startLeftY, 0, easeInOutQuad(tRoll)) + bounceY;
+
+        const rx = lerp(startRightX, 0, tMove);
+        const ry = lerp(startRightY, 0, easeInOutQuad(tRoll)) + bounceY;
+
+        leftCard.style.transform = `translate3d(${lx.toFixed(1)}px, ${ly.toFixed(1)}px, 0) scale(${sideScale.toFixed(3)})`;
+        rightCard.style.transform = `translate3d(${rx.toFixed(1)}px, ${ry.toFixed(1)}px, 0) scale(${sideScale.toFixed(3)})`;
       } else {
-        cardLeftRef.current.style.transform = "none";
-        cardRightRef.current.style.transform = "none";
+        // Mobile stacked layout: keep center coffee card framed at top inside the vertical gopuram,
+        // then roll circular left & right cards down/outward into top & bottom slots.
+        const topSlotY = leftCard.offsetTop;
+        const centerStartY = topSlotY - centerCard.offsetTop;
+        const rightStartY = topSlotY + 18 - rightCard.offsetTop;
+
+        const cY = lerp(centerStartY, 0, easeInOutQuad(clamp01(tRoll / 0.85)));
+        centerCard.style.transform = `translate3d(0, ${cY.toFixed(1)}px, 0)`;
+
+        const lArcX = -68 * hopPrimary;
+        const lY = lerp(18, 0, tMove) - 24 * hopPrimary - 10 * hopBounce;
+
+        const rArcX = 68 * hopPrimary;
+        const rY = lerp(rightStartY, 0, tMove) - 10 * hopBounce;
+
+        leftCard.style.transform = `translate3d(${lArcX.toFixed(1)}px, ${lY.toFixed(1)}px, 0) scale(${sideScale.toFixed(3)})`;
+        rightCard.style.transform = `translate3d(${rArcX.toFixed(1)}px, ${rY.toFixed(1)}px, 0) scale(${sideScale.toFixed(3)})`;
       }
     }
 
@@ -201,7 +266,23 @@ export function FeatureRitualSection() {
                 {CARD_SLOTS.map(({ key, variant, image, stepIndex }) => {
                   const step = steps[stepIndex];
                   const ref =
-                    key === "left" ? cardLeftRef : key === "right" ? cardRightRef : undefined;
+                    key === "left"
+                      ? cardLeftRef
+                      : key === "right"
+                        ? cardRightRef
+                        : cardCenterRef;
+                  const imgRef =
+                    key === "left"
+                      ? cardLeftImgRef
+                      : key === "right"
+                        ? cardRightImgRef
+                        : undefined;
+                  const metaRef =
+                    key === "left"
+                      ? cardLeftMetaRef
+                      : key === "right"
+                        ? cardRightMetaRef
+                        : undefined;
                   return (
                     <article
                       key={key}
@@ -211,10 +292,9 @@ export function FeatureRitualSection() {
                       }`}
                     >
                       <div className="mm-kaapi-card-frame">
-                        <img src={image.src} alt={image.alt} />
+                        <img ref={imgRef} src={image.src} alt={image.alt} />
                       </div>
-                      <div className="mm-kaapi-card-meta">
-                        <div className="mm-kaapi-card-num">{step.number}</div>
+                      <div ref={metaRef} className="mm-kaapi-card-meta">
                         <h3 className="mm-kaapi-card-title">{step.label}</h3>
                         <p className="mm-kaapi-card-desc">{step.caption}</p>
                       </div>

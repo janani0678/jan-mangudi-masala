@@ -106,7 +106,34 @@ function FooterCopyright({ compact = false }: { compact?: boolean }) {
 
 function SiteFooter() {
   return (
-    <footer className="relative z-[1] bg-[var(--footer-brown,#3B2314)] text-mm-paper pt-20 pb-28 md:pb-14 overflow-hidden [--row-pad-x:clamp(16px,3vw,40px)]">
+    <>
+      {/* Closing Architectural Bookend: Hero Twilight Courtyard above Footer */}
+      <section
+        aria-label={siteData.images.heroPoster.alt}
+        className="relative z-[1] w-full overflow-hidden bg-[var(--footer-brown,#3B2314)]"
+      >
+        <div className="relative h-[44svh] min-h-[280px] w-full md:h-[62svh] md:min-h-[420px]">
+          <img
+            src={siteData.images.heroPoster.src}
+            alt={siteData.images.heroPoster.alt}
+            loading="lazy"
+            decoding="async"
+            className="block h-full w-full object-cover object-center"
+          />
+          {/* Smooth top blend from closing section/footer brown into the courtyard */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 h-[28%] bg-gradient-to-b from-[var(--footer-brown,#3B2314)] via-[rgba(59,35,20,0.55)] to-transparent"
+          />
+          {/* Smooth bottom blend into the footer brown (#3B2314) */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-[28%] bg-gradient-to-t from-[var(--footer-brown,#3B2314)] via-[rgba(59,35,20,0.55)] to-transparent"
+          />
+        </div>
+      </section>
+
+      <footer className="relative z-[1] bg-[var(--footer-brown,#3B2314)] text-mm-paper pt-20 pb-12 md:pb-14 overflow-hidden [--row-pad-x:clamp(16px,3vw,40px)]">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_18%_0%,rgba(181,137,61,0.13),transparent_58%)]"
@@ -193,6 +220,7 @@ function SiteFooter() {
         </div>
       </div>
     </footer>
+    </>
   );
 }
 

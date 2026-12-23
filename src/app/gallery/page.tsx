@@ -15,9 +15,13 @@ export default function GalleryPage() {
   const gallery = siteData.gallery as unknown as {
     heroEyebrow?: string;
     heroTitle?: string;
-    heroIntro?: string;
+    heroScript?: string;
     heroImage?: string;
-    kolamBgImage?: string;
+    walkLabel?: string;
+    walkHeading?: string;
+    walkHint?: string;
+    archiveEyebrow?: string;
+    archiveTitle?: string;
     categories?: GalleryCategory[];
     items?: GalleryItem[];
   };
@@ -26,9 +30,13 @@ export default function GalleryPage() {
     <CourtyardGallery
       heroEyebrow={gallery.heroEyebrow}
       heroTitle={gallery.heroTitle}
-      heroIntro={gallery.heroIntro}
-      heroImage={gallery.heroImage ?? "/images/gallery/courtyard-hero.jpg"}
-      kolamBgImage={gallery.kolamBgImage ?? "/images/gallery/kambi-kolam.png"}
+      heroScript={gallery.heroScript}
+      heroImage={gallery.heroImage}
+      walkLabel={gallery.walkLabel}
+      walkHeading={gallery.walkHeading}
+      walkHint={gallery.walkHint}
+      archiveEyebrow={gallery.archiveEyebrow}
+      archiveTitle={gallery.archiveTitle}
       categories={gallery.categories}
       items={gallery.items ?? []}
     />
