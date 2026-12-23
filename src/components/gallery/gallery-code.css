@@ -1,0 +1,359 @@
+/* ==================== GALLERY CODE (FROM gallery code.html) ==================== */
+
+/* Colonnade Exhibition Walk — Medium Beige Theme, Hover (Desktop) / Tap (Mobile) */
+.mm-gal-walk-section {
+  background: linear-gradient(180deg, #E2D4BF 0%, #D6C4A8 55%, #CBB696 100%) !important;
+  color: #2A1810 !important;
+  border-top: 1px solid rgba(42, 24, 16, 0.14) !important;
+  border-bottom: 1px solid rgba(42, 24, 16, 0.16) !important;
+  padding: clamp(56px, 7vw, 88px) clamp(18px, 4.5vw, 56px) !important;
+}
+
+.mm-gal-walk-inner {
+  max-width: 1380px !important;
+  width: 100% !important;
+  margin: 0 auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  min-height: auto !important;
+  padding: 0 !important;
+}
+
+.mm-gal-walk-label {
+  color: #6B441B !important;
+}
+
+.mm-gal-walk-heading {
+  color: #2A1810 !important;
+}
+
+.mm-gal-walk-hint {
+  color: rgba(42, 24, 16, 0.68) !important;
+}
+
+.mm-gal-accordion-wrap {
+  flex: 0 0 auto !important;
+  min-height: 0 !important;
+  width: 100% !important;
+}
+
+.mm-gal-accordion {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  height: clamp(380px, 60svh, 520px) !important;
+  width: 100%;
+  transform: none !important;
+}
+
+.mm-gal-panel {
+  border-color: rgba(42, 24, 16, 0.22) !important;
+  box-shadow: none !important;
+  transition:
+    flex 560ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 400ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 400ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.mm-gal-panel.is-active {
+  flex: 3.45 1 0% !important;
+  border-color: rgba(42, 24, 16, 0.52) !important;
+  box-shadow: 0 20px 40px -18px rgba(42, 24, 16, 0.36) !important;
+}
+
+/* ── Botanical Kolam Divider (Cream Paper + Olive Stroke) ───────── */
+.mm-gal-kolam-divider {
+  background: #FAF6F0 !important;
+  padding: 36px clamp(24px, 5vw, 60px) 0 !important;
+}
+
+.mm-gal-k-line {
+  background: linear-gradient(90deg, transparent, #5D7A52, transparent) !important;
+}
+
+.mm-gal-k-svg {
+  stroke: #5D7A52 !important;
+}
+
+/* ── Curated Archive: 3-Column Framed & Arched Editorial Grid ───── */
+.mm-gal-archive {
+  background: #FAF6F0 !important;
+  color: #2A1810 !important;
+  padding: clamp(44px, 6vw, 76px) clamp(18px, 4.5vw, 56px) 84px !important;
+}
+
+.mm-gal-archive-inner {
+  max-width: 1380px !important;
+  margin: 0 auto !important;
+}
+
+.mm-gal-archive-head {
+  padding: 0 0 22px !important;
+  border-bottom: 1px solid rgba(42, 24, 16, 0.14) !important;
+  margin-bottom: 36px !important;
+}
+
+.mm-gal-archive-eyebrow {
+  color: #B5893D !important;
+}
+
+.mm-gal-archive-title {
+  color: #2A1810 !important;
+}
+
+.mm-gal-tab {
+  color: rgba(42, 24, 16, 0.46) !important;
+}
+
+.mm-gal-tab:hover,
+.mm-gal-tab.is-active {
+  color: #2A1810 !important;
+}
+
+.mm-gal-tab-bar {
+  background: #B5893D !important;
+}
+
+.mm-gal-tab-bar::after {
+  background: #FAF6F0 !important;
+  border-color: #B5893D !important;
+}
+
+.mm-gal-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.mm-gal-card {
+  background: transparent;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  color: #2A1810;
+  padding: 0;
+  will-change: transform, opacity;
+}
+
+.mm-gal-card-frame {
+  position: relative;
+  padding: 10px;
+  background: #F2E9DC;
+  border: 1px solid rgba(42, 24, 16, 0.14);
+  transition:
+    border-color 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mm-gal-card:hover .mm-gal-card-frame {
+  border-color: #B5893D;
+  box-shadow: 0 22px 42px -24px rgba(42, 24, 16, 0.34);
+}
+
+.mm-gal-card[data-arch="true"] .mm-gal-card-frame {
+  border-top-left-radius: 170px;
+  border-top-right-radius: 170px;
+}
+
+.mm-gal-card[data-arch="true"] .mm-gal-card-img {
+  border-top-left-radius: 160px;
+  border-top-right-radius: 160px;
+}
+
+.mm-gal-card-img {
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+}
+
+.mm-gal-card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mm-gal-card:hover .mm-gal-card-img img {
+  transform: scale(1.05);
+}
+
+.mm-gal-card-cat {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #A43B2E;
+  margin-top: 12px;
+}
+
+.mm-gal-card-title {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-top: 2px;
+  color: #2A1810;
+}
+
+/* ── Mobile: Same Horizontal Accordion + Same 3-Column Archive as Laptop ─ */
+@media (max-width: 900px) {
+  .mm-gal-walk-section {
+    padding: 36px 12px 40px !important;
+  }
+
+  .mm-gal-walk-head {
+    margin-bottom: 14px !important;
+  }
+
+  .mm-gal-accordion-wrap {
+    display: flex !important;
+    width: 100% !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    border-radius: 0 !important;
+  }
+
+  .mm-gal-accordion {
+    display: flex !important;
+    flex-direction: row !important;
+    height: clamp(290px, 50svh, 380px) !important;
+    gap: 6px !important;
+    transform: none !important;
+    width: 100% !important;
+  }
+
+  .mm-gal-panel {
+    flex: 1 1 0% !important;
+    min-width: 0 !important;
+    height: 100% !important;
+    border-radius: 12px !important;
+    transition:
+      flex 560ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 400ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 400ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+    will-change: flex-grow !important;
+  }
+
+  .mm-gal-panel.is-active {
+    flex: 3.45 1 0% !important;
+    height: 100% !important;
+  }
+
+  .mm-gal-panel-top {
+    padding: 10px 6px 0 !important;
+    justify-content: center !important;
+  }
+
+  .mm-gal-panel.is-active .mm-gal-panel-top {
+    padding: 12px 12px 0 !important;
+    justify-content: space-between !important;
+  }
+
+  .mm-gal-panel-eyebrow {
+    display: none !important;
+  }
+
+  .mm-gal-panel.is-active .mm-gal-panel-eyebrow {
+    display: block !important;
+    font-size: 8px !important;
+    letter-spacing: 0.12em !important;
+  }
+
+  .mm-gal-panel-toggle {
+    width: 22px !important;
+    height: 22px !important;
+  }
+
+  .mm-gal-panel.is-active .mm-gal-panel-toggle {
+    width: 26px !important;
+    height: 26px !important;
+  }
+
+  .mm-gal-panel-bottom {
+    padding: 12px !important;
+  }
+
+  .mm-gal-panel-title {
+    opacity: 0 !important;
+    margin-bottom: 0 !important;
+    transition:
+      opacity 220ms ease,
+      font-size 480ms cubic-bezier(0.22, 1, 0.36, 1),
+      margin-bottom 420ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+
+  .mm-gal-panel.is-active .mm-gal-panel-title {
+    opacity: 1 !important;
+    font-size: clamp(1.15rem, 4.4vw, 1.55rem) !important;
+    white-space: normal !important;
+    line-height: 1.06 !important;
+    margin-bottom: 6px !important;
+  }
+
+  .mm-gal-panel-desc {
+    font-size: 10.5px !important;
+    line-height: 1.4 !important;
+    margin-bottom: 10px !important;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .mm-gal-panel-cta {
+    padding: 6px 12px !important;
+    font-size: 9px !important;
+    gap: 5px !important;
+  }
+
+  .mm-gal-archive {
+    padding: 36px 12px 96px !important;
+  }
+
+  .mm-gal-archive-head {
+    margin-bottom: 20px !important;
+    padding-bottom: 14px !important;
+    gap: 12px !important;
+  }
+
+  .mm-gal-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 10px !important;
+  }
+
+  .mm-gal-card-frame {
+    padding: 4px !important;
+  }
+
+  .mm-gal-card[data-arch="true"] .mm-gal-card-frame {
+    border-top-left-radius: 64px !important;
+    border-top-right-radius: 64px !important;
+  }
+
+  .mm-gal-card[data-arch="true"] .mm-gal-card-img {
+    border-top-left-radius: 60px !important;
+    border-top-right-radius: 60px !important;
+  }
+
+  .mm-gal-card-cat {
+    font-size: 7px !important;
+    letter-spacing: 0.08em !important;
+    margin-top: 6px !important;
+    line-height: 1.3 !important;
+  }
+
+  .mm-gal-card-title {
+    font-size: 0.82rem !important;
+    line-height: 1.15 !important;
+    margin-top: 2px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mm-gal-panel,
+  .mm-gal-card-frame,
+  .mm-gal-card-img img {
+    transition-duration: 0.15s !important;
+  }
+}

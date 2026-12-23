@@ -36,6 +36,12 @@ const FLIP_INTERVALS: [number, number][] = [
   [0.855, 0.905],
 ];
 
+const INTRO_END = 0.24;
+const cpFromScrollProgress = (raw: number) =>
+  INTRO_END + (1 - INTRO_END) * clamp01(raw);
+const scrollProgressFromCp = (cp: number) =>
+  clamp01((cp - INTRO_END) / (1 - INTRO_END));
+
 const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 const mapRange = (val: number, start: number, end: number) =>
   clamp01((val - start) / (end - start));
@@ -86,6 +92,9 @@ export function MenuScrollIntro() {
       "/images/menu/gopuram-etching.webp",
       "/images/menu/yali-pillars.webp",
       "/images/menu/cover-courtyard.webp",
+      "/images/menu/antique-cover.webp",
+      "/images/menu/leather-cover.webp",
+      "/images/menu/parchment-page.webp",
       "/images/menu/banana-leaf.webp",
       "/images/menu/teakwood-bg.webp",
       "/images/menu/steam-plume-a.webp",
@@ -133,8 +142,8 @@ export function MenuScrollIntro() {
   const scrollToProgress = useCallback((targetProgress: number) => {
     const st = bookScrollTriggerRef.current;
     if (!st) return;
-    const clamped = clamp01(targetProgress);
-    const targetY = Math.round(st.start + (st.end - st.start) * clamped);
+    const rawTarget = scrollProgressFromCp(clamp01(targetProgress));
+    const targetY = Math.round(st.start + (st.end - st.start) * rawTarget);
     window.scrollTo({ top: targetY, behavior: "smooth" });
   }, []);
 
@@ -254,8 +263,8 @@ export function MenuScrollIntro() {
           defaults: { ease: "power2.inOut" },
           scrollTrigger: {
             trigger: track,
-            start: () => `top+=${Math.round(getScrollSpan() * config.popStart)} top`,
-            end: () => `top+=${Math.round(getScrollSpan() * config.popEnd)} top`,
+            start: () => `top+=${Math.round(getScrollSpan() * scrollProgressFromCp(config.popStart))} top`,
+            end: () => `top+=${Math.round(getScrollSpan() * scrollProgressFromCp(config.popEnd))} top`,
             scrub: true,
             invalidateOnRefresh: true,
             onUpdate: (self) => {
@@ -583,12 +592,12 @@ export function MenuScrollIntro() {
         /* --- PART 3: 6-SPREAD 3D PAGE TURNS (25.5% -> 90.5%, stays open at 100%) --- */
         const openProgress = easePaper(mapRange(cp, FLIP_INTERVALS[0][0], FLIP_INTERVALS[0][1]));
 
-        const shiftPercent = isMobile ? 0 : 50 * openProgress;
+        const shiftPercent = 50 * openProgress;
         const rotZ = -0.8 * (1 - openProgress);
         bookAssembly.style.transform = `translate3d(${shiftPercent.toFixed(3)}%, 0, 0) rotateZ(${rotZ.toFixed(3)}deg)`;
 
-        const contactScaleX = isMobile ? 1 : 1 + 0.92 * openProgress;
-        const ambientScaleX = isMobile ? 1 : 1 + 0.85 * openProgress;
+        const contactScaleX = 1 + 0.92 * openProgress;
+        const ambientScaleX = 1 + 0.85 * openProgress;
         bookContactShadow.style.transform = `translate3d(-50%, 0, -12px) scaleX(${contactScaleX.toFixed(4)})`;
         bookContactShadow.style.opacity = (0.76 + 0.24 * openProgress).toFixed(3);
         bookAmbientShadow.style.transform = `translate3d(-50%, 0, -16px) scaleX(${ambientScaleX.toFixed(4)})`;
@@ -646,6 +655,101 @@ export function MenuScrollIntro() {
         }
       };
 
+      let introComplete = false;
+      let introRafId: number | null = null;
+
+      const renderIntroAt = (cp: number) => {
+        heroIsHidden = false;
+        const bg0Op = cp < 0.17 ? 0.24 * (1 - mapRange(cp, 0.1, 0.17)) : 0;
+        const bg1Op =
+          cp > 0.08 && cp < 0.24 ? 0.22 * Math.sin(Math.PI * mapRange(cp, 0.08, 0.24)) : 0;
+
+        if (bgLayerRefs.current[0]) {
+          bgLayerRefs.current[0].style.opacity = bg0Op.toFixed(3);
+          bgLayerRefs.current[0].style.transform = `scale(${(1 + cp * 0.06).toFixed(4)})`;
+        }
+        if (bgLayerRefs.current[1]) {
+          bgLayerRefs.current[1].style.opacity = bg1Op.toFixed(3);
+          bgLayerRefs.current[1].style.transform = "scale(1.02)";
+        }
+
+        const driftP = mapRange(cp, 0.09, 0.17);
+        const driftSin = Math.sin(Math.PI * driftP);
+        dishRefs.current.forEach((dish, i) => {
+          if (!dish) return;
+          const emergeP = easePower2(mapRange(cp, i * 0.01, i * 0.01 + 0.075));
+          const exitP = easePower2(mapRange(cp, 0.165 + i * 0.005, 0.22 + i * 0.005));
+
+          const r = heroRadiusRef.current * emergeP + 12 * heroVminRef.current * exitP;
+          const rad = (ANGLES_DEG[i] * Math.PI) / 180;
+          const sc = (0.3 + 0.7 * emergeP) * (1 + 0.12 * exitP);
+          const rot = ROTATIONS_DEG[i] * emergeP;
+          const tx = (Math.cos(rad) * r).toFixed(2);
+          const ty = (Math.sin(rad) * r).toFixed(2);
+
+          dish.style.transform = `translate3d(${tx}px, ${ty}px, 0) rotate(${rot.toFixed(2)}deg) scale(${sc.toFixed(4)})`;
+          dish.style.opacity = (1 - exitP).toFixed(3);
+
+          const floatEl = dishFloatRefs.current[i];
+          if (floatEl) {
+            floatEl.style.transform = `translate3d(0, ${(driftSin * (i % 2 === 0 ? -4 : 4)).toFixed(2)}px, 0)`;
+          }
+        });
+
+        const nameIn = easePower2(mapRange(cp, 0.085, 0.145));
+        const ovalIn = easePower2(mapRange(cp, 0.095, 0.155));
+        const heroOut = easePower2(mapRange(cp, 0.165, 0.235));
+
+        brandEl.style.opacity = (nameIn * (1 - heroOut)).toFixed(3);
+        brandEl.style.transform = `translate3d(-50%, -50%, 0) scale(${(1 + 0.04 * heroOut).toFixed(4)})`;
+        brandTitleEl.style.transform = `translate3d(0, ${(1 - nameIn) * 110}%, 0)`;
+        brandTitleEl.style.opacity = nameIn.toFixed(3);
+        brandOvalEl.style.strokeDashoffset = (100 * (1 - ovalIn)).toFixed(2);
+        heroControls.style.opacity = "0";
+        heroControls.style.pointerEvents = "none";
+        heroLayer.style.display = "block";
+        heroLayer.style.opacity = (1 - heroOut).toFixed(3);
+
+        const bookIn = easePower2(mapRange(cp, 0.17, 0.24));
+        bookStageShell.style.opacity = bookIn.toFixed(3);
+        bookStageShell.style.transform = `scale(${(0.94 + 0.06 * bookIn).toFixed(4)})`;
+        bookStageShell.classList.toggle("is-interactive", bookIn > 0.45);
+      };
+
+      const finishIntroImmediately = () => {
+        if (introRafId !== null) {
+          window.cancelAnimationFrame(introRafId);
+          introRafId = null;
+        }
+        introComplete = true;
+        heroIsHidden = true;
+        heroLayer.style.opacity = "0";
+        heroLayer.style.display = "none";
+        heroControls.style.opacity = "0";
+        heroControls.style.pointerEvents = "none";
+        brandEl.style.opacity = "0";
+        bookStageShell.style.opacity = "1";
+        bookStageShell.style.transform = "scale(1)";
+        bookStageShell.classList.add("is-interactive");
+      };
+
+      const playLoadingIntro = (durationMs = 3100) => {
+        introComplete = false;
+        const t0 = performance.now();
+        const step = (now: number) => {
+          const t = clamp01((now - t0) / durationMs);
+          renderIntroAt(t * INTRO_END);
+          if (t < 1) {
+            introRafId = window.requestAnimationFrame(step);
+          } else {
+            introRafId = null;
+            finishIntroImmediately();
+          }
+        };
+        renderIntroAt(0);
+        introRafId = window.requestAnimationFrame(step);
+      };
+
       applyTiltPlane();
       computeHeroMetrics();
 
@@ -655,12 +759,24 @@ export function MenuScrollIntro() {
         end: "bottom bottom",
         scrub: true,
         invalidateOnRefresh: true,
-        onUpdate: (self) => renderAllAtProgress(self.progress),
+        onUpdate: (self) => {
+          if (!introComplete) {
+            if (self.progress <= 0.002) return;
+            finishIntroImmediately();
+          }
+          renderAllAtProgress(cpFromScrollProgress(self.progress));
+        },
       });
 
       bookScrollTriggerRef.current = st;
       buildAllDishPopTimelines();
-      renderAllAtProgress(0);
+      renderAllAtProgress(INTRO_END);
+      if (st.progress > 0.002) {
+        finishIntroImmediately();
+        renderAllAtProgress(cpFromScrollProgress(st.progress));
+      } else {
+        playLoadingIntro(3100);
+      }
       ScrollTrigger.refresh();
 
       let resizeTimer: ReturnType<typeof setTimeout> | null = null;
@@ -671,7 +787,9 @@ export function MenuScrollIntro() {
           computeHeroMetrics();
           buildAllDishPopTimelines();
           ScrollTrigger.refresh();
-          renderAllAtProgress(st.progress);
+          if (introComplete) {
+            renderAllAtProgress(cpFromScrollProgress(st.progress));
+          }
         }, 140);
       };
       window.addEventListener("resize", onResize);
@@ -682,12 +800,15 @@ export function MenuScrollIntro() {
           computeHeroMetrics();
           buildAllDishPopTimelines();
           ScrollTrigger.refresh();
-          renderAllAtProgress(st.progress);
+          if (introComplete) {
+            renderAllAtProgress(cpFromScrollProgress(st.progress));
+          }
         }
       });
 
       return () => {
         active = false;
+        if (introRafId !== null) window.cancelAnimationFrame(introRafId);
         if (resizeTimer) clearTimeout(resizeTimer);
         window.removeEventListener("resize", onResize);
         dishPopTimelines.forEach((tl) => {

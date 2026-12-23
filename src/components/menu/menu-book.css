@@ -434,7 +434,7 @@ body.is-dish-open .mm-menu-book-root .sticky-viewport {
   position: relative;
   z-index: 20;
   text-align: center;
-  padding: clamp(6px, 1svh, 12px) 16px clamp(12px, 2svh, 24px);
+  padding: clamp(24px, 3.2svh, 32px) 16px clamp(10px, 1.6svh, 18px);
 }
 
 .mm-menu-book-root .header-eyebrow {
@@ -2174,7 +2174,7 @@ body.is-dish-open .mm-menu-book-root .sticky-viewport {
 @media (max-width: 820px) {
   .mm-menu-book-root .heading-row {
     min-width: 0;
-    padding: 4px 12px 0;
+    padding: 22px 12px 6px;
   }
 
   .mm-menu-book-root .book-row {
@@ -2190,11 +2190,6 @@ body.is-dish-open .mm-menu-book-root .sticky-viewport {
     max-height: 66svh;
     aspect-ratio: 3 / 3.62;
     transform: rotateX(10deg);
-  }
-
-  .mm-menu-book-root .leaf-back {
-    opacity: 0;
-    pointer-events: none;
   }
 
   .mm-menu-book-root .book-nav-dock {
@@ -2276,6 +2271,7 @@ body.is-dish-open .mm-menu-book-root .sticky-viewport {
    ========================================================================== */
 @media (max-width: 767px) {
   .mm-menu-book-root .sticky-viewport {
+    padding-top: 96px;
     padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
   }
 
@@ -2284,17 +2280,182 @@ body.is-dish-open .mm-menu-book-root .sticky-viewport {
   }
 
   .mm-menu-book-root .book-tilt-plane {
-    width: min(88vw, 336px);
-    max-width: min(88vw, 336px);
-    height: min(69svh, 620px);
-    max-height: 69svh;
+    width: min(46.5vw, 220px);
+    max-width: min(46.5vw, 220px);
+    height: min(67svh, 580px);
+    max-height: 67svh;
     aspect-ratio: auto;
-    transform: rotateX(6deg);
+    transform: rotateX(4deg);
+  }
+
+  .mm-menu-book-root .cover-ornate-box {
+    padding: 16% 12% 16%;
+    gap: 5px;
+  }
+
+  .mm-menu-book-root .cover-top-motto {
+    font-size: 6px;
+    letter-spacing: 0.14em;
+  }
+
+  .mm-menu-book-root .cover-crest-pill {
+    padding: 2px 8px;
+    font-size: 9px;
+    gap: 4px;
+  }
+
+  .mm-menu-book-root .cover-crest-pill small {
+    font-size: 5.5px;
+  }
+
+  .mm-menu-book-root .cover-brand-title {
+    font-size: 16px;
+    line-height: 1;
+  }
+
+  .mm-menu-book-root .cover-script-label {
+    font-size: 15px;
+  }
+
+  .mm-menu-book-root .cover-sub-region {
+    font-size: 6px;
+    letter-spacing: 0.14em;
+  }
+
+  .mm-menu-book-root .heritage-visual-page,
+  .mm-menu-book-root .heritage-visual-page--olive,
+  .mm-menu-book-root .heritage-visual-page--brass {
+    padding: 34px 16px 34px;
+  }
+
+  .mm-menu-book-root .bleed-kicker {
+    font-size: 5.5px;
+    letter-spacing: 0.12em;
+  }
+
+  .mm-menu-book-root .bleed-serif-title {
+    font-size: 11px;
+  }
+
+  .mm-menu-book-root .bleed-script-note {
+    font-size: 11px;
+  }
+
+  .mm-menu-book-root .bleed-caption {
+    font-size: 6.5px;
+    line-height: 1.3;
+  }
+
+  .mm-menu-book-root #leaf1 .leaf-front .page-inner,
+  .mm-menu-book-root #leaf2 .leaf-front .page-inner,
+  .mm-menu-book-root #leaf3 .leaf-front .page-inner,
+  .mm-menu-book-root #leaf4 .leaf-front .page-inner,
+  .mm-menu-book-root #leaf5 .leaf-front .page-inner {
+    padding: 36px 14px 26px;
+  }
+
+  .mm-menu-book-root #leaf1 .leaf-front .cat-heading,
+  .mm-menu-book-root #leaf2 .leaf-front .cat-heading,
+  .mm-menu-book-root #leaf3 .leaf-front .cat-heading,
+  .mm-menu-book-root #leaf4 .leaf-front .cat-heading,
+  .mm-menu-book-root #leaf5 .leaf-front .cat-heading {
+    font-size: 10.5px;
+  }
+
+  .mm-menu-book-root #leaf1 .leaf-front .cat-chapter-eyebrow,
+  .mm-menu-book-root #leaf2 .leaf-front .cat-chapter-eyebrow,
+  .mm-menu-book-root #leaf3 .leaf-front .cat-chapter-eyebrow,
+  .mm-menu-book-root #leaf4 .leaf-front .cat-chapter-eyebrow,
+  .mm-menu-book-root #leaf5 .leaf-front .cat-chapter-eyebrow {
+    font-size: 5.5px;
+  }
+
+  .mm-menu-book-root #leaf1 .leaf-front .cat-subtitle,
+  .mm-menu-book-root #leaf2 .leaf-front .cat-subtitle,
+  .mm-menu-book-root #leaf3 .leaf-front .cat-subtitle,
+  .mm-menu-book-root #leaf4 .leaf-front .cat-subtitle,
+  .mm-menu-book-root #leaf5 .leaf-front .cat-subtitle {
+    font-size: 6px;
+  }
+
+  .mm-menu-book-root .dish-list-row {
+    padding: 3px 0;
+  }
+
+  .mm-menu-book-root .dish-list-title {
+    font-size: 8px;
+    line-height: 1.15;
+  }
+
+  .mm-menu-book-root .dish-list-desc {
+    display: none;
+  }
+
+  .mm-menu-book-root .dish-list-price {
+    font-size: 7.5px;
+  }
+
+  .mm-menu-book-root .page-footer-bar {
+    font-size: 5.5px;
+    padding-top: 3px;
+  }
+
+  .mm-menu-book-root #leaf5 .leaf-back .page-inner {
+    padding: 34px 12px 26px;
+  }
+
+  .mm-menu-book-root #leaf5 .leaf-back .cat-heading {
+    font-size: 10px !important;
+  }
+
+  .mm-menu-book-root #leaf5 .leaf-back .tasting-card {
+    padding: 4px 5px;
+  }
+
+  .mm-menu-book-root #leaf5 .leaf-back .tasting-course-item {
+    font-size: 7px;
+    padding: 1.5px 2px;
+    line-height: 1.2;
+  }
+
+  .mm-menu-book-root #leaf5 .leaf-back .tasting-price-banner {
+    padding: 3px 5px;
+  }
+
+  .mm-menu-book-root #leaf5 .leaf-back .tasting-price-banner__note {
+    font-size: 5px;
+  }
+
+  .mm-menu-book-root #leaf5 .leaf-back .tasting-price-banner__amt {
+    font-size: 9px;
+  }
+
+  .mm-menu-book-root #leaf5 .leaf-back .mm-waves-cta {
+    padding: 4px 8px;
+    font-size: 6.5px;
+  }
+
+  .mm-menu-book-root .thankyou-panel {
+    padding: 20px 12px;
+    gap: 8px;
+  }
+
+  .mm-menu-book-root .thankyou-title {
+    font-size: 12px;
+  }
+
+  .mm-menu-book-root .thankyou-script {
+    font-size: 12px;
+  }
+
+  .mm-menu-book-root .thankyou-hours {
+    font-size: 7px;
+    line-height: 1.3;
   }
 
   .mm-menu-book-root .cat-medallion {
-    width: 38px;
-    height: 38px;
+    width: 24px;
+    height: 24px;
   }
 
   .mm-menu-book-root .pills-row {
@@ -2337,4 +2498,428 @@ body.is-dish-open .mm-menu-book-root .sticky-viewport {
   .mm-menu-book-root .pills-row,
   .mm-menu-book-root .top-progress-track { display: none !important; }
 
+}
+
+/* ==========================================================================
+   MENU CODE UPDATE — VINTAGE PARCHMENT & GOLD-TOOLED LEATHER BOOK TEXTURES
+   ========================================================================== */
+.mm-menu-book-root #leaf1 .leaf-front,
+.mm-menu-book-root #leaf2 .leaf-front,
+.mm-menu-book-root #leaf3 .leaf-front,
+.mm-menu-book-root #leaf4 .leaf-front,
+.mm-menu-book-root #leaf5 .leaf-front {
+  background:
+    linear-gradient(90deg, rgba(42, 24, 16, 0.22) 0%, rgba(42, 24, 16, 0.05) 7%, transparent 15%),
+    #DFCFAF url("/images/menu/parchment-page.webp") center / 100% 100% no-repeat;
+  border: 1px solid rgba(90, 62, 34, 0.35);
+  box-shadow:
+    inset 18px 0 28px rgba(42, 24, 16, 0.16),
+    inset -4px 0 12px rgba(42, 24, 16, 0.06),
+    4px 10px 24px rgba(20, 11, 8, 0.16);
+}
+
+.mm-menu-book-root #leaf1 .leaf-front .page-hairline-box,
+.mm-menu-book-root #leaf2 .leaf-front .page-hairline-box,
+.mm-menu-book-root #leaf3 .leaf-front .page-hairline-box,
+.mm-menu-book-root #leaf4 .leaf-front .page-hairline-box,
+.mm-menu-book-root #leaf5 .leaf-front .page-hairline-box,
+.mm-menu-book-root #leaf1 .leaf-front .page-corner-watermark,
+.mm-menu-book-root #leaf2 .leaf-front .page-corner-watermark,
+.mm-menu-book-root #leaf3 .leaf-front .page-corner-watermark,
+.mm-menu-book-root #leaf4 .leaf-front .page-corner-watermark,
+.mm-menu-book-root #leaf5 .leaf-front .page-corner-watermark {
+  display: none;
+}
+
+.mm-menu-book-root #leaf1 .leaf-front .page-inner,
+.mm-menu-book-root #leaf2 .leaf-front .page-inner,
+.mm-menu-book-root #leaf3 .leaf-front .page-inner,
+.mm-menu-book-root #leaf4 .leaf-front .page-inner,
+.mm-menu-book-root #leaf5 .leaf-front .page-inner {
+  padding: clamp(78px, 10.6svh, 96px) clamp(40px, 4.3vw, 54px) clamp(50px, 6.8svh, 64px);
+}
+
+.mm-menu-book-root #leaf1 .leaf-front .cat-heading,
+.mm-menu-book-root #leaf2 .leaf-front .cat-heading,
+.mm-menu-book-root #leaf3 .leaf-front .cat-heading,
+.mm-menu-book-root #leaf4 .leaf-front .cat-heading,
+.mm-menu-book-root #leaf5 .leaf-front .cat-heading {
+  font-size: clamp(19px, 2.5svh, 25px);
+}
+
+.mm-menu-book-root #leaf1 .leaf-front .cat-subtitle,
+.mm-menu-book-root #leaf2 .leaf-front .cat-subtitle,
+.mm-menu-book-root #leaf3 .leaf-front .cat-subtitle,
+.mm-menu-book-root #leaf4 .leaf-front .cat-subtitle,
+.mm-menu-book-root #leaf5 .leaf-front .cat-subtitle {
+  color: #465C3E;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mm-menu-book-root #leaf1 .leaf-front .cat-header,
+.mm-menu-book-root #leaf2 .leaf-front .cat-header,
+.mm-menu-book-root #leaf3 .leaf-front .cat-header,
+.mm-menu-book-root #leaf4 .leaf-front .cat-header,
+.mm-menu-book-root #leaf5 .leaf-front .cat-header {
+  border-bottom-color: rgba(42, 24, 16, 0.22);
+}
+
+.mm-menu-book-root #leaf1 .leaf-front .dish-list-row,
+.mm-menu-book-root #leaf2 .leaf-front .dish-list-row,
+.mm-menu-book-root #leaf3 .leaf-front .dish-list-row,
+.mm-menu-book-root #leaf4 .leaf-front .dish-list-row,
+.mm-menu-book-root #leaf5 .leaf-front .dish-list-row {
+  border-bottom-color: rgba(42, 24, 16, 0.18);
+}
+
+.mm-menu-book-root #leaf1 .leaf-front .page-footer-bar,
+.mm-menu-book-root #leaf2 .leaf-front .page-footer-bar,
+.mm-menu-book-root #leaf3 .leaf-front .page-footer-bar,
+.mm-menu-book-root #leaf4 .leaf-front .page-footer-bar,
+.mm-menu-book-root #leaf5 .leaf-front .page-footer-bar {
+  border-top-color: rgba(42, 24, 16, 0.22);
+  color: rgba(42, 24, 16, 0.72);
+}
+
+/* Front Book Cover — Antique Gold-Tooled Oxblood Burgundy Leather */
+.mm-menu-book-root .cover-leather {
+  background-color: #1A0403;
+  color: rgb(var(--mm-paper));
+  padding: 0;
+  border: 1.5px solid rgba(212, 169, 92, 0.78);
+  box-shadow:
+    inset 14px 0 26px rgba(12, 2, 1, 0.82),
+    12px 18px 42px rgba(20, 8, 6, 0.42);
+}
+
+.mm-menu-book-root .cover-ornate-box {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  padding: 18% 16% 18%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 1.4svh, 14px);
+  text-align: center;
+  overflow: hidden;
+  background-color: #1A0403;
+}
+
+.mm-menu-book-root .cover-photo-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  z-index: 0;
+}
+
+.mm-menu-book-root .cover-photo-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(90deg, rgba(12, 2, 1, 0.56) 0%, rgba(12, 2, 1, 0.12) 4%, transparent 9%),
+    radial-gradient(
+      ellipse 46% 40% at 50% 56%,
+      rgba(22, 4, 3, 0.46) 0%,
+      rgba(22, 4, 3, 0.16) 58%,
+      transparent 82%
+    );
+  pointer-events: none;
+}
+
+.mm-menu-book-root .cover-top-motto {
+  font-size: clamp(7.5px, 0.95svh, 9.5px);
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #E8CA7A;
+  position: relative;
+  z-index: 4;
+  text-shadow: 0 1px 6px rgba(14, 2, 1, 0.95);
+}
+
+.mm-menu-book-root .cover-gold-divider {
+  position: relative;
+  z-index: 4;
+  width: 68px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, #E8CA7A 50%, transparent 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mm-menu-book-root .cover-gold-divider::after {
+  content: "";
+  width: 5px;
+  height: 5px;
+  background: #F4DB96;
+  transform: rotate(45deg);
+  box-shadow: 0 0 8px rgba(231, 200, 115, 0.75);
+}
+
+.mm-menu-book-root .cover-bottom-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(6px, 1.1svh, 12px);
+  position: relative;
+  z-index: 4;
+  width: 100%;
+}
+
+.mm-menu-book-root .cover-crest-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(232, 202, 122, 0.76);
+  background: rgba(26, 5, 3, 0.78);
+  box-shadow: 0 4px 14px rgba(10, 2, 1, 0.65), inset 0 0 8px rgba(232, 202, 122, 0.16);
+  font-family: var(--font-display);
+  font-size: clamp(11.5px, 1.45svh, 13.5px);
+  letter-spacing: 0.16em;
+  color: #F8E5B0;
+}
+
+.mm-menu-book-root .cover-crest-pill small {
+  font-family: var(--font-sans);
+  font-size: 7.5px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: #D4AF5A;
+}
+
+.mm-menu-book-root .cover-brand-title {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 3.6svh, 38px);
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  line-height: 0.96;
+  text-transform: uppercase;
+  background: linear-gradient(180deg, #FFF3CC 0%, #E7C873 48%, #B5893D 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 6px rgba(10, 2, 1, 0.95));
+}
+
+.mm-menu-book-root .cover-script-label {
+  font-family: var(--font-script);
+  font-size: clamp(22px, 3.1svh, 32px);
+  line-height: 0.82;
+  color: #F0D58A;
+  text-shadow: 0 2px 8px rgba(12, 2, 1, 0.92);
+}
+
+.mm-menu-book-root .cover-sub-region {
+  font-size: clamp(8.5px, 1.1svh, 10.5px);
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(246, 229, 188, 0.88);
+  text-shadow: 0 1px 6px rgba(12, 2, 1, 0.95);
+  padding-top: 2px;
+}
+
+/* Embossed Gold-Tooled Burgundy Leather Left Showcase Pages */
+.mm-menu-book-root .heritage-visual-page,
+.mm-menu-book-root .heritage-visual-page--olive,
+.mm-menu-book-root .heritage-visual-page--brass {
+  background:
+    radial-gradient(circle at 50% 46%, rgba(28, 8, 9, 0.20) 0%, rgba(16, 4, 5, 0.04) 44%, rgba(10, 2, 3, 0.14) 100%),
+    #240B0D url("/images/menu/leather-cover.webp") center / 100% 100% no-repeat;
+  padding: clamp(56px, 7.4svh, 70px) clamp(38px, 4.2vw, 52px) clamp(62px, 8.0svh, 78px);
+  box-shadow: inset -14px 0 24px rgba(10, 3, 3, 0.42);
+}
+
+.mm-menu-book-root .heritage-visual-page__border {
+  display: none;
+}
+
+/* Spread 6 Left (CHETTINAD VIRUNDHU) — Matching Gold-Tooled Burgundy Leather */
+.mm-menu-book-root #leaf5 .leaf-back {
+  background:
+    radial-gradient(circle at 50% 48%, rgba(28, 8, 9, 0.16) 0%, rgba(16, 4, 5, 0.05) 55%, rgba(10, 2, 3, 0.18) 100%),
+    #240B0D url("/images/menu/leather-cover.webp") center / 100% 100% no-repeat;
+  color: rgb(var(--mm-paper));
+  box-shadow: inset -14px 0 24px rgba(10, 3, 3, 0.42);
+}
+
+.mm-menu-book-root #leaf5 .leaf-back .page-hairline-box,
+.mm-menu-book-root #leaf5 .leaf-back .page-corner-watermark,
+.mm-menu-book-root #leaf5 .leaf-back .heritage-brass-seal,
+.mm-menu-book-root #leaf5 .leaf-back .page-footer-bar {
+  display: none;
+}
+
+.mm-menu-book-root #leaf5 .leaf-back .page-inner {
+  padding: clamp(64px, 8.6svh, 82px) clamp(40px, 4.4vw, 54px) clamp(66px, 8.8svh, 82px);
+}
+
+.mm-menu-book-root #leaf5 .leaf-back .cat-header {
+  justify-content: center;
+  text-align: center;
+  margin-bottom: clamp(8px, 1.1svh, 12px);
+  padding-bottom: clamp(6px, 0.8svh, 9px);
+  border-bottom-color: rgba(230, 194, 122, 0.34);
+}
+
+.mm-menu-book-root #leaf5 .leaf-back .cat-chapter-eyebrow {
+  color: #E6C27A;
+  text-shadow: 0 1px 4px rgba(12, 3, 3, 0.65);
+}
+
+.mm-menu-book-root #leaf5 .leaf-back .cat-heading {
+  color: #FAF6F0;
+  text-shadow: 0 2px 8px rgba(12, 3, 3, 0.7);
+}
+
+.mm-menu-book-root #leaf5 .leaf-back .cat-subtitle {
+  color: rgba(250, 246, 240, 0.80);
+}
+
+.mm-menu-book-root #leaf5 .leaf-back .tasting-card {
+  padding: clamp(5px, 0.8svh, 9px) 10px;
+  background: rgba(250, 246, 240, 0.96);
+  border: 1px solid rgba(212, 168, 86, 0.78);
+  box-shadow: 0 12px 28px rgba(8, 2, 2, 0.42);
+}
+
+.mm-menu-book-root #leaf5 .leaf-back .tasting-course-item {
+  font-size: clamp(11px, 1.45svh, 13.5px);
+  padding: clamp(1.5px, 0.32svh, 3px) 6px;
+}
+
+.mm-menu-book-root #leaf5 .leaf-back .tasting-price-banner {
+  margin-top: clamp(3px, 0.55svh, 6px);
+  padding: 4px 9px;
+}
+
+/* Full warm beige background behind the book and automatic 5-dish loading intro */
+.mm-menu-book-root,
+.mm-menu-book-root.book-scroll-track,
+.mm-menu-book-root .sticky-viewport,
+.mm-menu-book-root .mm-hero-layer,
+.mm-menu-book-root .table-backdrop {
+  background: #F2E9DC !important;
+  background-image: none !important;
+}
+
+.mm-menu-book-root .table-wood-plane,
+.mm-menu-book-root .table-linen-runner {
+  display: none !important;
+}
+
+.mm-menu-book-root #leaf5 .leaf-back .mm-waves-cta {
+  padding: 7px 16px;
+  font-size: 10px;
+}
+
+.mm-menu-book-root .dish-row {
+  align-items: center;
+  padding-top: clamp(6px, 1svh, 11px);
+  padding-bottom: clamp(6px, 1svh, 11px);
+}
+
+.mm-menu-book-root .dish-left {
+  align-items: center;
+}
+
+.mm-menu-book-root .dish-terracotta-dot {
+  margin-top: 0;
+}
+
+/* Mobile two-page side-by-side spread overrides (must stay after desktop texture rules) */
+@media (max-width: 767px) {
+  .mm-menu-book-root .cover-ornate-box {
+    padding: 16% 12% 16%;
+    gap: 5px;
+  }
+
+  .mm-menu-book-root .cover-top-motto {
+    font-size: 6px;
+    letter-spacing: 0.14em;
+  }
+
+  .mm-menu-book-root .cover-crest-pill {
+    padding: 2px 8px;
+    font-size: 9px;
+    gap: 4px;
+  }
+
+  .mm-menu-book-root .cover-crest-pill small {
+    font-size: 5.5px;
+  }
+
+  .mm-menu-book-root .cover-brand-title {
+    font-size: 16px;
+    line-height: 1;
+  }
+
+  .mm-menu-book-root .cover-script-label {
+    font-size: 15px;
+  }
+
+  .mm-menu-book-root .cover-sub-region {
+    font-size: 6px;
+    letter-spacing: 0.14em;
+  }
+
+  .mm-menu-book-root .heritage-visual-page,
+  .mm-menu-book-root .heritage-visual-page--olive,
+  .mm-menu-book-root .heritage-visual-page--brass {
+    padding: 52px 16px 48px;
+  }
+
+  .mm-menu-book-root #leaf1 .leaf-front .page-inner,
+  .mm-menu-book-root #leaf2 .leaf-front .page-inner,
+  .mm-menu-book-root #leaf3 .leaf-front .page-inner,
+  .mm-menu-book-root #leaf4 .leaf-front .page-inner,
+  .mm-menu-book-root #leaf5 .leaf-front .page-inner {
+    padding: 52px 14px 36px;
+  }
+
+  .mm-menu-book-root #leaf1 .leaf-front .cat-heading,
+  .mm-menu-book-root #leaf2 .leaf-front .cat-heading,
+  .mm-menu-book-root #leaf3 .leaf-front .cat-heading,
+  .mm-menu-book-root #leaf4 .leaf-front .cat-heading,
+  .mm-menu-book-root #leaf5 .leaf-front .cat-heading {
+    font-size: 11px;
+  }
+
+  .mm-menu-book-root #leaf5 .leaf-back .page-inner {
+    padding: 52px 14px 40px;
+  }
+
+  .mm-menu-book-root #leaf5 .leaf-back .cat-heading {
+    font-size: 10.5px !important;
+  }
+
+  .mm-menu-book-root #leaf5 .leaf-back .tasting-card {
+    padding: 8px 7px;
+  }
+
+  .mm-menu-book-root #leaf5 .leaf-back .tasting-course-item {
+    font-size: 7.5px;
+    padding: 4px 3px;
+    line-height: 1.25;
+  }
+
+  .mm-menu-book-root #leaf5 .leaf-back .tasting-price-banner {
+    padding: 5px 6px;
+  }
+
+  .mm-menu-book-root #leaf5 .leaf-back .mm-waves-cta {
+    padding: 6px 10px;
+    font-size: 7px;
+  }
 }

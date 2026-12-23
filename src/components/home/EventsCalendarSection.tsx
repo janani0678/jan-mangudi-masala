@@ -71,16 +71,18 @@ export function EventsCalendarSection() {
       <span className="mm-light-wash opacity-60" aria-hidden="true" />
 
       <div className="relative flex w-full items-center justify-between">
-        <img
-          src="/images/event-pillar-left.png"
-          alt=""
-          aria-hidden="true"
-          width={220}
-          height={547}
-          loading="lazy"
-          decoding="async"
-          className="mm-events-pillar pointer-events-none hidden w-[clamp(150px,14vw,230px)] shrink-0 select-none object-contain opacity-95 drop-shadow-[0_18px_30px_rgba(42,24,16,0.10)] xl:block"
-        />
+        <div className="pointer-events-none hidden w-[clamp(150px,14vw,230px)] shrink-0 select-none xl:block">
+          <img
+            src="/images/event-pillar-left.png"
+            alt=""
+            aria-hidden="true"
+            width={220}
+            height={547}
+            loading="lazy"
+            decoding="async"
+            className="mm-events-pillar block w-full object-contain opacity-95 drop-shadow-[0_18px_30px_rgba(42,24,16,0.10)]"
+          />
+        </div>
 
         <div className="mx-auto w-full max-w-[1320px] flex-1 px-[var(--gutter-x)] py-[var(--section-py)]">
           <h2 className="sr-only">{siteData.home.eventsCalendar.title}</h2>
@@ -118,7 +120,7 @@ export function EventsCalendarSection() {
               <article
                 key={ev.number}
                 className={`mm-event-frame w-[44%] shrink-0 snap-start sm:w-[30%] md:w-[23%] lg:w-auto ${
-                  idx % 2 === 1 ? "lg:translate-y-5" : ""
+                  idx % 2 === 1 ? "translate-y-4 lg:translate-y-5" : ""
                 }`}
               >
                 <Link
@@ -166,16 +168,18 @@ export function EventsCalendarSection() {
           </div>
         </div>
 
-        <img
-          src="/images/event-pillar-right.png"
-          alt=""
-          aria-hidden="true"
-          width={220}
-          height={552}
-          loading="lazy"
-          decoding="async"
-          className="mm-events-pillar pointer-events-none hidden w-[clamp(150px,14vw,230px)] shrink-0 select-none object-contain opacity-95 drop-shadow-[0_18px_30px_rgba(42,24,16,0.10)] xl:block"
-        />
+        <div className="pointer-events-none hidden w-[clamp(150px,14vw,230px)] shrink-0 select-none xl:block">
+          <img
+            src="/images/event-pillar-right.png"
+            alt=""
+            aria-hidden="true"
+            width={220}
+            height={552}
+            loading="lazy"
+            decoding="async"
+            className="mm-events-pillar block w-full object-contain opacity-95 drop-shadow-[0_18px_30px_rgba(42,24,16,0.10)]"
+          />
+        </div>
       </div>
     </section>
   );

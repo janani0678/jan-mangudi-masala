@@ -410,34 +410,50 @@ export function EntranceIntroSection() {
       }
     };
 
+    let targetProgress = 0;
+
     const syncScrollFrame = () => {
       rafId = null;
       if (cancelled) return;
-      currentProgress = computeScrollTarget();
+      const diff = targetProgress - currentProgress;
+      if (Math.abs(diff) < 0.00015) {
+        currentProgress = targetProgress;
+        renderAtProgress(currentProgress, false);
+        return;
+      }
+      // Smooth damped inertia for slow, silky cinematic glide through the gopuram
+      currentProgress += diff * 0.085;
       renderAtProgress(currentProgress, false);
+      rafId = window.requestAnimationFrame(syncScrollFrame);
     };
 
     const scheduleRender = () => {
-      if (cancelled || rafId !== null) return;
-      rafId = window.requestAnimationFrame(syncScrollFrame);
+      if (cancelled) return;
+      targetProgress = computeScrollTarget();
+      if (rafId === null) {
+        rafId = window.requestAnimationFrame(syncScrollFrame);
+      }
     };
 
     const st = ScrollTrigger.create({
       trigger: track,
       start: "top top",
       end: "bottom bottom",
-      scrub: true,
+      scrub: 1.2,
       refreshPriority: 10,
       onUpdate: (self) => {
         if (cancelled) return;
-        currentProgress = self.progress;
-        renderAtProgress(currentProgress, false);
+        targetProgress = self.progress;
+        if (rafId === null) {
+          rafId = window.requestAnimationFrame(syncScrollFrame);
+        }
       },
     });
 
     const onResize = () => {
       resizeCanvas();
-      currentProgress = computeScrollTarget();
+      targetProgress = computeScrollTarget();
+      currentProgress = targetProgress;
       renderAtProgress(currentProgress, true);
     };
     window.addEventListener("scroll", scheduleRender, { passive: true });
