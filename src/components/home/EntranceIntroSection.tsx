@@ -108,7 +108,7 @@ export function EntranceIntroSection() {
       if (actualFrame >= 96) {
         return isMobileInit ? { w: 768, h: 432 } : { w: 1024, h: 576 };
       }
-      return isMobileInit ? { w: 640, h: 360 } : { w: 768, h: 432 };
+      return isMobileInit ? { w: 768, h: 432 } : { w: 1024, h: 576 };
     };
 
     const loadFrame = (seqIdx: number): Promise<FrameEntry | null> => {
