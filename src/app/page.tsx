@@ -3,7 +3,6 @@ import { BrandStatementSection } from "@/components/home/BrandStatementSection";
 import { PlateJourneySection } from "@/components/home/PlateJourneySection";
 import { AtmosphereBandSection } from "@/components/home/AtmosphereBandSection";
 import { WaysToSpendDaySection } from "@/components/home/WaysToSpendDaySection";
-import { FeatureRitualSection } from "@/components/home/FeatureRitualSection";
 import { MasterpiecesCarouselSection } from "@/components/home/MasterpiecesCarouselSection";
 import { MadeForGatheringSection } from "@/components/home/MadeForGatheringSection";
 import { DayNightSplitSection } from "@/components/home/DayNightSplitSection";
@@ -17,7 +16,6 @@ export default function HomePage() {
       <PlateJourneySection />
       <AtmosphereBandSection />
       <WaysToSpendDaySection />
-      <FeatureRitualSection />
       <MasterpiecesCarouselSection />
       <MadeForGatheringSection />
       <DayNightSplitSection />

@@ -2,6 +2,7 @@
 
 import React from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
+import { MobileMenuBook } from "./MobileMenuBook";
 
 export interface DishItem {
   title: string;
@@ -638,8 +639,13 @@ export function MenuBookSection({
         <h2 className="header-title">MENU</h2>
       </div>
 
-      {/* ROW 2: Centered 3D Perspective Book Stage */}
-      <div className="book-row">
+      {/* ROW 2 (MOBILE): Crisp box-shaped plain cream single-page book with 3D half-page turn */}
+      <div className="relative z-[12] flex flex-1 items-center justify-center md:hidden">
+        <MobileMenuBook chapters={CHAPTERS} virundhuCourses={VIRUNDHU_COURSES} />
+      </div>
+
+      {/* ROW 2 (DESKTOP): Centered 3D Perspective Book Stage */}
+      <div className="book-row !hidden md:!flex">
         <div className="perspective-stage" id="perspectiveStage">
           <div ref={bookTiltPlaneRef} className="book-tilt-plane" id="bookTiltPlane">
             <div ref={bookAmbientShadowRef} className="book-ambient-shadow" id="bookAmbientShadow" />
@@ -873,8 +879,8 @@ export function MenuBookSection({
         </div>
       </div>
 
-      {/* ROW 3: Left & Right Page-Turn Arrows */}
-      <div className="relative z-[14] flex items-center justify-center gap-4 pb-3 pt-1 md:pb-4">
+      {/* ROW 3 (DESKTOP): Left & Right Page-Turn Arrows */}
+      <div className="relative z-[14] hidden items-center justify-center gap-4 pb-3 pt-1 md:flex md:pb-4">
         <button
           type="button"
           onClick={onPrevPage}
