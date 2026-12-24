@@ -177,29 +177,10 @@ export function EventsScrollSection({ events }: EventsScrollSectionProps) {
       aria-label="Evenings at Mangudi Calendar"
       className="relative bg-[radial-gradient(ellipse_at_center,#2A1810_0%,#140B08_80%)] text-mm-paper"
     >
-      {/* Sticky Quote + Frosted Glass Overlay across all viewports (z-[5], behind pillars z-20 & events z-10) */}
-      <div className="pointer-events-none absolute inset-0 z-[5]">
-        <div className="sticky top-0 flex h-[100svh] w-full items-center justify-center overflow-hidden px-4 text-center">
-          <div
-            ref={desktopQuoteInnerRef}
-            className="relative z-0 px-[clamp(36px,11vw,220px)] will-change-[transform,opacity,filter]"
-          >
-            <HeritageQuoteContent />
-          </div>
-
-          <div
-            ref={desktopFrostRef}
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 z-10 overflow-hidden opacity-0 backdrop-blur-[20px] backdrop-saturate-[140%] bg-[radial-gradient(ellipse_at_center,rgba(250,246,240,0.08)_0%,rgba(42,24,16,0.52)_58%,rgba(20,11,8,0.78)_100%)] will-change-[opacity]"
-          >
-            <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.05)_0%,transparent_45%,rgba(181,137,61,0.06)_100%)]" />
-          </div>
-        </div>
-      </div>
-
-      <div className="relative flex w-full items-start justify-between">
-        {/* Left Highlighted Temple Pillar (pure transparent HD, shows inner half on mobile, full on desktop) */}
-        <div className="pointer-events-none sticky top-0 z-20 block h-[100svh] w-[clamp(52px,14vw,216px)] shrink-0 overflow-hidden select-none md:overflow-visible">
+      {/* Top Heritage Quote + Temple Pillars (scrolls away as event cards enter below) */}
+      <div className="relative flex h-[100svh] w-full items-center justify-center overflow-hidden px-4 text-center">
+        {/* Left Highlighted Temple Pillar */}
+        <div className="pointer-events-none absolute top-0 left-0 z-20 h-full w-[clamp(52px,14vw,216px)] overflow-hidden select-none">
           <img
             src="/images/pillar-dark-left-hd.png"
             alt=""
@@ -207,19 +188,46 @@ export function EventsScrollSection({ events }: EventsScrollSectionProps) {
             width={606}
             height={1980}
             decoding="async"
-            className="relative h-full w-[200%] max-w-none -translate-x-1/2 object-fill brightness-[0.88] contrast-[1.08] sepia-[0.36] saturate-[1.18] drop-shadow-[0_0_24px_rgba(181,137,61,0.24)] md:w-full md:translate-x-0"
+            className="relative h-full w-full -translate-x-[10%] object-cover object-left brightness-[0.88] contrast-[1.08] sepia-[0.36] saturate-[1.18] drop-shadow-[0_0_24px_rgba(181,137,61,0.24)] md:object-fill"
           />
         </div>
 
-        {/* Center Editorial Event Cards: sticky deck on both mobile and desktop */}
-        <div className="relative z-10 mx-auto w-full max-w-[1040px] flex-1 px-2 pb-24 sm:px-6 md:px-8">
-          {/* Spacer for quote reveal before cards enter */}
-          <div aria-hidden="true" className="block h-[96svh] md:h-[105vh]" />
+        {/* Center Quote */}
+        <div
+          ref={desktopQuoteInnerRef}
+          className="relative z-10 px-[clamp(36px,11vw,220px)] will-change-[transform,opacity,filter]"
+        >
+          <HeritageQuoteContent />
+        </div>
 
-          <div
-            ref={eventsListRef}
-            className="space-y-28"
-          >
+        {/* Right Highlighted Temple Pillar */}
+        <div className="pointer-events-none absolute top-0 right-0 z-20 h-full w-[clamp(52px,14vw,216px)] overflow-hidden select-none">
+          <img
+            src="/images/pillar-dark-right-hd.png"
+            alt=""
+            aria-hidden="true"
+            width={602}
+            height={1980}
+            decoding="async"
+            className="relative h-full w-full translate-x-[10%] object-cover object-right brightness-[0.88] contrast-[1.08] sepia-[0.36] saturate-[1.18] drop-shadow-[0_0_24px_rgba(181,137,61,0.24)] md:object-fill"
+          />
+        </div>
+
+        <div
+          ref={desktopFrostRef}
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-10 overflow-hidden opacity-0 backdrop-blur-[20px] backdrop-saturate-[140%] bg-[radial-gradient(ellipse_at_center,rgba(250,246,240,0.08)_0%,rgba(42,24,16,0.52)_58%,rgba(20,11,8,0.78)_100%)] will-change-[opacity]"
+        >
+          <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.05)_0%,transparent_45%,rgba(181,137,61,0.06)_100%)]" />
+        </div>
+      </div>
+
+      {/* Center Editorial Event Cards: sticky deck on both mobile and desktop */}
+      <div className="relative z-10 mx-auto w-full max-w-[1040px] px-2 pt-8 pb-24 sm:px-6 md:px-8">
+        <div
+          ref={eventsListRef}
+          className="space-y-28"
+        >
             {events.map((ev, index) => {
               const isReversed = index % 2 === 1;
               return (
@@ -290,20 +298,6 @@ export function EventsScrollSection({ events }: EventsScrollSectionProps) {
               );
             })}
           </div>
-        </div>
-
-        {/* Right Highlighted Temple Pillar (pure transparent HD, shows inner half on mobile, full on desktop) */}
-        <div className="pointer-events-none sticky top-0 z-20 block h-[100svh] w-[clamp(52px,14vw,216px)] shrink-0 overflow-hidden select-none md:overflow-visible">
-          <img
-            src="/images/pillar-dark-right-hd.png"
-            alt=""
-            aria-hidden="true"
-            width={602}
-            height={1980}
-            decoding="async"
-            className="relative h-full w-[200%] max-w-none object-fill brightness-[0.88] contrast-[1.08] sepia-[0.36] saturate-[1.18] drop-shadow-[0_0_24px_rgba(181,137,61,0.24)] md:w-full"
-          />
-        </div>
       </div>
     </section>
   );

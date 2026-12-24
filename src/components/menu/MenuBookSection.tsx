@@ -1,8 +1,7 @@
 "use client";
 
 import React from "react";
-import { ArrowLeft, ArrowRight } from "lucide-react";
-import { MobileMenuBook } from "./MobileMenuBook";
+import { ArrowLeft, ArrowRight, ArrowUp } from "lucide-react";
 
 export interface DishItem {
   title: string;
@@ -97,7 +96,7 @@ export const CHAPTERS: ChapterSpreadData[] = [
     eyebrow: "CHAPTER II",
     heading: "EARTHEN HEARTH",
     subtitle: "Slow-simmered in seasoned clay mann chatti",
-    medallionSrc: "/images/menu/dish-varuval.webp",
+    medallionSrc: "/images/menu/dish-kuzhambu.webp",
     medallionAlt: "Kozhi Milagu Kuzhambu",
     sealMain: "CH II",
     sealSub: "CLAY",
@@ -459,13 +458,22 @@ function ChapterFrontPage({
             <p className="cat-subtitle">{chapter.subtitle}</p>
           </div>
           <div className="cat-header__right">
-            <div className="cat-medallion">
-              <img
-                src={chapter.medallionSrc}
-                alt={chapter.medallionAlt}
-                width={520}
-                height={520}
-              />
+            <div className="cat-medallion-wrap">
+              <div className="mm-mob-steam md:hidden" aria-hidden="true">
+                <span className="mm-mob-puff mm-mob-puff--1" />
+                <span className="mm-mob-puff mm-mob-puff--2" />
+                <span className="mm-mob-puff mm-mob-puff--3" />
+                <span className="mm-mob-puff mm-mob-puff--4" />
+                <span className="mm-mob-puff mm-mob-puff--5" />
+              </div>
+              <div className="cat-medallion">
+                <img
+                  src={chapter.medallionSrc}
+                  alt={chapter.medallionAlt}
+                  width={520}
+                  height={520}
+                />
+              </div>
             </div>
             <div className="heritage-brass-seal">
               {chapter.sealMain}
@@ -517,7 +525,17 @@ function ChapterFrontPage({
   );
 }
 
-function HeritageVisualBackPage({ visual }: { visual: HeritageVisualData }) {
+function HeritageVisualBackPage({
+  visual,
+  chapter,
+  dishStartIndex = 0,
+  onSelectDish,
+}: {
+  visual: HeritageVisualData;
+  chapter?: ChapterSpreadData;
+  dishStartIndex?: number;
+  onSelectDish?: (catalogIdx: number) => void;
+}) {
   const variantClass =
     visual.variant === "olive"
       ? "heritage-visual-page heritage-visual-page--olive"
@@ -534,6 +552,36 @@ function HeritageVisualBackPage({ visual }: { visual: HeritageVisualData }) {
       <div className="curl-gradient" />
       <div className={variantClass}>
         <div className="heritage-visual-page__border" />
+        {/* Mobile-only: Heading + clickable Dish Names on Left Page (opens banana leaf popup) */}
+        {chapter ? (
+          <div className="mm-mob-left-menu md:hidden">
+            <div className="mm-mob-left-head">
+              <span className="mm-mob-left-eyebrow">{chapter.eyebrow}</span>
+              <h2 className="mm-mob-left-heading">{chapter.heading}</h2>
+              <p className="mm-mob-left-sub">{chapter.subtitle}</p>
+            </div>
+            <div className="mm-mob-left-list">
+              {chapter.dishes.map((dish, offset) => {
+                const catalogIdx = dishStartIndex + offset;
+                return (
+                  <button
+                    key={dish.title}
+                    type="button"
+                    className="mm-mob-left-row w-full cursor-pointer border-x-0 border-t-0 bg-transparent text-left focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-mm-brass"
+                    aria-label={`View ${dish.title} on banana leaf`}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onSelectDish?.(catalogIdx);
+                    }}
+                  >
+                    <span className="mm-mob-left-dish">{dish.title}</span>
+                  </button>
+                );
+              })}
+            </div>
+            <div className="mm-mob-left-footer">MANGUDI MASALA</div>
+          </div>
+        ) : null}
         <span className="bleed-kicker">{visual.kicker}</span>
         <div className="dish-stage">
           <div className="dish-shadow" aria-hidden="true" />
@@ -639,13 +687,8 @@ export function MenuBookSection({
         <h2 className="header-title">MENU</h2>
       </div>
 
-      {/* ROW 2 (MOBILE): Crisp box-shaped plain cream single-page book with 3D half-page turn */}
-      <div className="relative z-[12] flex flex-1 items-center justify-center md:hidden">
-        <MobileMenuBook chapters={CHAPTERS} virundhuCourses={VIRUNDHU_COURSES} />
-      </div>
-
-      {/* ROW 2 (DESKTOP): Centered 3D Perspective Book Stage */}
-      <div className="book-row !hidden md:!flex">
+      {/* ROW 2: Centered 3D Perspective Book Stage */}
+      <div className="book-row">
         <div className="perspective-stage" id="perspectiveStage">
           <div ref={bookTiltPlaneRef} className="book-tilt-plane" id="bookTiltPlane">
             <div ref={bookAmbientShadowRef} className="book-ambient-shadow" id="bookAmbientShadow" />
@@ -828,7 +871,12 @@ export function MenuBookSection({
                       dishStartIndex={chapterIdx * 5}
                       onSelectDish={onSelectDish}
                     />
-                    <HeritageVisualBackPage visual={HERITAGE_VISUALS[leafIndex]} />
+                    <HeritageVisualBackPage
+                      visual={HERITAGE_VISUALS[leafIndex]}
+                      chapter={CHAPTERS[leafIndex]}
+                      dishStartIndex={leafIndex * 5}
+                      onSelectDish={onSelectDish}
+                    />
                   </div>
                 );
               })}
@@ -872,23 +920,28 @@ export function MenuBookSection({
                   </div>
                 </div>
 
-                <HeritageVisualBackPage visual={HERITAGE_VISUALS[0]} />
+                <HeritageVisualBackPage
+                  visual={HERITAGE_VISUALS[0]}
+                  chapter={CHAPTERS[0]}
+                  dishStartIndex={0}
+                  onSelectDish={onSelectDish}
+                />
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      {/* ROW 3 (DESKTOP): Left & Right Page-Turn Arrows */}
-      <div className="relative z-[14] hidden items-center justify-center gap-4 pb-3 pt-1 md:flex md:pb-4">
+      {/* ROW 3: Left & Right Page-Turn Arrows */}
+      <div className="relative z-[14] flex items-center justify-center gap-4 pb-3 pt-1 md:pb-4">
         <button
           type="button"
           onClick={onPrevPage}
           disabled={activeChapter <= 0}
           aria-label="Previous menu page"
-          className="inline-flex size-10 items-center justify-center rounded-full border border-mm-brass/45 bg-mm-paper/90 text-mm-ink shadow-[0_6px_18px_rgba(42,24,16,0.12)] backdrop-blur-sm transition-colors duration-200 hover:border-mm-brass hover:bg-mm-dark hover:text-mm-brass focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mm-brass disabled:pointer-events-none disabled:opacity-35"
+          className="inline-flex size-10 items-center justify-center bg-transparent text-mm-ink transition-opacity duration-200 hover:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mm-brass disabled:pointer-events-none disabled:opacity-30"
         >
-          <ArrowLeft className="size-4" strokeWidth={1.75} />
+          <ArrowLeft className="size-5" strokeWidth={2.5} />
         </button>
 
         <span className="min-w-[76px] text-center text-[10px] font-semibold uppercase tracking-[0.2em] text-mm-ink/75">
@@ -902,10 +955,16 @@ export function MenuBookSection({
           onClick={onNextPage}
           disabled={activeChapter >= totalChapters - 1}
           aria-label="Next menu page"
-          className="inline-flex size-10 items-center justify-center rounded-full border border-mm-brass/45 bg-mm-paper/90 text-mm-ink shadow-[0_6px_18px_rgba(42,24,16,0.12)] backdrop-blur-sm transition-colors duration-200 hover:border-mm-brass hover:bg-mm-dark hover:text-mm-brass focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mm-brass disabled:pointer-events-none disabled:opacity-35"
+          className="inline-flex size-10 items-center justify-center bg-transparent text-mm-ink transition-opacity duration-200 hover:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mm-brass disabled:pointer-events-none disabled:opacity-30"
         >
-          <ArrowRight className="size-4" strokeWidth={1.75} />
+          <ArrowRight className="size-5" strokeWidth={2.5} />
         </button>
+      </div>
+
+      {/* Subtle Scroll Reminder with Upward Arrow */}
+      <div className="relative z-[14] flex items-center justify-center gap-1.5 pb-2 text-[9.5px] font-medium uppercase tracking-[0.22em] text-mm-ink/55 pointer-events-none select-none">
+        <ArrowUp className="size-3 animate-bounce" strokeWidth={2} />
+        <span>Scroll to explore</span>
       </div>
     </div>
   );

@@ -434,7 +434,7 @@ body.is-dish-open .mm-menu-book-root .sticky-viewport {
   position: relative;
   z-index: 20;
   text-align: center;
-  padding: clamp(24px, 3.2svh, 32px) 16px clamp(10px, 1.6svh, 18px);
+  padding: clamp(18px, 2.4svh, 26px) 16px clamp(6px, 1svh, 12px);
 }
 
 .mm-menu-book-root .header-eyebrow {
@@ -504,10 +504,10 @@ body.is-dish-open .mm-menu-book-root .sticky-viewport {
 
 .mm-menu-book-root .book-tilt-plane {
   position: relative;
-  width: min(37vw, 510px);
-  max-width: 37vw;
+  width: min(35vw, 490px);
+  max-width: 35vw;
   aspect-ratio: 3 / 3.62;
-  height: min(79svh, 720px);
+  height: min(69svh, 640px);
   max-height: 79svh;
   transform-style: preserve-3d;
   transform-origin: center 50%;
@@ -2280,10 +2280,10 @@ body.is-dish-open .mm-menu-book-root .sticky-viewport {
   }
 
   .mm-menu-book-root .book-tilt-plane {
-    width: min(46.5vw, 220px);
-    max-width: min(46.5vw, 220px);
-    height: min(67svh, 580px);
-    max-height: 67svh;
+    width: min(46vw, 215px);
+    max-width: min(46vw, 215px);
+    height: min(60svh, 520px);
+    max-height: 60svh;
     aspect-ratio: auto;
     transform: rotateX(4deg);
   }
@@ -2921,5 +2921,481 @@ body.is-dish-open .mm-menu-book-root .sticky-viewport {
   .mm-menu-book-root #leaf5 .leaf-back .mm-waves-cta {
     padding: 6px 10px;
     font-size: 7px;
+  }
+}
+
+/* Mobile-only: clean parchment pages, NO left popup/text, real centre bend & right-half 3D turn */
+@media (max-width: 767px) {
+  .mm-menu-book-root .book-leaf,
+  .mm-menu-book-root .leaf-face,
+  .mm-menu-book-root .cover-leather,
+  .mm-menu-book-root .cover-ornate-box,
+  .mm-menu-book-root .book-back-board,
+  .mm-menu-book-root .paper-edge-right,
+  .mm-menu-book-root .paper-edge-bottom {
+    border-radius: 0 !important;
+  }
+
+  .mm-menu-book-root .leaf-face .paper-camber-sheen,
+  .mm-menu-book-root .leaf-face .curl-gradient,
+  .mm-menu-book-root .dish-steam,
+  .mm-menu-book-root .pop-dish-shadow,
+  .mm-menu-book-root .heritage-visual-page .bleed-kicker,
+  .mm-menu-book-root .heritage-visual-page .dish-stage,
+  .mm-menu-book-root .heritage-visual-page .bleed-text-block {
+    display: none !important;
+  }
+
+  .mm-menu-book-root .leaf-face .dish-row,
+  .mm-menu-book-root .heritage-dish-stage,
+  .mm-menu-book-root .heritage-dish-img {
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  /* Matching parchment background + subtle inner spine bend shadow on both halves */
+  .mm-menu-book-root #leaf1 .leaf-front,
+  .mm-menu-book-root #leaf2 .leaf-front,
+  .mm-menu-book-root #leaf3 .leaf-front,
+  .mm-menu-book-root #leaf4 .leaf-front,
+  .mm-menu-book-root #leaf5 .leaf-front {
+    left: 0 !important;
+    width: 100% !important;
+    background:
+      linear-gradient(90deg, rgba(42, 24, 16, 0.22) 0%, rgba(42, 24, 16, 0.06) 8%, transparent 18%),
+      #DFCFAF url("/images/menu/parchment-page.webp") center / 100% 100% no-repeat !important;
+    box-shadow:
+      inset 14px 0 22px rgba(42, 24, 16, 0.16),
+      inset -3px 0 10px rgba(42, 24, 16, 0.05) !important;
+  }
+
+  .mm-menu-book-root .heritage-visual-page,
+  .mm-menu-book-root .heritage-visual-page--olive,
+  .mm-menu-book-root .heritage-visual-page--brass,
+  .mm-menu-book-root #leaf5 .leaf-back {
+    background:
+      linear-gradient(-90deg, rgba(42, 24, 16, 0.22) 0%, rgba(42, 24, 16, 0.06) 8%, transparent 18%),
+      #DFCFAF url("/images/menu/parchment-page.webp") center / 100% 100% no-repeat !important;
+    color: rgb(var(--mm-ink)) !important;
+    box-shadow:
+      inset -14px 0 22px rgba(42, 24, 16, 0.16),
+      inset 3px 0 10px rgba(42, 24, 16, 0.05) !important;
+  }
+
+  .mm-menu-book-root .heritage-visual-page .heritage-kicker,
+  .mm-menu-book-root .heritage-visual-page .heritage-caption,
+  .mm-menu-book-root .heritage-visual-page .heritage-title {
+    color: rgb(var(--mm-ink)) !important;
+    text-shadow: none !important;
+  }
+
+  .mm-menu-book-root .heritage-visual-page .heritage-script {
+    color: rgb(var(--mm-botanical)) !important;
+    text-shadow: none !important;
+  }
+
+  /* Mobile left page: Chapter heading + dish names only (matching right-page row rhythm) */
+  .mm-menu-book-root .heritage-visual-page {
+    padding: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+  }
+
+  .mm-menu-book-root .mm-mob-left-menu {
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100% !important;
+    width: 100% !important;
+    padding: 66px 14px 48px 26px !important;
+    box-sizing: border-box !important;
+    color: #1C0F08 !important;
+    text-align: left !important;
+  }
+
+  .mm-menu-book-root .mm-mob-left-head {
+    flex: 0 0 108px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    border-bottom: 1.5px solid rgba(42, 24, 16, 0.25) !important;
+    padding-bottom: 8px !important;
+    margin-bottom: 4px !important;
+  }
+
+  .mm-menu-book-root .mm-mob-left-eyebrow {
+    font-family: var(--font-sans), "Plus Jakarta Sans", -apple-system, sans-serif !important;
+    font-size: 9px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.16em !important;
+    text-transform: uppercase !important;
+    color: #7A4F1D !important;
+  }
+
+  .mm-menu-book-root .mm-mob-left-heading {
+    font-family: var(--font-display), "Cormorant Garamond", Georgia, serif !important;
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    -webkit-text-stroke: 0.3px #1C0F08 !important;
+    letter-spacing: 0.02em !important;
+    line-height: 1.05 !important;
+    text-transform: uppercase !important;
+    color: #1C0F08 !important;
+    margin: 2px 0 0 !important;
+  }
+
+  .mm-menu-book-root .mm-mob-left-sub {
+    font-family: var(--font-script), "Pinyon Script", cursive !important;
+    font-size: 13px !important;
+    font-weight: 400 !important;
+    line-height: 1.12 !important;
+    color: #3E5A36 !important;
+    margin: 2px 0 0 !important;
+  }
+
+  .mm-menu-book-root .mm-mob-left-list {
+    flex: 1 1 auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-evenly !important;
+  }
+
+  .mm-menu-book-root .mm-mob-left-row {
+    display: flex !important;
+    align-items: center !important;
+    min-height: 40px !important;
+    border-bottom: 1px solid rgba(42, 24, 16, 0.16) !important;
+    padding: 5px 0 !important;
+  }
+
+  .mm-menu-book-root .mm-mob-left-row:last-child {
+    border-bottom: none !important;
+  }
+
+  .mm-menu-book-root .mm-mob-left-dish {
+    font-family: var(--font-display), "Cormorant Garamond", Georgia, serif !important;
+    font-size: 15.5px !important;
+    font-weight: 700 !important;
+    -webkit-text-stroke: 0.25px #1C0F08 !important;
+    letter-spacing: 0.01em !important;
+    line-height: 1.18 !important;
+    color: #1C0F08 !important;
+  }
+
+  .mm-menu-book-root .mm-mob-left-footer {
+    flex: 0 0 auto !important;
+    padding-top: 8px !important;
+    font-family: var(--font-sans), "Plus Jakarta Sans", -apple-system, sans-serif !important;
+    font-size: 6.5px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.16em !important;
+    text-transform: uppercase !important;
+    color: rgb(var(--mm-soft)) !important;
+  }
+
+  /* Mobile right page: Prices/amounts ONLY aligned row-for-row with left dish names */
+  .mm-menu-book-root #leaf1 .leaf-front .page-inner,
+  .mm-menu-book-root #leaf2 .leaf-front .page-inner,
+  .mm-menu-book-root #leaf3 .leaf-front .page-inner,
+  .mm-menu-book-root #leaf4 .leaf-front .page-inner,
+  .mm-menu-book-root #leaf5 .leaf-front .page-inner {
+    padding: 66px 26px 48px 14px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100% !important;
+  }
+
+  .mm-menu-book-root #leaf1 .leaf-front .cat-header,
+  .mm-menu-book-root #leaf2 .leaf-front .cat-header,
+  .mm-menu-book-root #leaf3 .leaf-front .cat-header,
+  .mm-menu-book-root #leaf4 .leaf-front .cat-header,
+  .mm-menu-book-root #leaf5 .leaf-front .cat-header {
+    flex: 0 0 108px !important;
+    visibility: visible !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-bottom: 1.5px solid rgba(42, 24, 16, 0.25) !important;
+    padding-bottom: 8px !important;
+    margin-bottom: 4px !important;
+    overflow: visible !important;
+  }
+
+  .mm-menu-book-root #leaf1 .leaf-front .cat-header__text,
+  .mm-menu-book-root #leaf2 .leaf-front .cat-header__text,
+  .mm-menu-book-root #leaf3 .leaf-front .cat-header__text,
+  .mm-menu-book-root #leaf4 .leaf-front .cat-header__text,
+  .mm-menu-book-root #leaf5 .leaf-front .cat-header__text,
+  .mm-menu-book-root #leaf1 .leaf-front .heritage-brass-seal,
+  .mm-menu-book-root #leaf2 .leaf-front .heritage-brass-seal,
+  .mm-menu-book-root #leaf3 .leaf-front .heritage-brass-seal,
+  .mm-menu-book-root #leaf4 .leaf-front .heritage-brass-seal,
+  .mm-menu-book-root #leaf5 .leaf-front .heritage-brass-seal {
+    display: none !important;
+  }
+
+  .mm-menu-book-root #leaf1 .leaf-front .cat-header__right,
+  .mm-menu-book-root #leaf2 .leaf-front .cat-header__right,
+  .mm-menu-book-root #leaf3 .leaf-front .cat-header__right,
+  .mm-menu-book-root #leaf4 .leaf-front .cat-header__right,
+  .mm-menu-book-root #leaf5 .leaf-front .cat-header__right {
+    display: flex !important;
+    width: 100% !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 auto !important;
+  }
+
+  .mm-menu-book-root .cat-medallion-wrap {
+    position: relative !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    overflow: visible !important;
+  }
+
+  .mm-menu-book-root .mm-mob-steam {
+    position: absolute !important;
+    left: 50% !important;
+    bottom: 28% !important;
+    width: 110px !important;
+    height: 118px !important;
+    transform: translateX(-50%) !important;
+    pointer-events: none !important;
+    z-index: 20 !important;
+    overflow: visible !important;
+  }
+
+  .mm-menu-book-root .mm-mob-puff {
+    position: absolute !important;
+    bottom: 8px !important;
+    left: 50% !important;
+    border-radius: 50% !important;
+    pointer-events: none !important;
+    opacity: 0;
+    filter: blur(11px) !important;
+    will-change: transform, opacity !important;
+    background: radial-gradient(
+      ellipse at center,
+      rgba(255, 253, 249, 0.78) 0%,
+      rgba(235, 226, 212, 0.42) 38%,
+      rgba(170, 152, 130, 0.14) 68%,
+      transparent 100%
+    ) !important;
+  }
+
+  .mm-menu-book-root .mm-mob-puff--1 {
+    width: 44px !important;
+    height: 36px !important;
+    margin-left: -26px !important;
+    animation: mmMobSmokeRise1 4.2s ease-out 0s infinite !important;
+  }
+
+  .mm-menu-book-root .mm-mob-puff--2 {
+    width: 52px !important;
+    height: 40px !important;
+    margin-left: -18px !important;
+    animation: mmMobSmokeRise2 4.8s ease-out 0.9s infinite !important;
+  }
+
+  .mm-menu-book-root .mm-mob-puff--3 {
+    width: 46px !important;
+    height: 38px !important;
+    margin-left: -32px !important;
+    animation: mmMobSmokeRise3 4.5s ease-out 1.8s infinite !important;
+  }
+
+  .mm-menu-book-root .mm-mob-puff--4 {
+    width: 56px !important;
+    height: 42px !important;
+    margin-left: -20px !important;
+    animation: mmMobSmokeRise2 5.2s ease-out 2.6s infinite !important;
+  }
+
+  .mm-menu-book-root .mm-mob-puff--5 {
+    width: 42px !important;
+    height: 34px !important;
+    margin-left: -12px !important;
+    animation: mmMobSmokeRise1 4.6s ease-out 3.3s infinite !important;
+  }
+
+  @keyframes mmMobSmokeRise1 {
+    0% {
+      opacity: 0;
+      transform: translate3d(0px, 8px, 0) scale(0.45);
+    }
+    20% {
+      opacity: 0.72;
+    }
+    55% {
+      opacity: 0.46;
+      transform: translate3d(-12px, -34px, 0) scale(1.25);
+    }
+    100% {
+      opacity: 0;
+      transform: translate3d(10px, -78px, 0) scale(1.85);
+    }
+  }
+
+  @keyframes mmMobSmokeRise2 {
+    0% {
+      opacity: 0;
+      transform: translate3d(0px, 6px, 0) scale(0.5);
+    }
+    22% {
+      opacity: 0.68;
+    }
+    58% {
+      opacity: 0.42;
+      transform: translate3d(14px, -38px, 0) scale(1.3);
+    }
+    100% {
+      opacity: 0;
+      transform: translate3d(-10px, -84px, 0) scale(1.95);
+    }
+  }
+
+  @keyframes mmMobSmokeRise3 {
+    0% {
+      opacity: 0;
+      transform: translate3d(0px, 10px, 0) scale(0.4);
+    }
+    24% {
+      opacity: 0.64;
+    }
+    60% {
+      opacity: 0.38;
+      transform: translate3d(-8px, -32px, 0) scale(1.18);
+    }
+    100% {
+      opacity: 0;
+      transform: translate3d(14px, -74px, 0) scale(1.8);
+    }
+  }
+
+  .mm-menu-book-root #leaf1 .leaf-front .cat-medallion,
+  .mm-menu-book-root #leaf2 .leaf-front .cat-medallion,
+  .mm-menu-book-root #leaf3 .leaf-front .cat-medallion,
+  .mm-menu-book-root #leaf4 .leaf-front .cat-medallion,
+  .mm-menu-book-root #leaf5 .leaf-front .cat-medallion {
+    display: flex !important;
+    width: 98px !important;
+    height: 98px !important;
+    padding: 0 !important;
+    background: #3B1D12 !important;
+    border: 0.75px solid rgba(181, 137, 61, 0.48) !important;
+    border-radius: 50% !important;
+    overflow: hidden !important;
+    transform-style: preserve-3d !important;
+    will-change: transform, box-shadow !important;
+    box-shadow: 0 10px 22px rgba(42, 24, 16, 0.26) !important;
+  }
+
+  .mm-menu-book-root #leaf1 .leaf-front .cat-medallion img,
+  .mm-menu-book-root #leaf2 .leaf-front .cat-medallion img,
+  .mm-menu-book-root #leaf3 .leaf-front .cat-medallion img,
+  .mm-menu-book-root #leaf4 .leaf-front .cat-medallion img,
+  .mm-menu-book-root #leaf5 .leaf-front .cat-medallion img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    display: block !important;
+    transform: scale(1.16);
+  }
+
+  .mm-menu-book-root #leaf1 .leaf-front .page-scroll-body,
+  .mm-menu-book-root #leaf2 .leaf-front .page-scroll-body,
+  .mm-menu-book-root #leaf3 .leaf-front .page-scroll-body,
+  .mm-menu-book-root #leaf4 .leaf-front .page-scroll-body,
+  .mm-menu-book-root #leaf5 .leaf-front .page-scroll-body {
+    flex: 1 1 auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .mm-menu-book-root #leaf1 .leaf-front .dish-stack,
+  .mm-menu-book-root #leaf2 .leaf-front .dish-stack,
+  .mm-menu-book-root #leaf3 .leaf-front .dish-stack,
+  .mm-menu-book-root #leaf4 .leaf-front .dish-stack,
+  .mm-menu-book-root #leaf5 .leaf-front .dish-stack {
+    flex: 1 1 auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-evenly !important;
+    gap: 0 !important;
+  }
+
+  .mm-menu-book-root #leaf1 .leaf-front .dish-row,
+  .mm-menu-book-root #leaf2 .leaf-front .dish-row,
+  .mm-menu-book-root #leaf3 .leaf-front .dish-row,
+  .mm-menu-book-root #leaf4 .leaf-front .dish-row,
+  .mm-menu-book-root #leaf5 .leaf-front .dish-row {
+    min-height: 40px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    border-bottom: 1px solid rgba(42, 24, 16, 0.16) !important;
+    padding: 5px 0 !important;
+    margin: 0 !important;
+  }
+
+  .mm-menu-book-root #leaf1 .leaf-front .dish-row:last-child,
+  .mm-menu-book-root #leaf2 .leaf-front .dish-row:last-child,
+  .mm-menu-book-root #leaf3 .leaf-front .dish-row:last-child,
+  .mm-menu-book-root #leaf4 .leaf-front .dish-row:last-child,
+  .mm-menu-book-root #leaf5 .leaf-front .dish-row:last-child {
+    border-bottom: none !important;
+  }
+
+  .mm-menu-book-root #leaf1 .leaf-front .dish-left,
+  .mm-menu-book-root #leaf2 .leaf-front .dish-left,
+  .mm-menu-book-root #leaf3 .leaf-front .dish-left,
+  .mm-menu-book-root #leaf4 .leaf-front .dish-left,
+  .mm-menu-book-root #leaf5 .leaf-front .dish-left,
+  .mm-menu-book-root #leaf1 .leaf-front .dish-terracotta-dot,
+  .mm-menu-book-root #leaf2 .leaf-front .dish-terracotta-dot,
+  .mm-menu-book-root #leaf3 .leaf-front .dish-terracotta-dot,
+  .mm-menu-book-root #leaf4 .leaf-front .dish-terracotta-dot,
+  .mm-menu-book-root #leaf5 .leaf-front .dish-terracotta-dot,
+  .mm-menu-book-root #leaf1 .leaf-front .dish-title,
+  .mm-menu-book-root #leaf2 .leaf-front .dish-title,
+  .mm-menu-book-root #leaf3 .leaf-front .dish-title,
+  .mm-menu-book-root #leaf4 .leaf-front .dish-title,
+  .mm-menu-book-root #leaf5 .leaf-front .dish-title {
+    display: none !important;
+  }
+
+  .mm-menu-book-root #leaf1 .leaf-front .dish-price,
+  .mm-menu-book-root #leaf2 .leaf-front .dish-price,
+  .mm-menu-book-root #leaf3 .leaf-front .dish-price,
+  .mm-menu-book-root #leaf4 .leaf-front .dish-price,
+  .mm-menu-book-root #leaf5 .leaf-front .dish-price {
+    font-size: 16px !important;
+    font-weight: 800 !important;
+    color: #8C2D22 !important;
+    margin-left: auto !important;
+    text-align: right !important;
+  }
+
+  .mm-menu-book-root #leaf1 .leaf-front .page-footer-bar,
+  .mm-menu-book-root #leaf2 .leaf-front .page-footer-bar,
+  .mm-menu-book-root #leaf3 .leaf-front .page-footer-bar,
+  .mm-menu-book-root #leaf4 .leaf-front .page-footer-bar,
+  .mm-menu-book-root #leaf5 .leaf-front .page-footer-bar {
+    flex: 0 0 auto !important;
+    padding-top: 8px !important;
+    justify-content: flex-end !important;
+  }
+
+  .mm-menu-book-root #leaf1 .leaf-front .page-footer-bar > span:first-child,
+  .mm-menu-book-root #leaf2 .leaf-front .page-footer-bar > span:first-child,
+  .mm-menu-book-root #leaf3 .leaf-front .page-footer-bar > span:first-child,
+  .mm-menu-book-root #leaf4 .leaf-front .page-footer-bar > span:first-child,
+  .mm-menu-book-root #leaf5 .leaf-front .page-footer-bar > span:first-child {
+    display: none !important;
   }
 }
