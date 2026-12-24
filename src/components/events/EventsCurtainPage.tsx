@@ -33,86 +33,17 @@ export function EventsCurtainPage({
 
   useGSAP(
     () => {
-      const mm = gsap.matchMedia();
-
-      // Rising curtain choreography across all viewports (mobile + desktop).
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
-        if (
-          !curtainRef.current ||
-          !heroBgRef.current ||
-          !heroDarkOverlayRef.current ||
-          !heroContentRef.current
-        ) {
-          return;
-        }
-
-        gsap.set(heroDarkOverlayRef.current, { opacity: 0 });
-        gsap.set(heroContentRef.current, { opacity: 1, y: 0 });
-        gsap.set(heroBgRef.current, { scale: 1 });
-        gsap.set(curtainRef.current, {
-          marginLeft: window.innerWidth < 768 ? 10 : 24,
-          marginRight: window.innerWidth < 768 ? 10 : 24,
-          borderTopLeftRadius: window.innerWidth < 768 ? 18 : 24,
-          borderTopRightRadius: window.innerWidth < 768 ? 18 : 24,
-        });
-
-        const tl = gsap.timeline({
-          scrollTrigger: {
-            trigger: curtainRef.current,
-            start: "top bottom",
-            end: "top top",
-            scrub: true,
-            invalidateOnRefresh: true,
-          },
-        });
-
-        tl.to(
-          heroDarkOverlayRef.current,
-          {
-            opacity: 0.6,
-            ease: "none",
-          },
-          0
-        )
-          .to(
-            heroContentRef.current,
-            {
-              opacity: 0.15,
-              y: -30,
-              ease: "none",
-            },
-            0
-          )
-          .to(
-            heroBgRef.current,
-            {
-              scale: 1.08,
-              ease: "none",
-            },
-            0
-          )
-          .to(
-            curtainRef.current,
-            {
-              marginLeft: 0,
-              marginRight: 0,
-              borderTopLeftRadius: 0,
-              borderTopRightRadius: 0,
-              ease: "none",
-            },
-            0
-          );
-      });
-
-      return () => mm.revert();
+      // Top hero and calendar section sit in clean normal document flow;
+      // all quote/pillar/card animations inside EventsScrollSection remain unchanged.
+      return undefined;
     },
     { scope: containerRef }
   );
 
   return (
     <div ref={containerRef} className="relative bg-mm-dark">
-      {/* Section 1: Fixed full-viewport hero on both mobile and desktop */}
-      <section className="fixed inset-x-0 top-0 z-0 flex h-[100svh] w-full items-end overflow-hidden bg-mm-dark pb-20 pt-28 text-white md:pt-32">
+      {/* Section 1: Normal-flow full-viewport hero */}
+      <section className="relative z-0 flex h-[100svh] w-full items-end overflow-hidden bg-mm-dark pb-20 pt-28 text-white md:pt-32">
         <img
           ref={heroBgRef}
           src={imageSrc}
@@ -145,13 +76,10 @@ export function EventsCurtainPage({
         </div>
       </section>
 
-      {/* Spacer matching fixed hero height */}
-      <div aria-hidden="true" className="pointer-events-none block h-[100svh]" />
-
-      {/* Section 2: Calendar Stack */}
+      {/* Section 2: Calendar Stack placed cleanly below the hero */}
       <div
         ref={curtainRef}
-        className="relative z-[1] bg-mm-dark border-t border-mm-brass/25 overflow-x-clip shadow-[0_-24px_60px_rgba(0,0,0,0.55)]"
+        className="relative z-[1] bg-mm-dark border-t border-mm-brass/25 overflow-x-clip"
       >
         <EventsScrollSection events={events} />
       </div>

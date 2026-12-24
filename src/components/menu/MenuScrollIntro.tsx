@@ -341,18 +341,20 @@ export function MenuScrollIntro() {
           );
         }
 
-        // Mobile single-page medallion subtle 25px lift & 35deg tilt
+        // Mobile medallion rises smoothly and stays popped up on the page
         if (isMobile && medallionEl) {
           tl.to(
             medallionEl,
             {
-              z: 25,
-              scale: 1.08,
-              rotationX: 4,
-              rotationY: -5,
-              y: -4,
-              duration: 0.28,
-              ease: "power2.inOut",
+              z: 65,
+              scale: 1.28,
+              rotationX: 8,
+              rotationY: -8,
+              rotation: 8,
+              y: -14,
+              boxShadow: "0 24px 38px rgba(42,24,16,0.42), 0 0 18px rgba(181,137,61,0.35)",
+              duration: 0.35,
+              ease: "sine.out",
               force3D: true,
             },
             0
@@ -476,7 +478,8 @@ export function MenuScrollIntro() {
           );
         }
 
-        if (isMobile && medallionEl) {
+        // Desktop settles back down; mobile keeps the dish plate popped up cleanly
+        if (!isMobile && medallionEl) {
           tl.to(
             medallionEl,
             {
@@ -484,12 +487,14 @@ export function MenuScrollIntro() {
               scale: 1,
               rotationX: 0,
               rotationY: 0,
+              rotation: 0,
               y: 0,
-              duration: 0.28,
-              ease: "power2.inOut",
+              boxShadow: "0 10px 22px rgba(42,24,16,0.26)",
+              duration: 0.45,
+              ease: "sine.inOut",
               force3D: true,
             },
-            0.72
+            0.55
           );
         }
 
@@ -632,6 +637,11 @@ export function MenuScrollIntro() {
           leaf.classList.toggle("is-buried", isBuriedLeft || isBuriedRight);
           leaf.style.zIndex = !isFlipped ? String(11 - idx) : String(12 + idx);
           leaf.style.transform = `rotateY(${angle.toFixed(2)}deg) skewY(${skewY.toFixed(2)}deg)`;
+
+          const frontFace = leaf.querySelector<HTMLElement>(".leaf-front");
+          const backFace = leaf.querySelector<HTMLElement>(".leaf-back");
+          if (frontFace) frontFace.style.clipPath = "";
+          if (backFace) backFace.style.clipPath = "";
 
           const curlOp = (curlPeak * 0.72).toFixed(2);
           const frontCurl = leaf.querySelector<HTMLElement>(".leaf-front .curl-gradient");
@@ -885,11 +895,18 @@ export function MenuScrollIntro() {
     if (!e.changedTouches.length) return;
     const dx = e.changedTouches[0].clientX - touchStartRef.current.x;
     const dy = e.changedTouches[0].clientY - touchStartRef.current.y;
-    if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy)) {
-      const cur = currentChapterRef.current;
-      const nextIdx =
-        dx < 0 ? Math.min(CHAPTER_TARGETS.length - 1, cur + 1) : Math.max(0, cur - 1);
-      scrollToProgress(CHAPTER_TARGETS[nextIdx]);
+    const width = bookAssemblyRef.current?.getBoundingClientRect().width || 240;
+    const cur = currentChapterRef.current;
+
+    if (Math.abs(dx) > Math.abs(dy)) {
+      // Releasing past halfway completes the turn; otherwise falls back smoothly
+      if (Math.abs(dx) >= width * 0.25) {
+        const nextIdx =
+          dx < 0 ? Math.min(CHAPTER_TARGETS.length - 1, cur + 1) : Math.max(0, cur - 1);
+        scrollToProgress(CHAPTER_TARGETS[nextIdx]);
+      } else {
+        scrollToProgress(CHAPTER_TARGETS[cur]);
+      }
     }
   };
 
