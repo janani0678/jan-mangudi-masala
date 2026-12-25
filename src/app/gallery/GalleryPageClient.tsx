@@ -68,7 +68,7 @@ export function GalleryPageClient() {
                 className="group relative overflow-hidden rounded-image border border-mm-ink/10 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mm-accent"
               >
                 <img
-                  src={item.src}
+                  src={item.image}
                   alt={item.title}
                   loading="lazy"
                   className="aspect-[4/5] w-full object-cover transition-transform duration-700 group-hover:scale-105"
@@ -111,7 +111,7 @@ export function GalleryPageClient() {
           </button>
           <div className="max-w-xl w-full text-center">
             <img
-              src={filtered[lightboxIdx].src}
+              src={filtered[lightboxIdx].image}
               alt={filtered[lightboxIdx].title}
               className="max-h-[75vh] w-full object-contain rounded-image mx-auto"
             />
