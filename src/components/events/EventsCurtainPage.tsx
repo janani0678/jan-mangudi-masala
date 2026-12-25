@@ -42,6 +42,47 @@ export function EventsCurtainPage({
 
   return (
     <div ref={containerRef} className="relative bg-mm-dark">
+      {/* Fixed/Sticky Temple Pillars framing the entire Events page */}
+      <div className="pointer-events-none absolute inset-0 z-20 flex items-start justify-between">
+        <div className="sticky top-0 h-[100svh] w-[96px] shrink-0 overflow-hidden select-none sm:w-[116px] md:w-[clamp(140px,14vw,216px)]">
+          <img
+            src="/images/pillar-mobile-left-hd.png?v=3"
+            alt=""
+            aria-hidden="true"
+            decoding="async"
+            className="relative h-full w-full -translate-x-[12%] object-fill drop-shadow-[0_0_18px_rgba(181,137,61,0.22)] md:hidden"
+          />
+          <img
+            src="/images/pillar-dark-left-hd.png"
+            alt=""
+            aria-hidden="true"
+            width={606}
+            height={1980}
+            decoding="async"
+            className="relative hidden h-full w-full -translate-x-[10%] object-fill brightness-[0.9] contrast-[1.08] sepia-[0.36] saturate-[1.18] drop-shadow-[0_0_24px_rgba(181,137,61,0.24)] md:block"
+          />
+        </div>
+
+        <div className="sticky top-0 h-[100svh] w-[96px] shrink-0 overflow-hidden select-none sm:w-[116px] md:w-[clamp(140px,14vw,216px)]">
+          <img
+            src="/images/pillar-mobile-right-hd.png?v=2"
+            alt=""
+            aria-hidden="true"
+            decoding="async"
+            className="relative h-full w-full translate-x-[12%] object-fill drop-shadow-[0_0_18px_rgba(181,137,61,0.22)] md:hidden"
+          />
+          <img
+            src="/images/pillar-dark-right-hd.png"
+            alt=""
+            aria-hidden="true"
+            width={602}
+            height={1980}
+            decoding="async"
+            className="relative hidden h-full w-full translate-x-[10%] object-fill brightness-[0.9] contrast-[1.08] sepia-[0.36] saturate-[1.18] drop-shadow-[0_0_24px_rgba(181,137,61,0.24)] md:block"
+          />
+        </div>
+      </div>
+
       {/* Section 1: Normal-flow full-viewport hero */}
       <section className="relative z-0 flex h-[100svh] w-full items-end overflow-hidden bg-mm-dark pb-20 pt-28 text-white md:pt-32">
         <img
@@ -62,7 +103,7 @@ export function EventsCurtainPage({
 
         <div
           ref={heroContentRef}
-          className="relative z-10 mx-auto w-full max-w-[1280px] px-[var(--gutter-x)] will-change-[transform,opacity]"
+          className="relative z-10 mx-auto w-full max-w-[1280px] px-[98px] will-change-[transform,opacity] sm:px-[120px] md:px-[var(--gutter-x)]"
         >
           <p className="mb-3 text-[11px] font-medium uppercase tracking-[0.22em] text-mm-brass">
             {eyebrow}

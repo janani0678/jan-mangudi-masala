@@ -24,7 +24,8 @@ export function Header() {
     normalizedPath === "/about" ||
     normalizedPath === "/gallery" ||
     normalizedPath === "/events" ||
-    normalizedPath === "/reservations";
+    normalizedPath === "/reservations" ||
+    normalizedPath === "/contact";
 
   useEffect(() => {
     let ticking = false;
@@ -123,15 +124,24 @@ export function Header() {
         } ${textColor}`}
       >
         <div className="mx-auto flex max-w-[1440px] items-center justify-between px-[var(--gutter-x)]">
-          {/* Left Link: FIND US */}
-          <div className="-translate-x-2 flex flex-1 items-center justify-start md:-translate-x-4">
-            <Link
-              href="/contact"
-              className={`text-sm font-bold uppercase tracking-[0.16em] transition-opacity duration-200 hover:opacity-70 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-current md:text-base py-2 ${
-                scrolled || !isLightHero ? "text-[var(--footer-brown,#3B2314)]" : "text-white"
+          {/* Left Link: 3-Line Overlay Trigger + MENU */}
+          <div className="flex flex-1 items-center justify-start gap-2 md:gap-4">
+            <button
+              type="button"
+              onClick={() => setOverlayOpen(true)}
+              aria-label="Open navigation menu"
+              aria-expanded={overlayOpen}
+              className={`inline-flex size-12 items-center justify-center transition-opacity duration-200 hover:opacity-70 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mm-accent md:size-14 text-[var(--footer-brown,#3B2314)] ${
+                scrolled || !isLightHero ? "md:text-[var(--footer-brown,#3B2314)]" : "md:text-white"
               }`}
             >
-              Find Us
+              <Menu className="size-6 md:size-7" strokeWidth={2.25} />
+            </button>
+            <Link
+              href="/menu"
+              className="text-sm font-bold uppercase tracking-[0.16em] transition-opacity duration-200 hover:opacity-70 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-current md:text-base py-2"
+            >
+              Menu
             </Link>
           </div>
 
@@ -162,23 +172,16 @@ export function Header() {
             </Link>
           </div>
 
-          {/* Right Link: MENU + Full-Screen Overlay Trigger */}
-          <div className="flex flex-1 translate-x-1 items-center justify-end gap-4 md:translate-x-2 md:gap-6">
+          {/* Right Link: FIND US */}
+          <div className="flex flex-1 items-center justify-end">
             <Link
-              href="/menu"
-              className="text-sm font-bold uppercase tracking-[0.16em] transition-opacity duration-200 hover:opacity-70 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-current md:text-base py-2"
+              href="/contact"
+              className={`text-sm font-bold uppercase tracking-[0.16em] transition-opacity duration-200 hover:opacity-70 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-current md:text-base py-2 text-[var(--footer-brown,#3B2314)] ${
+                scrolled || !isLightHero ? "md:text-[var(--footer-brown,#3B2314)]" : "md:text-white"
+              }`}
             >
-              Menu
+              Find Us
             </Link>
-            <button
-              type="button"
-              onClick={() => setOverlayOpen(true)}
-              aria-label="Open navigation menu"
-              aria-expanded={overlayOpen}
-              className="inline-flex size-12 items-center justify-center transition-opacity duration-200 hover:opacity-70 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mm-accent md:size-14"
-            >
-              <Menu className="size-6 md:size-7" strokeWidth={2.25} />
-            </button>
           </div>
         </div>
       </header>
