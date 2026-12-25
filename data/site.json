@@ -16,60 +16,194 @@
     "mapsUrl": "https://maps.google.com/?q=Madurai+Tamil+Nadu+India",
     "formspreeEndpoint": "https://formspree.io/f/your-form-id",
     "hours": [
-      { "day": "Monday", "time": "12:00 PM – 10:30 PM" },
-      { "day": "Tuesday", "time": "7:30 AM – 11:00 PM" },
-      { "day": "Wednesday", "time": "7:30 AM – 11:00 PM" },
-      { "day": "Thursday", "time": "7:30 AM – 11:00 PM" },
-      { "day": "Friday", "time": "7:30 AM – 11:30 PM" },
-      { "day": "Saturday", "time": "7:30 AM – 11:30 PM" },
-      { "day": "Sunday", "time": "7:30 AM – 11:00 PM" }
+      {
+        "day": "Monday",
+        "time": "12:00 PM – 10:30 PM"
+      },
+      {
+        "day": "Tuesday",
+        "time": "7:30 AM – 11:00 PM"
+      },
+      {
+        "day": "Wednesday",
+        "time": "7:30 AM – 11:00 PM"
+      },
+      {
+        "day": "Thursday",
+        "time": "7:30 AM – 11:00 PM"
+      },
+      {
+        "day": "Friday",
+        "time": "7:30 AM – 11:30 PM"
+      },
+      {
+        "day": "Saturday",
+        "time": "7:30 AM – 11:30 PM"
+      },
+      {
+        "day": "Sunday",
+        "time": "7:30 AM – 11:00 PM"
+      }
     ]
   },
   "images": {
-    "heroPoster": { "src": "/images/hero-courtyard.webp", "alt": "Mangudi Masala twilight Chettinad courtyard" },
-    "heroPlatter": { "src": "/images/hero-platter.webp", "alt": "Signature hammered brass banana-leaf platter at Mangudi Masala" },
-    "atmosphereVideo": { "src": "/images/atmosphere-courtyard.webp", "alt": "Sunlit Chettinad terracotta courtyard and water reflection" },
-    "closingVideo": { "src": "/images/hero-courtyard.webp", "alt": "Candlelit brass lamps across the dining courtyard" },
-    "journeyPlate": { "src": "/images/plate-center.webp", "alt": "Gold-rimmed ivory porcelain plate with heritage terracotta motif" },
+    "heroPoster": {
+      "src": "/images/hero-courtyard.webp",
+      "alt": "Mangudi Masala twilight Chettinad courtyard"
+    },
+    "heroPlatter": {
+      "src": "/images/hero-platter.webp",
+      "alt": "Signature hammered brass banana-leaf platter at Mangudi Masala"
+    },
+    "atmosphereVideo": {
+      "src": "/images/atmosphere-courtyard.webp",
+      "alt": "Sunlit Chettinad terracotta courtyard and water reflection"
+    },
+    "closingVideo": {
+      "src": "/images/hero-courtyard.webp",
+      "alt": "Candlelit brass lamps across the dining courtyard"
+    },
+    "journeyPlate": {
+      "src": "/images/plate-center.webp",
+      "alt": "Gold-rimmed ivory porcelain plate with heritage terracotta motif"
+    },
     "journeyCollage": [
-      { "src": "/images/journey-01-kaapi.webp", "alt": "Morning degree filter kaapi in brass davara on Burma teak" },
-      { "src": "/images/journey-02-verandah.webp", "alt": "Sunlit Chettinad arched dining verandah with Athangudi tiles" },
-      { "src": "/images/journey-04-virundhu.webp", "alt": "Banana-leaf Chettinad virundhu lunch with claypot curries" },
-      { "src": "/images/journey-03-dining.webp", "alt": "Candlelit teak and brass evening dining room" },
-      { "src": "/images/journey-05-spices.webp", "alt": "Granite spice mortar with Tellicherry pepper and curry leaves" },
-      { "src": "/images/dish-prawn-roast.webp", "alt": "Seared Rameswaram coastal tiger prawns on terracotta plate" }
+      {
+        "src": "/images/journey-01-kaapi.webp",
+        "alt": "Morning degree filter kaapi in brass davara on Burma teak"
+      },
+      {
+        "src": "/images/journey-02-verandah.webp",
+        "alt": "Sunlit Chettinad arched dining verandah with Athangudi tiles"
+      },
+      {
+        "src": "/images/journey-04-virundhu.webp",
+        "alt": "Banana-leaf Chettinad virundhu lunch with claypot curries"
+      },
+      {
+        "src": "/images/journey-03-dining.webp",
+        "alt": "Candlelit teak and brass evening dining room"
+      },
+      {
+        "src": "/images/journey-05-spices.webp",
+        "alt": "Granite spice mortar with Tellicherry pepper and curry leaves"
+      },
+      {
+        "src": "/images/dish-prawn-roast.webp",
+        "alt": "Seared Rameswaram coastal tiger prawns on terracotta plate"
+      }
     ],
     "journeyDoodles": [
-      { "src": "/images/doodle-curry-spice.webp", "alt": "Curry leaf and peppercorn line illustration" },
-      { "src": "/images/doodle-kaapi.webp", "alt": "Brass filter kaapi tumbler line illustration" },
-      { "src": "/images/doodle-prawn.webp", "alt": "Coastal prawn and cardamom line illustration" },
-      { "src": "/images/doodle-vilakku.webp", "alt": "Traditional brass oil lamp line illustration" }
+      {
+        "src": "/images/doodle-curry-spice.webp",
+        "alt": "Curry leaf and peppercorn line illustration"
+      },
+      {
+        "src": "/images/doodle-kaapi.webp",
+        "alt": "Brass filter kaapi tumbler line illustration"
+      },
+      {
+        "src": "/images/doodle-prawn.webp",
+        "alt": "Coastal prawn and cardamom line illustration"
+      },
+      {
+        "src": "/images/doodle-vilakku.webp",
+        "alt": "Traditional brass oil lamp line illustration"
+      }
     ],
-    "ritualCenter": { "src": "/images/journey-01-kaapi.webp", "alt": "Frothed degree filter kaapi in brass tumbler" },
-    "ritualLeft": { "src": "/images/journey-05-spices.webp", "alt": "Fresh curry leaves, cloves, and roasted Tellicherry pepper" },
-    "ritualRight": { "src": "/images/dish-kavuni-halwa.webp", "alt": "Heirloom Kavuni Arisi halwa in hammered brass bowl" },
-    "splitDay": { "src": "/images/journey-02-verandah.webp", "alt": "Sunlit Athangudi tile verandah during morning tiffin" },
-    "splitNight": { "src": "/images/journey-03-dining.webp", "alt": "Lantern-lit evening dining with brass lamps" },
-    "aboutHero": { "src": "/images/atmosphere-courtyard.webp", "alt": "Mangudi Masala Chettinad heritage courtyard" },
-    "chefPortrait": { "src": "/images/journey-05-spices.webp", "alt": "Chettinad spice mortar and kitchen hearth" },
-    "menuHero": { "src": "/images/journey-04-virundhu.webp", "alt": "Plated Chettinad feast spread" },
-    "reservationsHero": { "src": "/images/hero-courtyard.webp", "alt": "Set courtyard table awaiting guests" },
-    "contactHero": { "src": "/images/journey-02-verandah.webp", "alt": "Athangudi courtyard entrance in Madurai" }
+    "ritualArch": {
+      "src": "/images/archway-corridor.webp",
+      "alt": "Carved stone gopuram archway opening into the Mangudi Masala Filter Kaapi ritual"
+    },
+    "ritualArchMobile": {
+      "src": "/images/archway-corridor-mobile.webp",
+      "alt": "Tall carved stone gopuram archway opening into the Mangudi Masala Filter Kaapi ritual"
+    },
+    "ritualCenter": {
+      "src": "/images/journey-01-kaapi.webp",
+      "alt": "Frothed degree filter kaapi in brass tumbler"
+    },
+    "ritualLeft": {
+      "src": "/images/journey-05-spices.webp",
+      "alt": "Fresh curry leaves, cloves, and roasted Tellicherry pepper"
+    },
+    "ritualRight": {
+      "src": "/images/dish-kavuni-halwa.webp",
+      "alt": "Heirloom Kavuni Arisi halwa in hammered brass bowl"
+    },
+    "splitDay": {
+      "src": "/images/journey-02-verandah.webp",
+      "alt": "Sunlit Athangudi tile verandah during morning tiffin"
+    },
+    "splitNight": {
+      "src": "/images/journey-03-dining.webp",
+      "alt": "Lantern-lit evening dining with brass lamps"
+    },
+    "aboutHero": {
+      "src": "/images/hero-courtyard.webp",
+      "alt": "Mangudi Masala twilight Chettinad courtyard"
+    },
+    "chefPortrait": {
+      "src": "/images/journey-05-spices.webp",
+      "alt": "Chettinad spice mortar and kitchen hearth"
+    },
+    "menuHero": {
+      "src": "/images/journey-04-virundhu.webp",
+      "alt": "Plated Chettinad feast spread"
+    },
+    "reservationsHero": {
+      "src": "/images/hero-courtyard.webp",
+      "alt": "Set courtyard table awaiting guests"
+    },
+    "contactHero": {
+      "src": "/images/journey-02-verandah.webp",
+      "alt": "Athangudi courtyard entrance in Madurai"
+    }
   },
   "navigation": {
     "overlayLinks": [
-      { "label": "Home", "href": "/" },
-      { "label": "About", "href": "/about" },
-      { "label": "Menu", "href": "/menu" },
-      { "label": "Gallery", "href": "/gallery" },
-      { "label": "Events", "href": "/events" },
-      { "label": "Reservations", "href": "/reservations" },
-      { "label": "Get in Touch", "href": "/contact" }
+      {
+        "label": "Home",
+        "href": "/"
+      },
+      {
+        "label": "About",
+        "href": "/about"
+      },
+      {
+        "label": "Menu",
+        "href": "/menu"
+      },
+      {
+        "label": "Gallery",
+        "href": "/gallery"
+      },
+      {
+        "label": "Events",
+        "href": "/events"
+      },
+      {
+        "label": "Reservations",
+        "href": "/reservations"
+      },
+      {
+        "label": "Get in Touch",
+        "href": "/contact"
+      }
     ],
     "overlayPreviews": [
-      { "src": "/images/journey-04-virundhu.webp", "alt": "Banana-leaf feast" },
-      { "src": "/images/journey-01-kaapi.webp", "alt": "Degree filter kaapi" },
-      { "src": "/images/journey-03-dining.webp", "alt": "Evening courtyard" }
+      {
+        "src": "/images/journey-04-virundhu.webp",
+        "alt": "Banana-leaf feast"
+      },
+      {
+        "src": "/images/journey-01-kaapi.webp",
+        "alt": "Degree filter kaapi"
+      },
+      {
+        "src": "/images/journey-03-dining.webp",
+        "alt": "Evening courtyard"
+      }
     ]
   },
   "footer": {
@@ -170,37 +304,61 @@
         {
           "title": "Courtyard Mornings",
           "blurb": "Sunlit verandahs, crisp kal dosai, and brass davara tumblers before the city wakes.",
-          "tags": ["7:30 AM", "Tiffin", "Filter Kaapi"],
+          "tags": [
+            "7:30 AM",
+            "Tiffin",
+            "Filter Kaapi"
+          ],
           "image": "/images/journey-01-kaapi.webp"
         },
         {
           "title": "Long Virundhu Lunches",
           "blurb": "Generous banana-leaf feasts built for family conversations that stretch past three.",
-          "tags": ["12:30 PM", "Banana Leaf", "Shared"],
+          "tags": [
+            "12:30 PM",
+            "Banana Leaf",
+            "Shared"
+          ],
           "image": "/images/journey-04-virundhu.webp"
         },
         {
           "title": "Verandah Tiffin",
           "blurb": "Cast-iron paniyaram, roasted spices, and slow-dripped chicory coffee in cool shade.",
-          "tags": ["4:00 PM", "Small Plates", "Tea & Kaapi"],
+          "tags": [
+            "4:00 PM",
+            "Small Plates",
+            "Tea & Kaapi"
+          ],
           "image": "/images/journey-02-verandah.webp"
         },
         {
           "title": "Golden Hour Plates",
           "blurb": "Rameswaram prawn roasts, tamarind coolers, and twilight breezes across stone tiles.",
-          "tags": ["6:00 PM", "Coastal", "Twilight"],
+          "tags": [
+            "6:00 PM",
+            "Coastal",
+            "Twilight"
+          ],
           "image": "/images/dish-prawn-roast.webp"
         },
         {
           "title": "Hearth Dinners",
           "blurb": "Slow-braised Chettinad pepper chicken, flaky parotta, and heirloom claypot gravies.",
-          "tags": ["7:30 PM", "Wood Fire", "Signature"],
+          "tags": [
+            "7:30 PM",
+            "Wood Fire",
+            "Signature"
+          ],
           "image": "/images/dish-pepper-chicken.webp"
         },
         {
           "title": "Private Courtyard Tables",
           "blurb": "Bespoke multi-course celebrations under brass lamps with dedicated table service.",
-          "tags": ["By Booking", "Up to 24", "Curated"],
+          "tags": [
+            "By Booking",
+            "Up to 24",
+            "Curated"
+          ],
           "image": "/images/journey-03-dining.webp"
         }
       ]
@@ -211,9 +369,21 @@
       "script": "an afternoon ritual",
       "copy": "Our afternoon ritual marks the turn of the day: freshly roasted Kumbakonam decoction, frothed milk poured in brass, and crisp small plates straight from cast iron.",
       "steps": [
-        { "number": "01", "label": "Stone-Ground", "caption": "Peppercorns and curry leaf roasted each dawn" },
-        { "number": "02", "label": "Frothed in Brass", "caption": "Kumbakonam decoction poured tall in a davara" },
-        { "number": "03", "label": "Cast-Iron Finish", "caption": "Kavuni arisi halwa, warm from the kitchen" }
+        {
+          "number": "01",
+          "label": "Stone-Ground",
+          "caption": "Peppercorns and curry leaf roasted each dawn"
+        },
+        {
+          "number": "02",
+          "label": "Frothed in Brass",
+          "caption": "Kumbakonam decoction poured tall in a davara"
+        },
+        {
+          "number": "03",
+          "label": "Cast-Iron Finish",
+          "caption": "Kavuni arisi halwa, warm from the kitchen"
+        }
       ]
     },
     "masterpieces": {
@@ -261,35 +431,55 @@
         {
           "number": "01",
           "name": "Karaikudi Pepper Chicken",
-          "tags": ["Tellicherry Pepper", "Fennel", "Cast Iron"],
+          "tags": [
+            "Tellicherry Pepper",
+            "Fennel",
+            "Cast Iron"
+          ],
           "blurb": "Free-range chicken slow-tossed with freshly cracked black pepper, roasted aniseed, and crisp curry leaves.",
           "image": "/images/dish-pepper-chicken.webp"
         },
         {
           "number": "02",
           "name": "Chettinad Banana-Leaf Virundhu",
-          "tags": ["Kalpasi", "Claypot Curries", "Shared"],
+          "tags": [
+            "Kalpasi",
+            "Claypot Curries",
+            "Shared"
+          ],
           "blurb": "Thirteen-course heritage feast simmered with hand-pounded red chillies, stone flower, and cold-pressed gingelly oil.",
           "image": "/images/journey-04-virundhu.webp"
         },
         {
           "number": "03",
           "name": "Rameswaram Prawn Roast",
-          "tags": ["Coastal Catch", "Tamarind", "Tawa Sear"],
+          "tags": [
+            "Coastal Catch",
+            "Tamarind",
+            "Tawa Sear"
+          ],
           "blurb": "Wild-caught tiger prawns seared on cast iron with shallots, tangy tamarind reduction, and garlic.",
           "image": "/images/dish-prawn-roast.webp"
         },
         {
           "number": "04",
           "name": "Signature Brass Thali",
-          "tags": ["Lacy Appam", "Chutneys", "Heritage"],
+          "tags": [
+            "Lacy Appam",
+            "Chutneys",
+            "Heritage"
+          ],
           "blurb": "Crisp-edged hoppers paired with pepper roast, coastal prawns, and stone-ground chutneys on fresh banana leaf.",
           "image": "/images/hero-platter.webp"
         },
         {
           "number": "05",
           "name": "Kavuni Arisi Halwa",
-          "tags": ["Black Heirloom Rice", "Ghee", "Sweet Finish"],
+          "tags": [
+            "Black Heirloom Rice",
+            "Ghee",
+            "Sweet Finish"
+          ],
           "blurb": "Chettinad's celebratory glutinous black rice slow-cooked with jaggery, toasted cashews, and cardamom.",
           "image": "/images/dish-kavuni-halwa.webp"
         }
@@ -312,7 +502,10 @@
           "date": "Friday • 12th",
           "title": "Chettinad Harvest Supper",
           "tagline": "seven-course brass virundhu",
-          "tags": ["Virundhu", "Heirloom"],
+          "tags": [
+            "Virundhu",
+            "Heirloom"
+          ],
           "copy": "A celebratory seven-course menu honoring freshly harvested seeraga samba rice, sun-dried vathal, and slow-cooked curries.",
           "image": "/images/journey-04-virundhu.webp"
         },
@@ -321,7 +514,10 @@
           "date": "Saturday • 13th",
           "title": "Veena & Filter Kaapi",
           "tagline": "twilight courtyard recital",
-          "tags": ["Live Music", "Kaapi"],
+          "tags": [
+            "Live Music",
+            "Kaapi"
+          ],
           "copy": "Acoustic Carnatic veena under the open teak verandah paired with single-estate filter kaapi and hot paniyaram.",
           "image": "/images/journey-01-kaapi.webp"
         },
@@ -330,7 +526,10 @@
           "date": "Sunday • 14th",
           "title": "Coastal Catch Night",
           "tagline": "rameswaram live tawa",
-          "tags": ["Seafood", "Live Grill"],
+          "tags": [
+            "Seafood",
+            "Live Grill"
+          ],
           "copy": "Line-caught seer fish, crab varuval, and tiger prawns grilled to order over glowing charcoal.",
           "image": "/images/dish-prawn-roast.webp"
         },
@@ -339,7 +538,10 @@
           "date": "Wednesday • 17th",
           "title": "Heirloom Rice Tasting",
           "tagline": "kavuni & mappillai samba",
-          "tags": ["Tasting", "Heritage"],
+          "tags": [
+            "Tasting",
+            "Heritage"
+          ],
           "copy": "An intimate chef-led tasting exploring five ancient Tamil Nadu rice varieties from savory pongal to warm halwa.",
           "image": "/images/dish-kavuni-halwa.webp"
         },
@@ -348,7 +550,10 @@
           "date": "Thursday • 18th",
           "title": "Spice Mortar Table",
           "tagline": "behind the masala stone",
-          "tags": ["Chef Table", "Craft"],
+          "tags": [
+            "Chef Table",
+            "Craft"
+          ],
           "copy": "Roast, pound, and taste classic Chettinad spice blends with our head chef before sitting down to dinner.",
           "image": "/images/journey-05-spices.webp"
         },
@@ -357,7 +562,10 @@
           "date": "Saturday • 20th",
           "title": "Full Moon Courtyard Feast",
           "tagline": "lanterns & brass service",
-          "tags": ["Candlelight", "Supper"],
+          "tags": [
+            "Candlelight",
+            "Supper"
+          ],
           "copy": "The entire verandah lit exclusively by hand-poured brass oil lamps for a slow four-hour tasting evening.",
           "image": "/images/journey-03-dining.webp"
         },
@@ -366,7 +574,10 @@
           "date": "Sunday • 21st",
           "title": "Sunday Family Virundhu",
           "tagline": "tables made for sharing",
-          "tags": ["Family", "Lunch"],
+          "tags": [
+            "Family",
+            "Lunch"
+          ],
           "copy": "Long communal banana-leaf tables overflowing with roasted meats, lentil kuzhambu, and chilled elaneer payasam.",
           "image": "/images/journey-02-verandah.webp"
         }
@@ -389,11 +600,36 @@
         "name": "Morning Tiffin",
         "subtitle": "Served 7:30 AM – 11:30 AM",
         "items": [
-          { "name": "Madurai Kari Dosai", "price": "₹380", "tag": "Signature", "description": "Thick fermented rice griddle cake layered with spiced minced mutton and egg." },
-          { "name": "Kuzhi Paniyaram Trio", "price": "₹240", "tag": "Vegetarian", "description": "Crisp cast-iron dumplings served with kara chutney, coconut chutney, and sambar." },
-          { "name": "Idiyappam & Paya", "price": "₹420", "tag": "Chef's Pick", "description": "Steamed string hoppers paired with overnight slow-simmered lamb trotter stew." },
-          { "name": "Ven Pongal & Medu Vadai", "price": "₹260", "tag": "Vegetarian", "description": "Ghee-tempered pepper and cashew pongal with crisp urad dal vadai." },
-          { "name": "Degree Filter Kaapi", "price": "₹120", "tag": "Ritual", "description": "Freshly brewed 80:20 peaberry chicory decoction frothed in traditional brass davara." }
+          {
+            "name": "Madurai Kari Dosai",
+            "price": "₹380",
+            "tag": "Signature",
+            "description": "Thick fermented rice griddle cake layered with spiced minced mutton and egg."
+          },
+          {
+            "name": "Kuzhi Paniyaram Trio",
+            "price": "₹240",
+            "tag": "Vegetarian",
+            "description": "Crisp cast-iron dumplings served with kara chutney, coconut chutney, and sambar."
+          },
+          {
+            "name": "Idiyappam & Paya",
+            "price": "₹420",
+            "tag": "Chef's Pick",
+            "description": "Steamed string hoppers paired with overnight slow-simmered lamb trotter stew."
+          },
+          {
+            "name": "Ven Pongal & Medu Vadai",
+            "price": "₹260",
+            "tag": "Vegetarian",
+            "description": "Ghee-tempered pepper and cashew pongal with crisp urad dal vadai."
+          },
+          {
+            "name": "Degree Filter Kaapi",
+            "price": "₹120",
+            "tag": "Ritual",
+            "description": "Freshly brewed 80:20 peaberry chicory decoction frothed in traditional brass davara."
+          }
         ]
       },
       {
@@ -401,12 +637,42 @@
         "name": "Chettinad Feast & Mains",
         "subtitle": "Served 12:00 PM – 11:00 PM",
         "items": [
-          { "name": "Karaikudi Pepper Chicken", "price": "₹540", "tag": "Signature", "description": "Bone-in country chicken tossed with freshly cracked Tellicherry pepper and fennel." },
-          { "name": "Chettinad Mutton Chukka", "price": "₹640", "tag": "Chef's Pick", "description": "Dry-roasted tender mutton with pearl shallots, stone flower, and cold-pressed gingelly oil." },
-          { "name": "Rameswaram Prawn Roast", "price": "₹690", "tag": "Coastal", "description": "Wild tiger prawns seared on iron tawa with tamarind, garlic, and red chilli masala." },
-          { "name": "Ennai Kathirikai Kuzhambu", "price": "₹390", "tag": "Vegetarian", "description": "Stuffed baby brinjals simmered in sesame, peanut, and aged tamarind gravy." },
-          { "name": "Seeraga Samba Mutton Biryani", "price": "₹620", "tag": "Signature", "description": "Short-grain aromatic rice dum-cooked with saffron, mint, and tender spiced mutton." },
-          { "name": "Veechu Parotta & Salna", "price": "₹220", "tag": "Vegetarian", "description": "Hand-stretched flaky griddle bread paired with slow-cooked spiced salna." }
+          {
+            "name": "Karaikudi Pepper Chicken",
+            "price": "₹540",
+            "tag": "Signature",
+            "description": "Bone-in country chicken tossed with freshly cracked Tellicherry pepper and fennel."
+          },
+          {
+            "name": "Chettinad Mutton Chukka",
+            "price": "₹640",
+            "tag": "Chef's Pick",
+            "description": "Dry-roasted tender mutton with pearl shallots, stone flower, and cold-pressed gingelly oil."
+          },
+          {
+            "name": "Rameswaram Prawn Roast",
+            "price": "₹690",
+            "tag": "Coastal",
+            "description": "Wild tiger prawns seared on iron tawa with tamarind, garlic, and red chilli masala."
+          },
+          {
+            "name": "Ennai Kathirikai Kuzhambu",
+            "price": "₹390",
+            "tag": "Vegetarian",
+            "description": "Stuffed baby brinjals simmered in sesame, peanut, and aged tamarind gravy."
+          },
+          {
+            "name": "Seeraga Samba Mutton Biryani",
+            "price": "₹620",
+            "tag": "Signature",
+            "description": "Short-grain aromatic rice dum-cooked with saffron, mint, and tender spiced mutton."
+          },
+          {
+            "name": "Veechu Parotta & Salna",
+            "price": "₹220",
+            "tag": "Vegetarian",
+            "description": "Hand-stretched flaky griddle bread paired with slow-cooked spiced salna."
+          }
         ]
       },
       {
@@ -414,32 +680,247 @@
         "name": "Sweets & Coolers",
         "subtitle": "All Day",
         "items": [
-          { "name": "Kavuni Arisi Halwa", "price": "₹290", "tag": "Heritage", "description": "Heirloom black glutinous rice slow-cooked with palm jaggery, ghee, and roasted cashews." },
-          { "name": "Madurai Jigarthanda Reserve", "price": "₹240", "tag": "Signature", "description": "Chilled almond gum, nannari root syrup, reduced milk, and house-churned basundi ice cream." },
-          { "name": "Elaneer Payasam", "price": "₹260", "tag": "Vegetarian", "description": "Chilled tender coconut pudding delicately perfumed with green cardamom." },
-          { "name": "Spiced Neer Mor", "price": "₹140", "tag": "Cooler", "description": "Churned buttermilk tempered with ginger, green chilli, curry leaf, and asafoetida." }
+          {
+            "name": "Kavuni Arisi Halwa",
+            "price": "₹290",
+            "tag": "Heritage",
+            "description": "Heirloom black glutinous rice slow-cooked with palm jaggery, ghee, and roasted cashews."
+          },
+          {
+            "name": "Madurai Jigarthanda Reserve",
+            "price": "₹240",
+            "tag": "Signature",
+            "description": "Chilled almond gum, nannari root syrup, reduced milk, and house-churned basundi ice cream."
+          },
+          {
+            "name": "Elaneer Payasam",
+            "price": "₹260",
+            "tag": "Vegetarian",
+            "description": "Chilled tender coconut pudding delicately perfumed with green cardamom."
+          },
+          {
+            "name": "Spiced Neer Mor",
+            "price": "₹140",
+            "tag": "Cooler",
+            "description": "Churned buttermilk tempered with ginger, green chilli, curry leaf, and asafoetida."
+          }
         ]
       }
     ]
   },
   "gallery": {
-    "heroEyebrow": "Gallery",
+    "heroEyebrow": "Gallery Exhibition",
     "heroTitle": "Courtyard Moments",
+    "heroScript": "Karaikudi to Madurai",
     "heroIntro": "A visual journal of the plates, spice mortars, brass vessels, and sunlit afternoons that shape life at Mangudi Masala.",
-    "categories": ["All", "Cuisine", "Atmosphere", "Ritual"],
+    "heroImage": "/images/gallery/courtyard-hero.jpg",
+    "walkLabel": "Colonnade Exhibition Walk",
+    "walkHeading": "Select a Chapter",
+    "walkHint": "Scroll to expand · or click any panel",
+    "archiveEyebrow": "Browse by Chapter",
+    "archiveTitle": "Curated Archive",
+    "categories": [
+      "ALL",
+      "CUISINE",
+      "ATMOSPHERE",
+      "RITUAL"
+    ],
     "items": [
-      { "id": "g1", "category": "Cuisine", "title": "Karaikudi Pepper Chicken", "src": "/images/dish-pepper-chicken.webp" },
-      { "id": "g2", "category": "Atmosphere", "title": "Athangudi Verandah", "src": "/images/journey-02-verandah.webp" },
-      { "id": "g3", "category": "Ritual", "title": "Degree Filter Kaapi", "src": "/images/journey-01-kaapi.webp" },
-      { "id": "g4", "category": "Cuisine", "title": "Banana-Leaf Virundhu", "src": "/images/journey-04-virundhu.webp" },
-      { "id": "g5", "category": "Atmosphere", "title": "Twilight Brass Lamps", "src": "/images/journey-03-dining.webp" },
-      { "id": "g6", "category": "Ritual", "title": "Granite Spice Mortar", "src": "/images/journey-05-spices.webp" },
-      { "id": "g7", "category": "Cuisine", "title": "Rameswaram Prawn Roast", "src": "/images/dish-prawn-roast.webp" },
-      { "id": "g8", "category": "Atmosphere", "title": "Courtyard Reflection Pool", "src": "/images/atmosphere-courtyard.webp" },
-      { "id": "g9", "category": "Cuisine", "title": "Kavuni Arisi Halwa", "src": "/images/dish-kavuni-halwa.webp" },
-      { "id": "g10", "category": "Atmosphere", "title": "Twilight Courtyard", "src": "/images/hero-courtyard.webp" },
-      { "id": "g11", "category": "Cuisine", "title": "Signature Brass Thali", "src": "/images/hero-platter.webp" },
-      { "id": "g12", "category": "Ritual", "title": "Heritage Porcelain Service", "src": "/images/plate-center.webp" }
+      {
+        "id": "pepper-chicken",
+        "num": "01",
+        "eyebrow": "01 / FOR THE HEARTH",
+        "title": "Pepper Chicken.",
+        "script": "Cast-iron heirloom roast",
+        "category": "CUISINE",
+        "location": "Main Hearth",
+        "arch": false,
+        "cta": "Inspect plate",
+        "image": "/images/gallery/pepper-chicken.jpg",
+        "note": "Freshly cracked Tellicherry pepper, crisp curry leaf, and slow-caramelized shallots seared in seasoned cast iron."
+      },
+      {
+        "id": "athangudi-verandah",
+        "num": "02",
+        "eyebrow": "02 / FOR MORNINGS",
+        "title": "Verandah.",
+        "script": "Sunlit Athangudi tiles",
+        "category": "ATMOSPHERE",
+        "location": "East Courtyard",
+        "arch": true,
+        "cta": "Explore space",
+        "image": "/images/gallery/athangudi-verandah.jpg",
+        "note": "Hand-laid Athangudi floor tiles catching the arc of midday sun beneath lime-plaster Chettinad arches."
+      },
+      {
+        "id": "filter-kaapi",
+        "num": "03",
+        "eyebrow": "03 / FOR RITUALS",
+        "title": "Filter Kaapi.",
+        "script": "Brass davara & froth",
+        "category": "RITUAL",
+        "location": "Morning Verandah",
+        "arch": false,
+        "cta": "View ritual",
+        "image": "/images/gallery/filter-kaapi.jpg",
+        "note": "Single-origin Chikmagalur roast slowly dripped through antique brass, pulled high to crown the tumbler."
+      },
+      {
+        "id": "spice-mortar",
+        "num": "04",
+        "eyebrow": "04 / FOR CRAFT",
+        "title": "Spice Mortar.",
+        "script": "Ground fresh at dawn",
+        "category": "RITUAL",
+        "location": "Spice Room",
+        "arch": true,
+        "cta": "Open archive",
+        "image": "/images/gallery/spice-mortar.jpg",
+        "note": "Whole black pepper, green cardamom, star anise, and sun-dried red chillies crushed on heirloom granite ammi kal."
+      },
+      {
+        "id": "reflection-pool",
+        "num": "05",
+        "eyebrow": "05 / FOR EVENINGS",
+        "title": "Reflection.",
+        "script": "Stillness after dusk",
+        "category": "ATMOSPHERE",
+        "location": "Central Tank",
+        "arch": false,
+        "cta": "View twilight",
+        "image": "/images/gallery/reflection-pool.jpg",
+        "note": "Rain-fed stone tank mirroring the carved Burma teak eaves and warm terracotta lanterns of the mansion."
+      },
+      {
+        "id": "prawn-roast",
+        "num": "06",
+        "eyebrow": "06 / COASTAL FIRE",
+        "title": "Prawn Roast.",
+        "script": "Rameswaram spice sear",
+        "category": "CUISINE",
+        "location": "Coastal Hearth",
+        "arch": true,
+        "cta": "Inspect plate",
+        "image": "/images/gallery/prawn-roast.jpg",
+        "note": "Wild coastal king prawns tossed in roasted fennel, black pepper, and curry leaves until glossy and charred at the edges."
+      },
+      {
+        "id": "brass-thali",
+        "num": "07",
+        "eyebrow": "07 / FULL TABLE",
+        "title": "Brass Thali.",
+        "script": "Signature heirloom platter",
+        "category": "CUISINE",
+        "location": "Main Dining Hall",
+        "arch": false,
+        "cta": "Inspect platter",
+        "image": "/images/gallery/brass-thali.jpg",
+        "note": "Gleaming hand-beaten brass katoris of slow-simmered Chettinad curries, saffron rice, appalam, and warm payasam."
+      },
+      {
+        "id": "kavuni-halwa",
+        "num": "08",
+        "eyebrow": "08 / FOR FINALES",
+        "title": "Kavuni Halwa.",
+        "script": "Black rice & ghee",
+        "category": "CUISINE",
+        "location": "Sweet Table",
+        "arch": true,
+        "cta": "Inspect sweet",
+        "image": "/images/gallery/kavuni-halwa.jpg",
+        "note": "Heirloom purple-black glutinous rice slow-folded with palm jaggery, cardamom, saffron, and golden cashews."
+      },
+      {
+        "id": "courtyard-service",
+        "num": "09",
+        "eyebrow": "09 / FOR TABLES",
+        "title": "Courtyard Table.",
+        "script": "Laid in Burma teak",
+        "category": "CUISINE",
+        "location": "South Colonnade",
+        "arch": false,
+        "cta": "Inspect table",
+        "image": "/images/gallery/courtyard-service.jpg",
+        "note": "Freshly folded white linen, brass tumblers, and floral urli bowls ready to welcome guests into the shade."
+      },
+      {
+        "id": "brass-lamps",
+        "num": "10",
+        "eyebrow": "10 / FOR DUSK",
+        "title": "Brass Lamps.",
+        "script": "Lantern-lit supper",
+        "category": "ATMOSPHERE",
+        "location": "Inner Dining Room",
+        "arch": true,
+        "cta": "View ambience",
+        "image": "/images/gallery/brass-lamps.jpg",
+        "note": "As blue hour falls behind carved lattice shutters, antique oil lamps warm the teak tables for evening service."
+      },
+      {
+        "id": "twilight-courtyard",
+        "num": "11",
+        "eyebrow": "11 / BLUE HOUR",
+        "title": "Twilight Courtyard.",
+        "script": "Lanterns under eaves",
+        "category": "ATMOSPHERE",
+        "location": "Open Sky Atrium",
+        "arch": false,
+        "cta": "Explore space",
+        "image": "/images/gallery/twilight-courtyard.jpg",
+        "note": "Warm terracotta lanterns glow beneath sloped clay tiles as twilight indigo settles over the central courtyard."
+      },
+      {
+        "id": "teak-doors",
+        "num": "12",
+        "eyebrow": "12 / CRAFTSMANSHIP",
+        "title": "Burma Teak Doors.",
+        "script": "Carved threshold",
+        "category": "ATMOSPHERE",
+        "location": "Main Entrance",
+        "arch": true,
+        "cta": "Inspect craft",
+        "image": "/images/gallery/teak-doors.jpg",
+        "note": "Century-old carved Karaikudi entrance doors fitted with heavy brass knockers opening onto patterned Athangudi floors."
+      },
+      {
+        "id": "banana-leaf",
+        "num": "13",
+        "eyebrow": "13 / FOR FEASTS",
+        "title": "Virundhu.",
+        "script": "Festive banana leaf",
+        "category": "RITUAL",
+        "location": "Central Hall",
+        "arch": false,
+        "cta": "Inspect feast",
+        "image": "/images/gallery/banana-leaf.jpg",
+        "note": "An abundant ceremonial spread arranged in traditional order across fresh plantain leaf with brass katoris."
+      },
+      {
+        "id": "porcelain-service",
+        "num": "14",
+        "eyebrow": "14 / SETTING",
+        "title": "Porcelain Service.",
+        "script": "Heirloom rim detail",
+        "category": "RITUAL",
+        "location": "Private Table",
+        "arch": true,
+        "cta": "View setting",
+        "image": "/images/gallery/porcelain-service.jpg",
+        "note": "Fine cream porcelain trimmed with botanical terracotta borders paired with brushed antique brass cutlery."
+      },
+      {
+        "id": "urli-welcome",
+        "num": "15",
+        "eyebrow": "15 / WELCOME",
+        "title": "Urli Marigold.",
+        "script": "Morning greeting",
+        "category": "RITUAL",
+        "location": "Granite Steps",
+        "arch": false,
+        "cta": "View ritual",
+        "image": "/images/gallery/urli-welcome.jpg",
+        "note": "Fresh marigold and jasmine petals floated in calm water inside a hammered brass urli beside the entrance pillar."
+      }
     ]
   },
   "about": {
@@ -453,11 +934,36 @@
       "copy": "Every morning begins at the granite ammikkal—roasting Tellicherry peppercorns, star anise, and sun-dried red chillies by hand before the first tumbler of filter kaapi is poured."
     },
     "teamCards": [
-      { "label": "The Vision", "title": "Bytequee & Founders", "copy": "Built to honor Karaikudi architecture and Tamil hospitality with contemporary editorial restraint.", "image": "/images/hero-courtyard.webp" },
-      { "label": "The Spice Room", "title": "Stone-Ground Daily", "copy": "Zero pre-ground powders: every masala is roasted in small batches on cast iron each dawn.", "image": "/images/journey-05-spices.webp" },
-      { "label": "The Courtyard", "title": "Athangudi & Burma Teak", "copy": "Handmade terracotta tiles, lime-plaster walls, and open verandahs cooled by natural cross-breeze.", "image": "/images/journey-02-verandah.webp" },
-      { "label": "The Feast", "title": "Shared Generously", "copy": "Menus structured around passing, tasting, and lingering well past dessert.", "image": "/images/journey-04-virundhu.webp" },
-      { "label": "The Evening", "title": "Brass & Twilight", "copy": "As daylight softens, oil lamps illuminate the verandah and live wood-fire roasts take center stage.", "image": "/images/journey-03-dining.webp" }
+      {
+        "label": "The Vision",
+        "title": "Bytequee & Founders",
+        "copy": "Built to honor Karaikudi architecture and Tamil hospitality with contemporary editorial restraint.",
+        "image": "/images/hero-courtyard.webp"
+      },
+      {
+        "label": "The Spice Room",
+        "title": "Stone-Ground Daily",
+        "copy": "Zero pre-ground powders: every masala is roasted in small batches on cast iron each dawn.",
+        "image": "/images/journey-05-spices.webp"
+      },
+      {
+        "label": "The Courtyard",
+        "title": "Athangudi & Burma Teak",
+        "copy": "Handmade terracotta tiles, lime-plaster walls, and open verandahs cooled by natural cross-breeze.",
+        "image": "/images/journey-02-verandah.webp"
+      },
+      {
+        "label": "The Feast",
+        "title": "Shared Generously",
+        "copy": "Menus structured around passing, tasting, and lingering well past dessert.",
+        "image": "/images/journey-04-virundhu.webp"
+      },
+      {
+        "label": "The Evening",
+        "title": "Brass & Twilight",
+        "copy": "As daylight softens, oil lamps illuminate the verandah and live wood-fire roasts take center stage.",
+        "image": "/images/journey-03-dining.webp"
+      }
     ],
     "directionLines": [
       "roasted pepper before dawn service",
