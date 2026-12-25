@@ -346,12 +346,20 @@ export function PlateJourneySection() {
         start: "top top",
         end: "bottom bottom",
         scrub: true,
+        refreshPriority: 5,
+        invalidateOnRefresh: true,
         onUpdate: (self) => applyProgress(self.progress, true),
         onRefresh: (self) => applyProgress(self.progress, false),
       });
 
       // Initialize offscreen/resting transforms immediately before `start: "top top"` is reached
       applyProgress(trigger.progress, false);
+
+      const onResize = () => ScrollTrigger.refresh();
+      window.addEventListener("resize", onResize);
+      return () => {
+        window.removeEventListener("resize", onResize);
+      };
     },
     { scope: sectionRef }
   );

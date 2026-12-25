@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useCallback, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -8,191 +8,228 @@ import siteData from "@/data/site.json";
 
 gsap.registerPlugin(ScrollTrigger);
 
+const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
+const seg = (p: number, a: number, b: number) => clamp01((p - a) / (b - a));
+const easeInOutQuad = (t: number) =>
+  t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+const easeOutQuad = (t: number) => 1 - Math.pow(1 - t, 2);
+const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+
+const CARD_SLOTS = [
+  { key: "left", variant: "side", image: siteData.images.ritualLeft, stepIndex: 0 },
+  { key: "center", variant: "center", image: siteData.images.ritualCenter, stepIndex: 1 },
+  { key: "right", variant: "side", image: siteData.images.ritualRight, stepIndex: 2 },
+] as const;
+
 export function FeatureRitualSection() {
   const sectionRef = useRef<HTMLElement>(null);
-  const headerRef = useRef<HTMLDivElement>(null);
-  const leftRef = useRef<HTMLDivElement>(null);
-  const centerRef = useRef<HTMLDivElement>(null);
-  const rightRef = useRef<HTMLDivElement>(null);
+  const cardLeftRef = useRef<HTMLElement>(null);
+  const cardCenterRef = useRef<HTMLElement>(null);
+  const cardRightRef = useRef<HTMLElement>(null);
+  const cardLeftImgRef = useRef<HTMLImageElement>(null);
+  const cardRightImgRef = useRef<HTMLImageElement>(null);
+  const cardLeftMetaRef = useRef<HTMLDivElement>(null);
+  const cardRightMetaRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<ScrollTrigger | null>(null);
 
   const ritual = siteData.home.featureRitual;
   const steps = ritual.steps;
 
+  const applyRoll = useCallback((p: number) => {
+    const leftCard = cardLeftRef.current;
+    const centerCard = cardCenterRef.current;
+    const rightCard = cardRightRef.current;
+    if (!leftCard || !centerCard || !rightCard) return;
+
+    const isMobile = window.innerWidth <= 768;
+    const tRoll = clamp01(p);
+    const tMove = easeOutQuad(tRoll);
+    const tScale = easeOutQuad(clamp01(tRoll / 0.72));
+    const hopPrimary = Math.sin(clamp01(tRoll / 0.82) * Math.PI);
+    const hopBounce = Math.sin(clamp01((tRoll - 0.82) / 0.18) * Math.PI);
+    const sideScale = lerp(0.78, 1.0, tScale);
+    const metaOpacity = easeOutQuad(seg(tRoll, 0.4, 0.78));
+    const sideZ = tRoll < 0.35 ? "2" : "6";
+
+    centerCard.style.zIndex = "5";
+    leftCard.style.zIndex = sideZ;
+    rightCard.style.zIndex = sideZ;
+    if (cardLeftMetaRef.current) cardLeftMetaRef.current.style.opacity = metaOpacity.toFixed(3);
+    if (cardRightMetaRef.current) cardRightMetaRef.current.style.opacity = metaOpacity.toFixed(3);
+
+    // Spin circular spice/halwa discs like wheels while keeping labels crisp & upright
+    if (cardLeftImgRef.current) {
+      cardLeftImgRef.current.style.transform = `rotate(${(-360 * tMove).toFixed(1)}deg)`;
+    }
+    if (cardRightImgRef.current) {
+      cardRightImgRef.current.style.transform = `rotate(${(360 * tMove).toFixed(1)}deg)`;
+    }
+
+    const leftMidX = leftCard.offsetLeft + leftCard.offsetWidth / 2;
+    const centerMidX = centerCard.offsetLeft + centerCard.offsetWidth / 2;
+    const rightMidX = rightCard.offsetLeft + rightCard.offsetWidth / 2;
+
+    if (!isMobile) {
+      centerCard.style.transform = "none";
+
+      const startLeftX = centerMidX - leftMidX;
+      const startRightX = centerMidX - rightMidX;
+      const elevatedBehindCenterY = centerCard.offsetTop + centerCard.offsetHeight * 0.1;
+      const startLeftY = elevatedBehindCenterY - leftCard.offsetTop;
+      const startRightY = elevatedBehindCenterY - rightCard.offsetTop;
+
+      const bounceY = -20 * hopBounce;
+      const lx = lerp(startLeftX, 0, tMove);
+      const ly = lerp(startLeftY, 0, easeInOutQuad(tRoll)) + bounceY;
+
+      const rx = lerp(startRightX, 0, tMove);
+      const ry = lerp(startRightY, 0, easeInOutQuad(tRoll)) + bounceY;
+
+      leftCard.style.transform = `translate3d(${lx.toFixed(1)}px, ${ly.toFixed(1)}px, 0) scale(${sideScale.toFixed(3)})`;
+      rightCard.style.transform = `translate3d(${rx.toFixed(1)}px, ${ry.toFixed(1)}px, 0) scale(${sideScale.toFixed(3)})`;
+    } else {
+      // Mobile stacked layout: keep center coffee card steady and roll circular left & right cards
+      // out from behind it into top and bottom slots.
+      const centerStartY = leftCard.offsetTop - centerCard.offsetTop;
+      const rightStartY = leftCard.offsetTop + 18 - rightCard.offsetTop;
+
+      const cY = lerp(centerStartY, 0, easeInOutQuad(clamp01(tRoll / 0.85)));
+      centerCard.style.transform = `translate3d(0, ${cY.toFixed(1)}px, 0)`;
+
+      const lArcX = -68 * hopPrimary;
+      const lY = lerp(18, 0, tMove) - 24 * hopPrimary - 10 * hopBounce;
+
+      const rArcX = 68 * hopPrimary;
+      const rY = lerp(rightStartY, 0, tMove) - 10 * hopBounce;
+
+      leftCard.style.transform = `translate3d(${lArcX.toFixed(1)}px, ${lY.toFixed(1)}px, 0) scale(${sideScale.toFixed(3)})`;
+      rightCard.style.transform = `translate3d(${rArcX.toFixed(1)}px, ${rY.toFixed(1)}px, 0) scale(${sideScale.toFixed(3)})`;
+    }
+  }, []);
+
   useGSAP(
     () => {
+      const section = sectionRef.current;
+      if (!section) return;
+
       const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (prefersReduced) return;
+      if (prefersReduced) {
+        applyRoll(1);
+        return;
+      }
 
-      gsap.from(headerRef.current, {
-        opacity: 0,
-        y: 20,
-        duration: 0.9,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 78%",
-          once: true,
-        },
-      });
+      applyRoll(0);
 
-      gsap.from(leftRef.current, {
-        x: -36,
-        y: 16,
-        opacity: 0,
-        duration: 1,
-        delay: 0.08,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 75%",
-          once: true,
-        },
+      const trigger = ScrollTrigger.create({
+        id: "mmFilterKaapiRoll",
+        trigger: section,
+        start: "top 8%",
+        end: () => `+=${Math.round(window.innerHeight * 0.72)}`,
+        pin: true,
+        pinSpacing: true,
+        anticipatePin: 1,
+        scrub: 0.35,
+        invalidateOnRefresh: true,
+        onUpdate: (self) => applyRoll(self.progress),
+        onRefresh: (self) => applyRoll(self.progress),
       });
+      triggerRef.current = trigger;
 
-      gsap.from(centerRef.current, {
-        y: 28,
-        scale: 0.96,
-        opacity: 0,
-        duration: 1,
-        delay: 0.18,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 75%",
-          once: true,
-        },
-      });
+      const onResize = () => applyRoll(trigger.progress);
+      window.addEventListener("resize", onResize, { passive: true });
+      window.requestAnimationFrame(() => applyRoll(trigger.progress));
 
-      gsap.from(rightRef.current, {
-        x: 36,
-        y: 16,
-        opacity: 0,
-        duration: 1,
-        delay: 0.08,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 75%",
-          once: true,
-        },
-      });
+      return () => {
+        window.removeEventListener("resize", onResize);
+        trigger.kill();
+        triggerRef.current = null;
+      };
     },
-    { scope: sectionRef }
+    { scope: sectionRef, dependencies: [applyRoll] }
   );
 
   return (
     <section
       ref={sectionRef}
-      className="relative overflow-hidden bg-mm-sand text-mm-ink py-[var(--section-py)]"
+      id="mmFilterKaapi"
+      className="mm-kaapi-editorial-stage"
+      aria-label="Filter Kaapi — An Afternoon Ritual"
     >
-      <span className="mm-light-wash opacity-60" aria-hidden="true" />
-
-      {/* Corner Botanical Flourishes */}
       <svg
-        aria-hidden="true"
+        className="mm-kaapi-corner-arc mm-kaapi-corner-arc--tl"
         viewBox="0 0 160 160"
-        className="pointer-events-none absolute -left-10 -top-10 h-40 w-40 text-[rgba(181,137,61,0.15)] md:h-56 md:w-56"
+        fill="none"
+        aria-hidden="true"
       >
-        <path d="M20 20C60 10 110 40 140 100" fill="none" stroke="currentColor" strokeWidth="1" />
-        <path d="M40 14C66 36 78 66 76 104" fill="none" stroke="currentColor" strokeWidth="0.8" />
-        <circle cx="140" cy="100" r="3" fill="currentColor" />
+        <path d="M0 10 C60 15, 110 60, 125 125" stroke="rgb(var(--mm-brass))" strokeWidth="1" />
+        <path d="M35 0 C50 35, 45 75, 25 110" stroke="rgb(var(--mm-brass))" strokeWidth="0.8" />
+        <circle cx="125" cy="125" r="3" fill="rgb(var(--mm-brass))" />
       </svg>
       <svg
-        aria-hidden="true"
+        className="mm-kaapi-corner-arc mm-kaapi-corner-arc--br"
         viewBox="0 0 160 160"
-        className="pointer-events-none absolute -right-10 -bottom-10 h-40 w-40 rotate-180 text-[rgba(181,137,61,0.15)] md:h-56 md:w-56"
+        fill="none"
+        aria-hidden="true"
       >
-        <path d="M20 20C60 10 110 40 140 100" fill="none" stroke="currentColor" strokeWidth="1" />
-        <path d="M40 14C66 36 78 66 76 104" fill="none" stroke="currentColor" strokeWidth="0.8" />
-        <circle cx="140" cy="100" r="3" fill="currentColor" />
+        <path d="M0 10 C60 15, 110 60, 125 125" stroke="rgb(var(--mm-brass))" strokeWidth="1" />
+        <path d="M35 0 C50 35, 45 75, 25 110" stroke="rgb(var(--mm-brass))" strokeWidth="0.8" />
+        <circle cx="125" cy="125" r="3" fill="rgb(var(--mm-brass))" />
       </svg>
 
-      <div className="relative z-10 mx-auto max-w-[1360px] px-[var(--gutter-x)] text-center">
-        <div ref={headerRef}>
-          <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-mm-soft mb-4">
-            {ritual.eyebrow}
-          </p>
-          <h2 className="font-display text-[clamp(52px,8vw,112px)] font-normal uppercase leading-[0.82] text-mm-ink">
-            {ritual.title}
-          </h2>
-          <p className="font-script text-[clamp(22px,2.6vw,34px)] leading-[0.7] text-mm-botanical mt-2">
-            {ritual.script}
-          </p>
-
-          {/* Flanking Ornamental Rule */}
-          <div className="mt-6 md:mt-8 flex items-center justify-center gap-4" aria-hidden="true">
-            <span className="h-px w-[min(18vw,120px)] bg-[rgba(93,122,82,0.3)]" />
-            <span className="h-1.5 w-1.5 rotate-45 bg-[rgba(93,122,82,0.45)]" />
-            <span className="h-px w-[min(18vw,120px)] bg-[rgba(93,122,82,0.3)]" />
+      <div className="mm-kaapi-editorial-inner">
+        <div className="mm-kaapi-header">
+          <p className="mm-kaapi-eyebrow">{ritual.eyebrow}</p>
+          <h2 className="mm-kaapi-title">{ritual.title}</h2>
+          <p className="mm-kaapi-script">{ritual.script}</p>
+          <div className="mm-kaapi-divider" aria-hidden="true">
+            <span className="mm-kaapi-divider-line" />
+            <span className="mm-kaapi-divider-diamond" />
+            <span className="mm-kaapi-divider-line" />
           </div>
         </div>
 
-        {/* 3-Image Ritual-Step Composition */}
-        <div className="mt-10 md:mt-14 grid grid-cols-12 items-end gap-4 md:gap-8">
-          <div ref={leftRef} className="col-span-4 md:col-span-3 flex flex-col items-center">
-            <div className="w-full rounded-image border border-[rgba(181,137,61,0.25)] bg-white p-1.5 shadow-md mm-animate-float">
-              <img
-                src={siteData.images.ritualLeft.src}
-                alt={siteData.images.ritualLeft.alt}
-                loading="lazy"
-                className="aspect-[3/4] w-full rounded-[6px] object-cover"
-              />
-            </div>
-            <p className="mt-4 text-xs font-medium tabular-nums tracking-[0.14em] text-mm-accent">
-              {steps[0].number}
-            </p>
-            <h3 className="mt-1 font-display text-sm md:text-base uppercase tracking-[0.04em] text-mm-ink">
-              {steps[0].label}
-            </h3>
-            <p className="mt-1 text-[11px] md:text-xs leading-relaxed text-mm-soft">
-              {steps[0].caption}
-            </p>
-          </div>
-
-          <div ref={centerRef} className="col-span-4 md:col-span-6 flex flex-col items-center -translate-y-2 md:-translate-y-5">
-            <div className="w-full max-w-[360px] rounded-image border border-[rgba(181,137,61,0.3)] bg-white p-2 shadow-[0_18px_40px_rgba(42,24,16,0.14)] mm-animate-breathe">
-              <img
-                src={siteData.images.ritualCenter.src}
-                alt={siteData.images.ritualCenter.alt}
-                loading="lazy"
-                className="aspect-[3/4] w-full rounded-[6px] object-cover"
-              />
-            </div>
-            <p className="mt-4 text-xs font-medium tabular-nums tracking-[0.14em] text-mm-accent">
-              {steps[1].number}
-            </p>
-            <h3 className="mt-1 font-display text-base md:text-lg uppercase tracking-[0.04em] text-mm-ink">
-              {steps[1].label}
-            </h3>
-            <p className="mt-1 text-[11px] md:text-xs leading-relaxed text-mm-soft max-w-[220px]">
-              {steps[1].caption}
-            </p>
-          </div>
-
-          <div ref={rightRef} className="col-span-4 md:col-span-3 flex flex-col items-center">
-            <div className="w-full rounded-image border border-[rgba(181,137,61,0.25)] bg-white p-1.5 shadow-md mm-animate-float-reverse">
-              <img
-                src={siteData.images.ritualRight.src}
-                alt={siteData.images.ritualRight.alt}
-                loading="lazy"
-                className="aspect-[3/4] w-full rounded-[6px] object-cover"
-              />
-            </div>
-            <p className="mt-4 text-xs font-medium tabular-nums tracking-[0.14em] text-mm-accent">
-              {steps[2].number}
-            </p>
-            <h3 className="mt-1 font-display text-sm md:text-base uppercase tracking-[0.04em] text-mm-ink">
-              {steps[2].label}
-            </h3>
-            <p className="mt-1 text-[11px] md:text-xs leading-relaxed text-mm-soft">
-              {steps[2].caption}
-            </p>
-          </div>
+        <div className="mm-kaapi-triptych">
+          {CARD_SLOTS.map(({ key, variant, image, stepIndex }) => {
+            const step = steps[stepIndex];
+            const ref =
+              key === "left"
+                ? cardLeftRef
+                : key === "right"
+                  ? cardRightRef
+                  : cardCenterRef;
+            const imgRef =
+              key === "left"
+                ? cardLeftImgRef
+                : key === "right"
+                  ? cardRightImgRef
+                  : undefined;
+            const metaRef =
+              key === "left"
+                ? cardLeftMetaRef
+                : key === "right"
+                  ? cardRightMetaRef
+                  : undefined;
+            return (
+              <article
+                key={key}
+                ref={ref}
+                className={`mm-kaapi-card mm-kaapi-card--${variant} ${
+                  key !== "center" ? `mm-kaapi-card--${key}` : ""
+                }`}
+              >
+                <div className="mm-kaapi-card-frame">
+                  <img ref={imgRef} src={image.src} alt={image.alt} />
+                </div>
+                <div ref={metaRef} className="mm-kaapi-card-meta">
+                  <h3 className="mm-kaapi-card-title">{step.label}</h3>
+                  <p className="mm-kaapi-card-desc">{step.caption}</p>
+                </div>
+              </article>
+            );
+          })}
         </div>
 
-        <p className="mx-auto mt-12 md:mt-16 max-w-xl text-sm md:text-[15px] leading-relaxed text-mm-soft">
-          {ritual.copy}
-        </p>
+        <p className="mm-kaapi-footer-copy">{ritual.copy}</p>
       </div>
     </section>
   );
