@@ -18,13 +18,40 @@ export function Header() {
   const isActiveRef = useRef(false);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
 
-  const isLightHero = pathname === "/" || pathname === "/about/" || pathname === "/menu/" || pathname === "/gallery/" || pathname === "/events/" || pathname === "/reservations/" || pathname === "/contact/";
+  const normalizedPath = pathname.endsWith("/") && pathname !== "/" ? pathname.slice(0, -1) : pathname;
+  const isLightHero =
+    normalizedPath === "/" ||
+    normalizedPath === "/about" ||
+    normalizedPath === "/gallery" ||
+    normalizedPath === "/events" ||
+    normalizedPath === "/reservations" ||
+    normalizedPath === "/contact";
 
   useEffect(() => {
     let ticking = false;
 
+    const isInsideIntro = (y: number) => {
+      if (document.documentElement.getAttribute("data-mm-intro") === "active") {
+        return true;
+      }
+      if (normalizedPath !== "/") return false;
+      const introEl = document.getElementById("introTrack");
+      if (!introEl || introEl.offsetHeight <= 0) return false;
+      const scrollable = Math.max(1, introEl.offsetHeight - window.innerHeight);
+      return y < introEl.offsetTop + scrollable * 0.96;
+    };
+
     const updateGlass = () => {
       const y = window.scrollY || window.pageYOffset || 0;
+      if (isInsideIntro(y)) {
+        if (isActiveRef.current) {
+          isActiveRef.current = false;
+          setScrolled(false);
+        }
+        ticking = false;
+        return;
+      }
+
       const now = performance.now();
       if (now < lockUntilRef.current) {
         ticking = false;
@@ -50,10 +77,19 @@ export function Header() {
       }
     };
 
+    const observer = new MutationObserver(() => updateGlass());
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-mm-intro"],
+    });
+
     updateGlass();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, [normalizedPath]);
 
   useEffect(() => {
     setOverlayOpen(false);
@@ -88,13 +124,24 @@ export function Header() {
         } ${textColor}`}
       >
         <div className="mx-auto flex max-w-[1440px] items-center justify-between px-[var(--gutter-x)]">
-          {/* Left Link: FIND US */}
-          <div className="flex flex-1 items-center justify-start">
-            <Link
-              href="/contact"
-              className="text-[11px] md:text-xs font-medium uppercase tracking-[0.18em] transition-opacity duration-200 hover:opacity-70 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-current py-2"
+          {/* Left Link: 3-Line Overlay Trigger + MENU */}
+          <div className="flex flex-1 items-center justify-start gap-2 md:gap-4">
+            <button
+              type="button"
+              onClick={() => setOverlayOpen(true)}
+              aria-label="Open navigation menu"
+              aria-expanded={overlayOpen}
+              className={`inline-flex size-12 items-center justify-center transition-opacity duration-200 hover:opacity-70 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mm-accent md:size-14 text-[var(--footer-brown,#3B2314)] ${
+                scrolled || !isLightHero ? "md:text-[var(--footer-brown,#3B2314)]" : "md:text-white"
+              }`}
             >
-              Find Us
+              <Menu className="size-6 md:size-7" strokeWidth={2.25} />
+            </button>
+            <Link
+              href="/menu"
+              className="text-sm font-bold uppercase tracking-[0.16em] transition-opacity duration-200 hover:opacity-70 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-current md:text-base py-2"
+            >
+              Menu
             </Link>
           </div>
 
@@ -125,23 +172,16 @@ export function Header() {
             </Link>
           </div>
 
-          {/* Right Link: MENU + Full-Screen Overlay Trigger */}
-          <div className="flex flex-1 items-center justify-end gap-4 md:gap-6">
+          {/* Right Link: FIND US */}
+          <div className="flex flex-1 items-center justify-end">
             <Link
-              href="/menu"
-              className="text-[11px] md:text-xs font-medium uppercase tracking-[0.18em] transition-opacity duration-200 hover:opacity-70 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-current py-2"
+              href="/contact"
+              className={`text-sm font-bold uppercase tracking-[0.16em] transition-opacity duration-200 hover:opacity-70 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-current md:text-base py-2 text-[var(--footer-brown,#3B2314)] ${
+                scrolled || !isLightHero ? "md:text-[var(--footer-brown,#3B2314)]" : "md:text-white"
+              }`}
             >
-              Menu
+              Find Us
             </Link>
-            <button
-              type="button"
-              onClick={() => setOverlayOpen(true)}
-              aria-label="Open navigation menu"
-              aria-expanded={overlayOpen}
-              className="inline-flex size-11 items-center justify-center rounded-full border border-current/25 transition-[transform,background-color,border-color] duration-200 hover:border-current active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mm-accent"
-            >
-              <Menu className="size-4" strokeWidth={1.5} />
-            </button>
           </div>
         </div>
       </header>

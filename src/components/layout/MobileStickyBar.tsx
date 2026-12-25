@@ -19,7 +19,7 @@ export function MobileStickyBar() {
 
   return (
     <div
-      className={`fixed bottom-0 inset-x-0 z-40 md:hidden border-t border-mm-ink/15 bg-mm-paper/95 backdrop-blur-md px-4 py-2.5 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+      className={`fixed bottom-0 inset-x-0 z-40 md:hidden border-t border-mm-ink/15 bg-mm-paper/95 backdrop-blur-md px-4 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
         visible ? "translate-y-0" : "translate-y-full"
       }`}
     >
