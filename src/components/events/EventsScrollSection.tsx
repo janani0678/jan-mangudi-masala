@@ -177,53 +177,31 @@ export function EventsScrollSection({ events }: EventsScrollSectionProps) {
       aria-label="Evenings at Mangudi Calendar"
       className="relative bg-[radial-gradient(ellipse_at_center,#2A1810_0%,#140B08_80%)] text-mm-paper"
     >
-      {/* Top Heritage Quote + Temple Pillars (scrolls away as event cards enter below) */}
-      <div className="relative flex h-[100svh] w-full items-center justify-center overflow-hidden px-4 text-center">
-        {/* Left Highlighted Temple Pillar */}
-        <div className="pointer-events-none absolute top-0 left-0 z-20 h-full w-[clamp(52px,14vw,216px)] overflow-hidden select-none">
-          <img
-            src="/images/pillar-dark-left-hd.png"
-            alt=""
+      {/* Sticky Quote + Frosted Glass Overlay (z-[5], behind events z-10 & pillars z-20) */}
+      <div className="pointer-events-none absolute inset-0 z-[5]">
+        <div className="sticky top-0 flex h-[100svh] w-full items-center justify-center overflow-hidden px-4 text-center">
+          <div
+            ref={desktopQuoteInnerRef}
+            className="relative z-0 px-[clamp(36px,11vw,220px)] will-change-[transform,opacity,filter]"
+          >
+            <HeritageQuoteContent />
+          </div>
+
+          <div
+            ref={desktopFrostRef}
             aria-hidden="true"
-            width={606}
-            height={1980}
-            decoding="async"
-            className="relative h-full w-full -translate-x-[10%] object-cover object-left brightness-[0.88] contrast-[1.08] sepia-[0.36] saturate-[1.18] drop-shadow-[0_0_24px_rgba(181,137,61,0.24)] md:object-fill"
-          />
-        </div>
-
-        {/* Center Quote */}
-        <div
-          ref={desktopQuoteInnerRef}
-          className="relative z-10 px-[clamp(36px,11vw,220px)] will-change-[transform,opacity,filter]"
-        >
-          <HeritageQuoteContent />
-        </div>
-
-        {/* Right Highlighted Temple Pillar */}
-        <div className="pointer-events-none absolute top-0 right-0 z-20 h-full w-[clamp(52px,14vw,216px)] overflow-hidden select-none">
-          <img
-            src="/images/pillar-dark-right-hd.png"
-            alt=""
-            aria-hidden="true"
-            width={602}
-            height={1980}
-            decoding="async"
-            className="relative h-full w-full translate-x-[10%] object-cover object-right brightness-[0.88] contrast-[1.08] sepia-[0.36] saturate-[1.18] drop-shadow-[0_0_24px_rgba(181,137,61,0.24)] md:object-fill"
-          />
-        </div>
-
-        <div
-          ref={desktopFrostRef}
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-10 overflow-hidden opacity-0 backdrop-blur-[20px] backdrop-saturate-[140%] bg-[radial-gradient(ellipse_at_center,rgba(250,246,240,0.08)_0%,rgba(42,24,16,0.52)_58%,rgba(20,11,8,0.78)_100%)] will-change-[opacity]"
-        >
-          <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.05)_0%,transparent_45%,rgba(181,137,61,0.06)_100%)]" />
+            className="pointer-events-none absolute inset-0 z-10 overflow-hidden opacity-0 backdrop-blur-[20px] backdrop-saturate-[140%] bg-[radial-gradient(ellipse_at_center,rgba(250,246,240,0.08)_0%,rgba(42,24,16,0.52)_58%,rgba(20,11,8,0.78)_100%)] will-change-[opacity]"
+          >
+            <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.05)_0%,transparent_45%,rgba(181,137,61,0.06)_100%)]" />
+          </div>
         </div>
       </div>
 
       {/* Center Editorial Event Cards: sticky deck on both mobile and desktop */}
-      <div className="relative z-10 mx-auto w-full max-w-[1040px] px-2 pt-8 pb-24 sm:px-6 md:px-8">
+      <div className="relative z-10 mx-auto w-full max-w-[1040px] px-[94px] pb-24 sm:px-[114px] md:px-8">
+        {/* Spacer for quote reveal before cards enter */}
+        <div aria-hidden="true" className="block h-[96svh] md:h-[105vh]" />
+
         <div
           ref={eventsListRef}
           className="space-y-28"
@@ -241,7 +219,7 @@ export function EventsScrollSection({ events }: EventsScrollSectionProps) {
                   }
                   className="relative sticky top-[var(--stack-top)] motion-reduce:static"
                 >
-                  <article className="mm-stack-card grid grid-cols-1 items-center gap-4 rounded-card border border-mm-brass/35 bg-[#FAF6F0] p-4 text-mm-ink shadow-[0_26px_60px_-18px_rgba(0,0,0,0.85)] sm:p-6 md:grid-cols-12 md:gap-10 md:p-9">
+                  <article className="mm-stack-card grid grid-cols-1 items-center gap-2.5 rounded-card border border-mm-brass/35 bg-[#FAF6F0] p-3 text-mm-ink shadow-[0_26px_60px_-18px_rgba(0,0,0,0.85)] sm:p-5 md:grid-cols-12 md:gap-10 md:p-9">
                     {/* Image Box */}
                     <div
                       className={`relative overflow-hidden rounded-image border border-mm-ink/10 md:col-span-5 ${
@@ -252,7 +230,7 @@ export function EventsScrollSection({ events }: EventsScrollSectionProps) {
                         src={ev.image}
                         alt={ev.title}
                         decoding="async"
-                        className="aspect-[16/10] w-full object-cover transition-transform duration-700 md:aspect-[4/4.6] md:hover:scale-105"
+                        className="aspect-[16/9] w-full object-cover transition-transform duration-700 md:aspect-[4/4.6] md:hover:scale-105"
                       />
                       <span className="absolute top-3 left-3 rounded-full border border-mm-brass/35 bg-mm-dark/85 px-3 py-1 text-[10px] uppercase tracking-[0.16em] text-mm-brass">
                         {ev.number} &bull; {ev.date}
